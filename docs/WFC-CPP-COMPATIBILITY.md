@@ -1,0 +1,182 @@
+# WFC C++ compatibility work plan
+
+Status: bounded GCC C++ DLL foundation verified; full compatibility in progress,
+2026-11-14.
+Work branch: `codex/wfc-cpp-library-compatibility`.
+
+## Objective
+
+Make every import required by WFC and its distributed C++ dependencies resolve
+with verified ABI and behavior, while preserving WCRT's existing C consumers
+and applicable Windows 2000 gates. Prefer GCC/G++ when TinyCC is insufficient.
+
+## Initial evidence
+
+The retained [matrix](evidence/wfc-imports/matrix.csv) identifies 1,148 distinct
+architecture/module/symbol/import-kind rows from eight existing local binaries,
+with 2,665 total import entries. The [summary](evidence/wfc-imports/summary.json)
+retains binary hashes, paths relative to WFC's build directory, counts, and
+source checkout context. All ABI and compatibility cells remain `unassessed`.
+Provider labels identify work queues; they do not establish compatibility.
+
+The inspected WFC checkout was clean at
+`9bb45ac5bdad0753ef9dfbe298c9363768f76276`. These outputs were not rebuilt for
+this inventory, so that revision is not proof of their source provenance.
+
+| Inputs | Coverage | Validation |
+| --- | --- | --- |
+| x64 Debug and Release | `wfc.exe`, `wfcrt.dll`, `wfcvbrun.dll` in each configuration | Every module/symbol pair independently agrees with MSVC 14.44.35207 `dumpbin /imports` |
+| x86 and ARM64 Debug | Existing `wfc.exe` only | Parsed, not executed; remaining DLL/configuration coverage pending |
+
+The unique matrix contains 358 compiler-runtime rows, 320 C-runtime rows,
+463 Windows API rows, and seven unclassified rows. It includes ordinals as
+`#number`, which must remain associated with their original provider DLL.
+An ordinal cannot be substituted by matching a function name alone.
+
+This is an initial inventory, not every required import: shared control DLLs,
+recursive runtime dependencies and forwarded exports, remaining target/configuration
+cells, and statically linked runtime requirements still need coverage. Existing
+old build directories cannot establish the current release's dependency closure.
+
+## Compiler findings and decision
+
+WFC's `architecture/adr-0003-cmake-toolchain.md` selects C++20 and MSVC and
+explicitly identifies TinyCC as a C compiler unsuitable for its C++ front end.
+`architecture/adr-0002-wcrt-integration.md` historically leaves the C++ ABI and
+standard library compiler-owned. The new WCRT roadmap priority expands that
+boundary for WFC-required support; WFC's integration contract will need a
+corresponding reviewed update before adopting it.
+
+The local binaries require `msvcp140[d].dll`, `vcruntime140[d].dll`,
+`vcruntime140_1[d].dll`, and UCRT modules. Examples include
+`__CxxFrameHandler4`, `_CxxThrowException`, `__RTDynamicCast`, decorated
+`std::` functions, and UCRT stream, startup, allocation, and locale interfaces.
+Providing only C function exports cannot satisfy this dependency set.
+
+GCC/G++ is the preferred candidate for a source rebuild of WFC and its C++
+dependencies. Do not treat such a rebuild as resolving the current MSVC binary
+ABI: preserve the current inventory and generate a separate GCC-built matrix.
+No `gcc` or `g++` command was initially available on PATH. Qualification now
+uses the portable x64 [w64devkit 2.11.0 release](https://github.com/skeeto/w64devkit/releases/tag/v2.11.0),
+which reports GCC 16.2.0 and target `x86_64-w64-mingw32`. Its archive was
+downloaded into ignored `output/toolchains`, verified against the release
+asset's SHA-256 digest, and extracted locally without changing system PATH.
+The digest and compiler identity are retained with the qualification evidence.
+TinyCC remains the WCRT C build baseline.
+
+## Verified GCC DLL foundation
+
+[REQ-0093](req-0093-gcc-cpp-dll-consumer.md) defines the first bounded consumer
+contract. `<stddef.h>` now preserves C++'s built-in `wchar_t`, and `<stdint.h>`
+exposes its existing integer surface to C++11 and later while preserving explicit
+`WCRT_C89` isolation. No runtime functions or Windows imports were added.
+
+The consumer compiles C++20 concepts/templates and automatic destruction,
+calls WCRT allocation, strings and temporary-stream I/O, shares WCRT errno and
+standard-output data, and exits through a WCRT callback. Compilation excludes
+host header search. Linking uses a GNU import library generated from WCRT's
+definition, `-nostdlib`, and an explicit entry point. Import inspection verifies
+that the executable depends only on WCRT/kernel32 and WCRT only on kernel32.
+
+| Gate | Result |
+| --- | --- |
+| GCC consumer against fresh x64 Release WCRT | [Pass](evidence/wfc-cpp/gcc-x64-release.json) |
+| GCC consumer against fresh x64 Debug WCRT | [Pass](evidence/wfc-cpp/gcc-x64-debug.json) |
+| C++11/20 integer headers, repeated includes and C89 isolation | Pass in both consumer records |
+| Existing TinyCC x64 C89 suite | All 15 cases pass |
+| Existing TC-0022 integer presence/behavior and C89 regression | Pass |
+| Existing TinyCC x64 Release static/DLL, POSIX and complex consumers | Pass |
+| Import-inventory and consumer import-gate Python tests | 10 tests pass |
+
+Run the bounded qualification after building WCRT, for example:
+
+```powershell
+./tools/build-wcrt.ps1 -Architecture x64 -Configuration Release `
+  -TinyCc ../tcc_package/out/build/x64-debug/package/tcc.exe `
+  -OutputRoot output/gcc-cpp-probe/wcrt
+python tools/test-gcc-cpp-consumer.py `
+  --gxx output/toolchains/w64devkit-2.11.0/w64devkit/bin/g++.exe `
+  --wcrt-build output/gcc-cpp-probe/wcrt/x64/Release `
+  --output output/gcc-cpp-probe/qualified
+```
+
+The runner records its own/source/header/tool/input hashes, compiler identity,
+commands, diagnostics, import tables and execution output. Retained evidence
+uses `{repository}` and `{tcc_package}` in place of machine-specific paths.
+It records uncommitted source context and does not claim release qualification.
+
+## Remaining compiler integration gaps
+
+[Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
+the actual static-link and standard-library compile commands and diagnostics.
+
+- The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
+  API references, and `.pdata` unwind relocations that the GNU PE linker cannot
+  use directly. Adding TinyCC's helper archive does not make that link pass.
+  A GNU-compatible object/archive build and unwind qualification are still needed.
+- The `std::string`/`std::vector`/exception probe fails during header compilation:
+  C99 wide-character declarations in WCRT's `<wchar.h>` are currently hidden in
+  C++ mode. The bounded header changes do not enable the entire C99 surface.
+- GCC's default x64 `long double` has 16-byte storage and 64 mantissa bits,
+  while WCRT's Windows runtime uses the TinyCC binary64 long-double ABI. This
+  needs an explicit compiler/runtime contract before enabling the corresponding
+  declarations or using a prebuilt C++ library across that boundary.
+- GNU startup, dynamic static initialization/destruction, exceptions, RTTI,
+  TLS, C++ allocation operators and libstdc++ remain unqualified. The passing
+  consumer has an explicit entry point and disables exceptions/RTTI. It proves
+  neither a full WFC build nor compatibility with existing MSVC C++ binaries.
+
+## Ordered implementation
+
+1. Rebuild controlled x64 Debug/Release WFC inputs and inventory the full
+   distributed binary set. Retain compiler identity, flags, binary hashes, and
+   exact source/dependency revisions. Complete x86/ARM64 coverage using CI
+   artifacts. Trace required DLLs and forwarded exports to close the graph.
+2. Extend the verified bounded GCC/G++ C++20 DLL consumer. Prove C linkage,
+   header parsing, object/import-library format, initialization and shutdown,
+   allocation ownership, and exception unwinding before integrating WFC.
+   Record Windows baseline and target architecture limits per toolchain.
+3. Build the selected C++ runtime/standard library against WCRT rather than
+   silently retaining its host CRT. Inventory its actual C and compiler helper
+   dependencies. Keep the MSVC-binary compatibility backlog explicit wherever
+   those artifacts must continue to work.
+4. Assign requirements and behavioral/ABI tests to each missing import family.
+   Prioritize allocator/errno boundaries, startup/on-exit/TLS, file/stream and
+   locale contracts, then exception/RTTI and standard-library dependencies.
+   An export-name match alone is insufficient, especially for `FILE`, exception
+   objects, debug heap metadata, or data owned by another runtime.
+5. Link and run representative WFC consumers, then the complete applicable
+   WFC suite. Re-run WCRT regressions and the Windows 2000 x86 import gate.
+   Close matrix rows only with retained evidence for the exact ABI/target.
+
+## Inventory tooling
+
+`tools/inventory-wfc-imports.py` uses Python's standard library and reads PE
+files without loading or executing them. It supports PE32/PE32+, x86/x64/ARM64,
+named and ordinal imports, ordinary imports, and RVA/legacy-VA delay imports.
+Unmapped/truncated structures and unterminated tables fail the run before any
+report is written. Inputs are explicit; the tool does not search the machine
+for DLLs or assume an unknown provider is supplied by Windows.
+
+From the WCRT repository, for example:
+
+```powershell
+python tools/inventory-wfc-imports.py `
+  ../wfc/out/build/windows-x64-debug/Debug/wfc.exe `
+  ../wfc/out/build/windows-x64-debug/Debug/wfcrt.dll `
+  ../wfc/out/build/windows-x64-debug/Debug/wfcvbrun.dll `
+  --source-revision (git -C ../wfc rev-parse HEAD) `
+  --output output/wfc-imports
+python -m unittest discover -s tests -p test_wfc_import_inventory.py
+```
+
+The command writes complete per-binary `imports.json` and `imports.csv` reports.
+The retained matrix groups rows by architecture, module, symbol, and kind and
+lists every inspected consumer; it omits absolute machine paths. A recorded
+source revision is supplied context, not a binary provenance assertion.
+
+Validation: seven synthetic-fixture tests pass, covering both PE widths, direct
+and delay imports, legacy delay addresses, ordinals, import-address-table
+fallback, absent imports, malformed/truncated inputs, provider classification,
+and CLI report generation with rejection of partial input sets.
+All six inspected x64 binaries independently match `dumpbin /imports`.

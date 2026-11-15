@@ -42,6 +42,7 @@
 *.profdata
 /test-results/
 /coverage/
+__pycache__/
 
 # Generated dependencies and temporary files
 *.d

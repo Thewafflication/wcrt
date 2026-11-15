@@ -1,0 +1,64 @@
+{
+  "sourceRevision": "9bb45ac5bdad0753ef9dfbe298c9363768f76276",
+  "sourceWorkingTree": "clean at inspection",
+  "binaryProvenance": "existing local outputs; not rebuilt; source revision is checkout context only",
+  "binaries": [
+    {
+      "binary": "windows-x64-debug/Debug/wfc.exe",
+      "sha256": "ef745edb4c2e5050aa4ef702f6d0b6254dcbd4de1c250986d9921a40101f765d",
+      "architecture": "x64",
+      "importCount": 565
+    },
+    {
+      "binary": "windows-x64-debug/Debug/wfcrt.dll",
+      "sha256": "0e890224e0ab36cea09c7630cc63e9e6aa9ffbb7e2a3c3487b18079f1ab27238",
+      "architecture": "x64",
+      "importCount": 553
+    },
+    {
+      "binary": "windows-x64-debug/Debug/wfcvbrun.dll",
+      "sha256": "d81c9be6cb36f2a05e96283c364618b3cfb47a63ddb90fab7e22be0f07a0c131",
+      "architecture": "x64",
+      "importCount": 295
+    },
+    {
+      "binary": "windows-x64-release/Release/wfc.exe",
+      "sha256": "5bd55bc95088a92be947401b7605020a3f2903924cbf967d48df84a590bb1256",
+      "architecture": "x64",
+      "importCount": 519
+    },
+    {
+      "binary": "windows-x64-release/Release/wfcrt.dll",
+      "sha256": "33a453db7084184783c475f36801b8349927e84688b267e7f0df7febb19bdfd1",
+      "architecture": "x64",
+      "importCount": 510
+    },
+    {
+      "binary": "windows-x64-release/Release/wfcvbrun.dll",
+      "sha256": "62e2edc2e3ce936cdc7d94321eae86c56df55458cf885fbcc6e91368e6a8ca58",
+      "architecture": "x64",
+      "importCount": 29
+    },
+    {
+      "binary": "windows-x86-debug/Debug/wfc.exe",
+      "sha256": "ceee42bfee586fc45efa80f7f886336f5fa787ba35967fce68b2800991b9fa9c",
+      "architecture": "x86",
+      "importCount": 99
+    },
+    {
+      "binary": "windows-arm64-debug/Debug/wfc.exe",
+      "sha256": "42f9ca2082dff100e17d613686dba503de2a1beabf323ce177f7b75f25fac98d",
+      "architecture": "arm64",
+      "importCount": 95
+    }
+  ],
+  "uniqueMatrixRows": 1148,
+  "totalImportEntries": 2665,
+  "uniqueRowsByProvider": {
+    "windows-api": 463,
+    "unclassified": 7,
+    "compiler-runtime": 358,
+    "c-runtime": 320
+  },
+  "scope": "Explicit binaries only. No recursive DLL/export/forwarder resolution, static dependencies, or ABI proof."
+}

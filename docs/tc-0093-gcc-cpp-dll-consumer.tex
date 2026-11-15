@@ -1,0 +1,25 @@
+% TC-0093 bounded GCC C++ consumer fragment.
+\def\TCID{TC-0093}
+\def\TCTitle{Bounded GCC C++ DLL consumer foundation}
+\def\TCPurpose{Verify REQ-0093 C++ header selection and C DLL ABI.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0093}
+\def\TCDesignRef{WFC C++ compatibility work plan; bounded DLL foundation.}
+\def\TCFeatureRef{\texttt{tests/cpp/integer-headers.cpp};
+\texttt{tests/cpp/language-consumer.cpp};
+\texttt{tools/test-gcc-cpp-consumer.py}.}
+\def\TCTestTechnique{Header compilation, import inspection and runtime consumer.}
+\def\TCPreconditions{Python 3, x64 MinGW GCC/G++ and dlltool; fresh WCRT DLL build.}
+\def\TCEnvironment{Native Windows x64; C++11/20 integer headers and C++20 consumer.}
+\def\TCAssumptions{Explicit entry point; exceptions/RTTI disabled; no libstdc++.}
+\def\TCInputData{Integer types/limits, repeated headers, C89 selector;
+allocation/string/stream operations, errno and exit callback.}
+\def\TCInitialState{Matching DLL, definition and packaged headers.}
+\def\TCProcedure{Compile header modes; generate GNU import library; compile with
+no host header search; link without default libraries; reject host CRT imports
+in consumer/runtime; execute and require exit callback output.}
+\def\TCExpectedResult{Header checks and behavior pass; only WCRT/kernel32
+consumer dependencies and kernel32 runtime dependencies.}
+\def\TCPostConditions{JSON retains identities, hashes, commands, imports,
+output and status; excluded C++ facilities remain unqualified.}
+\TCTemplate

@@ -23,6 +23,10 @@ require completion of MS0--MS6 or advance the ISO C11 milestone.
 
 ## Priority #1 — C++ library compatibility for every WFC import
 
+The [WFC compatibility work plan](docs/WFC-CPP-COMPATIBILITY.md) records the
+initial binary import matrix, toolchain findings, and implementation order.
+The initial inventory is partial; no C++ compatibility gate is complete yet.
+
 - [ ] Inventory every import required by WFC and its C++ library dependencies,
       recording the required symbols, target architectures, calling conventions,
       and ABI contracts in a compatibility matrix.

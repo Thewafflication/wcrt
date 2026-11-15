@@ -1,0 +1,39 @@
+"""Ensure the qualification cannot pass by linking a host CRT by accident."""
+
+import importlib.util
+from pathlib import Path
+import unittest
+
+SPEC = importlib.util.spec_from_file_location(
+    "gcc_probe", Path(__file__).resolve().parents[1] / "tools/test-gcc-cpp-consumer.py")
+PROBE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(PROBE)
+
+
+class ConsumerImportGateTests(unittest.TestCase):
+    def imports(self):
+        return [{"module": "wcrt.dll", "symbol": symbol, "kind": "direct"}
+                for symbol in ("malloc", "free", "tmpfile", "fread", "fclose", "atexit", "exit",
+                               "wcrt_errno", "__wcrt_stdout")] + [
+                    {"module": "kernel32.dll", "symbol": "ExitProcess", "kind": "direct"}]
+
+    def test_wcrt_boundary(self):
+        PROBE.audit_imports(self.imports())
+
+    def test_host_crt_and_missing_runtime_import_are_rejected(self):
+        for module in ("msvcrt.dll", "ucrtbase.dll", "libstdc++-6.dll", "vcruntime140.dll"):
+            with self.subTest(module=module), self.assertRaises(ValueError):
+                PROBE.audit_imports(self.imports() + [
+                    {"module": module, "symbol": "malloc", "kind": "direct"}])
+        with self.assertRaises(ValueError):
+            PROBE.audit_imports(self.imports()[1:])
+
+    def test_delay_import_is_rejected(self):
+        imports = self.imports()
+        imports[0]["kind"] = "delay"
+        with self.assertRaises(ValueError):
+            PROBE.audit_imports(imports)
+
+
+if __name__ == "__main__":
+    unittest.main()

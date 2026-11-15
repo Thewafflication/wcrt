@@ -1,0 +1,870 @@
+{
+  "test": "TC-0093",
+  "status": "Pass",
+  "scope": "x64 C++20 language/WCRT DLL ABI only",
+  "excluded": [
+    "C++ startup",
+    "static WCRT archive",
+    "exceptions",
+    "RTTI",
+    "TLS",
+    "libstdc++"
+  ],
+  "commands": [
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "g++.exe (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-dumpmachine"
+      ],
+      "exitCode": 0,
+      "stdout": "x86_64-w64-mingw32\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-std=c++11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-nostdinc",
+        "-nostdinc++",
+        "-I",
+        "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include",
+        "-fsyntax-only",
+        "{repository}\\tests\\cpp\\integer-headers.cpp"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-std=c++11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-nostdinc",
+        "-nostdinc++",
+        "-I",
+        "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include",
+        "-DWCRT_C89=1",
+        "-fsyntax-only",
+        "{repository}\\tests\\cpp\\integer-headers.cpp"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-nostdinc",
+        "-nostdinc++",
+        "-I",
+        "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include",
+        "-fsyntax-only",
+        "{repository}\\tests\\cpp\\integer-headers.cpp"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-nostdinc",
+        "-nostdinc++",
+        "-I",
+        "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include",
+        "-DWCRT_C89=1",
+        "-fsyntax-only",
+        "{repository}\\tests\\cpp\\integer-headers.cpp"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\dlltool.exe",
+        "-m",
+        "i386:x86-64",
+        "-d",
+        "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\wcrt.def",
+        "-D",
+        "wcrt.dll",
+        "-l",
+        "{repository}\\output\\gcc-cpp-probe\\qualified\\libwcrt.dll.a"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-builtin",
+        "-nostdinc",
+        "-nostdinc++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-DWCRT_DLL=1",
+        "-I",
+        "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include",
+        "-c",
+        "{repository}\\tests\\cpp\\language-consumer.cpp",
+        "-o",
+        "{repository}\\output\\gcc-cpp-probe\\qualified\\language-consumer.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-nostdlib",
+        "-Wl,--entry,wcrt_cpp_entry",
+        "-Wl,--subsystem,console",
+        "{repository}\\output\\gcc-cpp-probe\\qualified\\language-consumer.o",
+        "{repository}\\output\\gcc-cpp-probe\\qualified\\libwcrt.dll.a",
+        "-lkernel32",
+        "-o",
+        "{repository}\\output\\gcc-cpp-probe\\qualified\\language-consumer.exe"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\gcc-cpp-probe\\qualified\\language-consumer.exe"
+      ],
+      "exitCode": 0,
+      "stdout": "WCRT C++20 language/ABI consumer passed\n",
+      "stderr": ""
+    }
+  ],
+  "compiler": {
+    "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+    "sha256": "315c23bc298aba9eaf2aece174fa7fcb0e404247176663e6a4c7707a60f8e444",
+    "version": "g++.exe (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "target": "x86_64-w64-mingw32"
+  },
+  "inputs": [
+    {
+      "path": "{repository}\\tests\\cpp\\language-consumer.cpp",
+      "sha256": "27d188fcbcdf36e5b74e5245fb47ad5295823432cb803ea1d20823baff007fe1"
+    },
+    {
+      "path": "{repository}\\tools\\test-gcc-cpp-consumer.py",
+      "sha256": "5752525b9cb083c1ed00de9f34db0347d9a314ce1461b1f436fbe4acab1e38c5"
+    },
+    {
+      "path": "{repository}\\tools\\inventory-wfc-imports.py",
+      "sha256": "6416bd7db42e5c791e5e2a19a613f45e926134a440aae9037b3411eaf944fdff"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\wcrt.dll",
+      "sha256": "629499ef6f0595b80adc8c50415fbeda284946ee5c6f9e33216f1f83a60e43cb"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\wcrt.def",
+      "sha256": "6d2cec97c93b7d2e99bd6bd5e4f612b2e772d145a5fe9522c286f5b4a4b77479"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\dlltool.exe",
+      "sha256": "ce23d0f48c797fb36e7e4e547fffc7a4d58739d39917fab06ce2ff077b9e6ec2"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\assert.h",
+      "sha256": "18eec6bccebb1b91439a9a6b7a08a270380747c9d3c4de10e218eadb9dad22f1"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\complex.h",
+      "sha256": "399c8464316e14ad643d36fc8f499ea364011b382739c6e002b9bceb6ef291d7"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\ctype.h",
+      "sha256": "91f9eaa4d4f52abe6950c2c10006280c4ad967f2fa7963be23506914cc7eaeeb"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\direct.h",
+      "sha256": "54b1dea5decf263cd2ab233bf8f35c744932482411078af05b2d63f1285ad4e2"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\dirent.h",
+      "sha256": "accb42936246d746968928b43ebc19214862458ffb1080c6515370ea8e47c7a7"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\errno.h",
+      "sha256": "be6423d299f2e058b8f8bbbd041a848d3b597a6940a8d02e04fd0636c03cfe63"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\fcntl.h",
+      "sha256": "17b206e684b2d18fc2af7537bac8070be81de1b889394132fb9e85d74dda48c0"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\fenv.h",
+      "sha256": "d8d0342bdf55fdf1230b4f09b944acd0cf521c2b22cf3cad2cc369aef59a1365"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\float.h",
+      "sha256": "bf3916f92c0b7284165915306e9d66e54ec6df2727da80cd55adb8e08b3bacb2"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\fnmatch.h",
+      "sha256": "e64a964333b7977dc57577450f80c1a46415cce364d3c0c59ba2650f47864487"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\getopt.h",
+      "sha256": "2895d9629bc057832d52afa71aa478d09b9ff7653deff7a9baf7642831dd23bd"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\inttypes.h",
+      "sha256": "78b3498434d42260fecf3b0b24f85185a639dec69ebf7160b182002d15ea7c1d"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\io.h",
+      "sha256": "7d4e42910a1ee7ed4ce49cb3097c731a5fbe2ef57fc64591cb9b091ddffbb283"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\iso646.h",
+      "sha256": "8e34b068ba30dc83e5024f51697edc683dcf0e8faa4cb14ad755332f7db0973c"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\limits.h",
+      "sha256": "e8fd885fe9466beba7bcadd3c8046dec0d7a28608838e4b31d4a7b59fa5982c0"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\locale.h",
+      "sha256": "51b815d624485cadd9987c6fe82deabe5885b37869431d3217d1fb8daa2f0a07"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\math.h",
+      "sha256": "03499e31e094fe2929a40fa9d959c0e71c5cfae37f631222272f9cb51359f51a"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\memory.h",
+      "sha256": "8bdc1f15d75fd231a38df30138ea74c412860fed851756f6940260e8f2570946"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\pthread.h",
+      "sha256": "459f67b5401a6043bc0cc7b67f1ece37ad58494f6a8e089f9f88f00f45f75d5f"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\setjmp.h",
+      "sha256": "6b37a6496f4415fc418ffe0e034b3f6c937ddf0fd4e3ad3d26132367365a253d"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\share.h",
+      "sha256": "49cee5b36c2f9a575ead7625d44ce6633c09ac9f7e127826a8e16e5b1a302f85"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\signal.h",
+      "sha256": "5fd0597c12fc50a6bce952a7438303bd6b5e451e15a42c3e05bd3822f4b60648"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\stdarg.h",
+      "sha256": "5485d307bcb98686d5426a7f3e9786a57b335240a890cf214001700f6c139c50"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\stdbool.h",
+      "sha256": "ccddc23d2f9ebdcfe6d78e72c308b1cd48702c54b059566a48ebb8503ac70541"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\stddef.h",
+      "sha256": "83375905359033d482c3d7e9f719c0b592147fc754d68512c3d0812eda2129e0"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\stdint.h",
+      "sha256": "f6191981406f36ac52dc00d921fbfa278f4038b1b3f4fc7f23f7438cfef040d1"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\stdio.h",
+      "sha256": "9fd1d1795816e07be44716a13ce7f2d0962dfc5994b2a1707591ba2770b8bdf4"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\stdlib.h",
+      "sha256": "79da031bf9221360f340c32251788b0f45be3ba68669974390f79dcc69316835"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\string.h",
+      "sha256": "6f4d27a395f207bc2cabb14212e3be7a3ca09413731e88709301ab78dda6a5d8"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\strings.h",
+      "sha256": "5312748b0e57b3babc86d41ad99111f81fdcda0e44f77d44cbf640986329adbf"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\locking.h",
+      "sha256": "801a3c80ab99110131830a62baec834f92ef4c42088947a8cb35b18fe44ab496"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\mman.h",
+      "sha256": "8b389aded43dbf0997f3afe27be713b6029d7aa54158f3c010bf82fafebbb434"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\param.h",
+      "sha256": "4708052f3899b5b31042ce2abb21bed6487a81e9f69f0eab7289831de5d04e7a"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\stat.h",
+      "sha256": "43e89ab97eae7a2f308daba90931d457274eb678d51f6f9de6f6171e6532d805"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\time.h",
+      "sha256": "f3cd686c2f6c159e2f5680939abbff2ff5b1245c1af6a91eed51e890b9d42aaf"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\types.h",
+      "sha256": "3433affc13bfd3d9ecbed55c20e89a5fb21a38675a018747b81157781129d740"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\sys\\utime.h",
+      "sha256": "7594aedb797f24741ef36e2a5797e09067a982f901b1ee646942f0890d48e94a"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\tgmath.h",
+      "sha256": "97734c7bffa0db03f232dd72461fdad9e5022d5d0ff247a8c4d154dc568a0f4f"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\time.h",
+      "sha256": "8d220b840e051e087153c48b5b3f82082662d5ebe2595a395e2f672f8cceb915"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\unistd.h",
+      "sha256": "bb053e70d65343194337d798e2a2e5aca824bc408644c3306aa7ecf38262c60e"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\utime.h",
+      "sha256": "4e542b9358ad6796bdf5eaf92128a55bc5eee06fc228b51cfd5b8b34f05bf7ba"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\wchar.h",
+      "sha256": "24c51708878cc1274f3ed3fb27cdee7b1b98e6df88d0a99d87eb11f0cc38279b"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\wcrt\\cpu.h",
+      "sha256": "4650109ea435b3e189f479ca2e9c37cd0762e27e7e6bed514579b69779e74037"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\wcrt\\ms_types.h",
+      "sha256": "563eef7f365ac6bbee65ab1cd2b531592552b5840fe2c5df7a157499eadadf0a"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\wcrt\\restrict.h",
+      "sha256": "9d64e673479129f949e5e6a41bacfb03d54fcbd3535a5fe7a927374d9ee3c80f"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\wcrt\\thread_pool.h",
+      "sha256": "03104c2ff2f41c98ef748126230cfcbb5c16a47f04697934bfa9cf9c4e761534"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\wcrt\\x64\\Release\\include\\wctype.h",
+      "sha256": "9b922581a9e149e9ec93ae8a3e8e064568ed9c04b4599aea4ffae671cde69679"
+    },
+    {
+      "path": "{repository}\\tests\\cpp\\integer-headers.cpp",
+      "sha256": "33f049fdc0afe6624fe82f7593e8db504b4ad35aa4170086b52a40194ea23fc0"
+    }
+  ],
+  "imports": [
+    {
+      "module": "kernel32.dll",
+      "symbol": "ExitProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "__wcrt_stdout",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atexit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "exit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fclose",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fflush",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fputs",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fread",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "free",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "malloc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "rewind",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strcmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strcpy",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strlen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "tmpfile",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcrt_errno",
+      "kind": "direct"
+    }
+  ],
+  "runtimeImports": [
+    {
+      "module": "kernel32.dll",
+      "symbol": "CloseHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateEventA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateFileMappingA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateMutexA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreatePipe",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateProcessA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateSemaphoreA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateThread",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DuplicateHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "EnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ExitProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ExitThread",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FileTimeToLocalFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FindClose",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FindFirstFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FindNextFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FlushFileBuffers",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetConsoleMode",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentProcessId",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentThread",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetEnvironmentVariableA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetExitCodeProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileAttributesA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileAttributesExA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileInformationByHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileType",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFullPathNameA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLastError",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLogicalDrives",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetModuleHandleA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcAddress",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcessAffinityMask",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcessHeap",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcessTimes",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetStdHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemInfo",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemTimeAsFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetTempFileNameA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetTempPathA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "HeapAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "HeapFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "HeapReAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "InitializeCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "IsProcessorFeaturePresent",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LeaveCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LocalFileTimeToFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LockFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "MapViewOfFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "MoveFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ReadFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ReleaseMutex",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ReleaseSemaphore",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RemoveDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetCurrentDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetEndOfFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetEvent",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetFileAttributesA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetFilePointer",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetHandleInformation",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "Sleep",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsGetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsSetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TryEnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "UnlockFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "UnmapViewOfFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WaitForSingleObject",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WriteFile",
+      "kind": "direct"
+    }
+  ],
+  "executableSha256": "183c15f9b9f7313ebcdbddc9f600df01eca4d0ba3de4b43460d7ad626ca7d914",
+  "runtimeOutput": "WCRT C++20 language/ABI consumer passed",
+  "sourceContext": {
+    "baseRevision": "85e99789",
+    "workingTree": "uncommitted WFC compatibility changes",
+    "date": "2026-11-14"
+  }
+}

@@ -152,6 +152,12 @@ conforms to POSIX.1-2017.
 | [REQ-0091](req-0091-ms-utime32-route.md) | [TC-0091](tc-0091-ms-utime32-route.tex) | `<sys/utime.h>` | Explicit narrow source route | Legacy timestamp spellings mapped to existing 32-bit interfaces |
 | [REQ-0092](req-0092-ms-error-names.md) | [TC-0092](tc-0092-ms-error-names.tex) | `<errno.h>` | Selected Microsoft names | EIO/EFBIG vocabulary without POSIX surface selection |
 
+## C++ consumer foundation
+
+| Requirement | Test | Header | Profile | Coverage |
+| --- | --- | --- | --- | --- |
+| [REQ-0093](req-0093-gcc-cpp-dll-consumer.md) | [TC-0093](tc-0093-gcc-cpp-dll-consumer.tex) | `<stddef.h>`, `<stdint.h>` and selected C DLL interfaces | Bounded x64 GCC C++ consumer | C++11/20 integer headers and C89 isolation; C++20 DLL ABI without a host CRT; full C++ runtime excluded |
+
 ## Shared acceptance gates
 
 Every requirement is complete only when its header and implementation files
