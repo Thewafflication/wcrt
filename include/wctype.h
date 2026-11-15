@@ -6,8 +6,9 @@
 #ifndef WCRT_WCTYPE_H
 #define WCRT_WCTYPE_H
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 
 #include <wchar.h>
 

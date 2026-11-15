@@ -1,6 +1,6 @@
 # WFC C++ compatibility work plan
 
-Status: bounded GCC C++ DLL foundation verified; full compatibility in progress,
+Status: bounded GCC C++ DLL language and wide foundations verified; full compatibility in progress,
 2026-11-14.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
@@ -105,6 +105,36 @@ commands, diagnostics, import tables and execution output. Retained evidence
 uses `{repository}` and `{tcc_package}` in place of machine-specific paths.
 It records uncommitted source context and does not claim release qualification.
 
+## Verified GCC wide-character foundation
+
+[REQ-0094](req-0094-gcc-cpp-wide-consumer.md) extends the existing C DLL ABI to
+C++11/20 `<wchar.h>` and `<wctype.h>` consumers. The new `<wcrt/cpp_abi.h>`
+checks 16-bit `wchar_t` and WCRT's binary64 long-double contract. Incompatible
+GCC extended-precision modes now fail with an explicit `-mlong-double-64`
+diagnostic when the wide surface is selected. C89 selection remains isolated
+and does not activate those checks.
+
+The consumer verifies wide strings/memory, classification/mapping, the full
+32-bit WEOF sentinel, restartable C-locale conversion, 64-bit integer and
+binary64 long-double parsing, wide variadic formatting/scanning and a temporary
+wide stream round-trip. It uses `-mlong-double-64` and `-fno-builtin`: GCC's
+MinGW built-ins assume a 16-bit `wint_t`, while WCRT's stable ABI uses 32 bits.
+The same host-header exclusion, no-default-library link and import gate apply.
+
+| Gate | Result |
+| --- | --- |
+| Wide consumer against fresh x64 Release WCRT | [Pass](evidence/wfc-cpp/gcc-wide-x64-release.json) |
+| Wide consumer against fresh x64 Debug WCRT | [Pass](evidence/wfc-cpp/gcc-wide-x64-debug.json) |
+| Independent/repeated C++11/20 wide headers and C89 isolation | Pass in both records |
+| Explicit incompatible 80-bit long-double modes | Rejected as expected in both C++ editions |
+| Existing TinyCC TC-0031, TC-0032 and TC-0033 wide suites | Presence, C89 isolation and behavior pass |
+| Previous TC-0093 Release language consumer | Pass after the runner extension |
+| Consumer import-gate Python tests | Four cases pass, including profile-specific required imports |
+
+Use the existing qualification command with `--profile wide` and a distinct
+output directory. Historical REQ-0093 evidence remains retained unchanged;
+the wide records identify this later work set's exact source/header/tool hashes.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -114,13 +144,20 @@ the actual static-link and standard-library compile commands and diagnostics.
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot
   use directly. Adding TinyCC's helper archive does not make that link pass.
   A GNU-compatible object/archive build and unwind qualification are still needed.
-- The `std::string`/`std::vector`/exception probe fails during header compilation:
-  C99 wide-character declarations in WCRT's `<wchar.h>` are currently hidden in
-  C++ mode. The bounded header changes do not enable the entire C99 surface.
+- The original standard-library probe failed on hidden wide-character declarations;
+  REQ-0094 resolves that header visibility gap. The updated
+  [isolated standard-library assessment](evidence/wfc-cpp/standard-library-after-wide.json)
+  now reaches missing narrow C99 interfaces such as `isblank`, `lldiv_t`, `_Exit`,
+  `strtoll` and `strtof`. Those headers still need C++ exposure and ABI tests.
+- libstdc++ wrappers use `include_next`, so a simple `-I include` can skip WCRT
+  and silently include MinGW's host C headers. The updated assessment excludes
+  default header paths and explicitly orders C++ wrappers before WCRT and
+  compiler built-ins. A production C++ toolchain must preserve that boundary.
 - GCC's default x64 `long double` has 16-byte storage and 64 mantissa bits,
   while WCRT's Windows runtime uses the TinyCC binary64 long-double ABI. This
-  needs an explicit compiler/runtime contract before enabling the corresponding
-  declarations or using a prebuilt C++ library across that boundary.
+  is now checked by the wide C++ header contract. Other extended headers and the
+  C++ runtime still need qualification under the same contract before adoption;
+  passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
 - GNU startup, dynamic static initialization/destruction, exceptions, RTTI,
   TLS, C++ allocation operators and libstdc++ remain unqualified. The passing
   consumer has an explicit entry point and disables exceptions/RTTI. It proves

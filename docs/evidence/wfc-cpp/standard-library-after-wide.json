@@ -1,0 +1,36 @@
+{
+  "scope": "Header-only integration assessment, not runtime compatibility",
+  "status": "Fail",
+  "exitCode": 1,
+  "command": [
+    "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+    "-std=c++20",
+    "-mlong-double-64",
+    "-fno-builtin",
+    "-nostdinc",
+    "-nostdinc++",
+    "-isystem",
+    "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++",
+    "-isystem",
+    "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32",
+    "-isystem",
+    "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\backward",
+    "-isystem",
+    "{repository}\\include",
+    "-isystem",
+    "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+    "-fmax-errors=10",
+    "-c",
+    "{repository}\\tests\\cpp\\standard-library-probe.cpp",
+    "-o",
+    "{repository}\\output\\gcc-cpp-probe\\standard-library-isolated.o"
+  ],
+  "diagnostics": "In file included from {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/localefwd.h:44,\n                 from {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/string:48,\n                 from {repository}\\tests\\cpp\\standard-library-probe.cpp:5:\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cctype:89:11: error: 'isblank' has not been declared in '::'\n   89 |   using ::isblank;\n      |           ^~~~~~~\nIn file included from {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/ext/string_conversions.h:45,\n                 from {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/basic_string.h:4499,\n                 from {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/string:58:\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:210:11: error: 'lldiv_t' has not been declared in '::'\n  210 |   using ::lldiv_t;\n      |           ^~~~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:216:11: error: '_Exit' has not been declared in '::'\n  216 |   using ::_Exit;\n      |           ^~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:222:11: error: 'llabs' has not been declared in '::'\n  222 |   using ::llabs;\n      |           ^~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:224:10: error: 'lldiv_t' does not name a type; did you mean 'ldiv_t'?\n  224 |   inline lldiv_t\n      |          ^~~~~~~\n      |          ldiv_t\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:228:11: error: 'lldiv' has not been declared in '::'\n  228 |   using ::lldiv;\n      |           ^~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:240:11: error: 'atoll' has not been declared in '::'\n  240 |   using ::atoll;\n      |           ^~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:241:11: error: 'strtoll' has not been declared in '::'\n  241 |   using ::strtoll;\n      |           ^~~~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:242:11: error: 'strtoull' has not been declared in '::'\n  242 |   using ::strtoull;\n      |           ^~~~~~~~\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib:244:11: error: 'strtof' has not been declared in '::'\n  244 |   using ::strtof;\n      |           ^~~~~~\ncompilation terminated due to -fmax-errors=10.\n",
+  "sourceSha256": "e04a5c1db7855b92a63c2d9a12abdb1bc42aebb6d2d85716f9531cf07f7609da",
+  "gxxSha256": "315c23bc298aba9eaf2aece174fa7fcb0e404247176663e6a4c7707a60f8e444",
+  "sourceContext": {
+    "baseRevision": "7661e6f8",
+    "workingTree": "uncommitted REQ-0094 changes",
+    "date": "2026-11-14"
+  }
+}

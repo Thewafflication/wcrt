@@ -1,0 +1,25 @@
+% TC-0094 bounded GCC C++ wide consumer fragment.
+\def\TCID{TC-0094}
+\def\TCTitle{GCC C++ wide-character DLL consumer}
+\def\TCPurpose{Verify REQ-0094 wide headers, scalar ABI and C DLL calls.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0094}
+\def\TCDesignRef{WFC C++ compatibility work plan; bounded wide DLL profile.}
+\def\TCFeatureRef{\texttt{tests/cpp/wide-headers.cpp};
+\texttt{tests/cpp/wide-consumer.cpp};
+\texttt{tools/test-gcc-cpp-consumer.py --profile wide}.}
+\def\TCTestTechnique{Positive/negative compilation, import gate and native execution.}
+\def\TCPreconditions{Python 3; x64 GCC/G++, dlltool; fresh WCRT DLL and headers.}
+\def\TCEnvironment{Native Windows x64; Debug and Release runtime configurations.}
+\def\TCAssumptions{Binary64 long double; no builtins, host headers or default libraries.}
+\def\TCInputData{C++11/20 headers; C89 selector; 80-bit negative control;
+wide text, WEOF, conversion state, 64-bit numbers and temporary stream.}
+\def\TCInitialState{Matching WCRT DLL, definition and packaged headers.}
+\def\TCProcedure{Compile header modes, reject incompatible long double,
+generate GNU import library, compile/link explicit-entry consumer, inspect both
+images for host runtime dependencies, execute and require success output.}
+\def\TCExpectedResult{Positive checks pass, ABI negative controls fail as
+expected, all runtime checks pass without a host CRT.}
+\def\TCPostConditions{JSON retains hashes, identities, commands, expected
+failures, imports and output; full C++ runtime remains unqualified.}
+\TCTemplate

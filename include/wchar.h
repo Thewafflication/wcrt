@@ -6,8 +6,9 @@
 #ifndef WCRT_WCHAR_H
 #define WCRT_WCHAR_H
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 
 #include <stddef.h>
 #include <stdarg.h>
@@ -15,6 +16,7 @@
 #include <stdio.h>
 #include <time.h>
 #include <wcrt/restrict.h>
+#include <wcrt/cpp_abi.h>
 
 #ifndef WCRT_WINT_T_DEFINED
 #define WCRT_WINT_T_DEFINED

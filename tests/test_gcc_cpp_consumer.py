@@ -34,6 +34,19 @@ class ConsumerImportGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             PROBE.audit_imports(imports)
 
+    def test_wide_profile_requires_its_own_runtime_interfaces(self):
+        wide = [row for row in self.imports() if row["symbol"] not in {"malloc", "free", "fread", "atexit"}]
+        for symbol in ("wcscpy", "wcslen", "wcscmp", "wmemmove", "wmemcmp", "mbsinit", "mbrtowc",
+                       "wcrtomb", "wcstoll", "wcstoull", "wcstold", "swprintf", "swscanf",
+                       "fputws", "fgetws", "towlower", "towupper", "wctype", "wctrans",
+                       "iswctype", "towctrans", "btowc", "wctob"):
+            wide.append({"module": "wcrt.dll", "symbol": symbol, "kind": "direct"})
+        PROBE.audit_imports(wide, "wide")
+        with self.assertRaises(ValueError):
+            PROBE.audit_imports(wide[:-1], "wide")
+        with self.assertRaises(ValueError):
+            PROBE.audit_imports(wide, "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()
