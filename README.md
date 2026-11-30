@@ -224,6 +224,17 @@ tcc program.c $env:WCRT_HOME/x64/lib/libwcrt.a -o program.exe
 
 Replace `x64` with `x86` or `arm64` as appropriate.
 
+### Experimental GCC C++ DLL consumers
+
+The bounded x64 GCC C++11/20 header and C++20 DLL consumers use
+`-mlong-double-64 -fno-builtin` and `WCRT_DLL=1`. The binary64 flag is required
+when selecting modern `<stdlib.h>` or wide-character interfaces; GCC's default
+long-double ABI differs from WCRT's. The C++ headers now include selected C99
+narrow/wide interfaces and `max_align_t`, with explicit `WCRT_C89` isolation.
+See the [C++ compatibility work plan](docs/WFC-CPP-COMPATIBILITY.md) for
+repeatable qualification commands and exact scope. GNU startup, static linking,
+and full C++ standard-library linking/execution remain unqualified.
+
 ### Select strict C89 headers
 
 The supported TinyCC toolchains report a later `__STDC_VERSION__` even with

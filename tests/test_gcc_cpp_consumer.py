@@ -47,6 +47,15 @@ class ConsumerImportGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             PROBE.audit_imports(wide, "unknown")
 
+    def test_narrow_profile_requires_its_own_runtime_interfaces(self):
+        narrow = [row for row in self.imports() if row["symbol"] not in {"fread", "atexit"}]
+        for symbol in ("isblank", "strtoll", "strtoull", "atoll", "llabs", "lldiv",
+                       "strtof", "strtold", "snprintf", "vsnprintf", "vsscanf", "vfscanf"):
+            narrow.append({"module": "wcrt.dll", "symbol": symbol, "kind": "direct"})
+        PROBE.audit_imports(narrow, "narrow")
+        with self.assertRaises(ValueError):
+            PROBE.audit_imports(narrow[:-1], "narrow")
+
 
 if __name__ == "__main__":
     unittest.main()

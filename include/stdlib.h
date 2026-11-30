@@ -27,8 +27,10 @@ typedef struct { int quot; int rem; } div_t;
 /** @brief Quotient and remainder from long integer division. */
 typedef struct { long quot; long rem; } ldiv_t;
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
+#include <wcrt/cpp_abi.h>
 /** @brief Quotient and remainder from long-long integer division. */
 typedef struct { long long quot; long long rem; } lldiv_t;
 #endif
@@ -111,8 +113,9 @@ size_t mbstowcs(wchar_t *WCRT_RESTRICT destination,
 size_t wcstombs(char *WCRT_RESTRICT destination,
     const wchar_t *WCRT_RESTRICT source, size_t count);
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 void _Exit(int status);
 long long atoll(const char *string);
 long long llabs(long long value);

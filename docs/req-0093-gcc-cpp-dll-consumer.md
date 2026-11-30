@@ -17,6 +17,8 @@ GNU x64 import library from the matching WCRT definition, and link with
 `-nostdlib` and an explicit entry point. It shall verify C++20 language features,
 automatic-object destruction, WCRT allocation/free, temporary stream round-trip,
 shared errno storage, and execution of a WCRT `atexit` callback on normal exit.
+With the REQ-0095 C++ `<stdlib.h>` extension, this consumer uses
+`-mlong-double-64` to satisfy WCRT's explicit binary64 scalar ABI contract.
 The consumer shall import its tested runtime interfaces from `wcrt.dll` and
 Windows process termination from `kernel32.dll`. Both images' import tables
 shall be inspected before execution; any host CRT or C++ runtime dependency

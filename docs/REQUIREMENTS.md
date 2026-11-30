@@ -158,6 +158,7 @@ conforms to POSIX.1-2017.
 | --- | --- | --- | --- | --- |
 | [REQ-0093](req-0093-gcc-cpp-dll-consumer.md) | [TC-0093](tc-0093-gcc-cpp-dll-consumer.tex) | `<stddef.h>`, `<stdint.h>` and selected C DLL interfaces | Bounded x64 GCC C++ consumer | C++11/20 integer headers and C89 isolation; C++20 DLL ABI without a host CRT; full C++ runtime excluded |
 | [REQ-0094](req-0094-gcc-cpp-wide-consumer.md) | [TC-0094](tc-0094-gcc-cpp-wide-consumer.tex) | `<wchar.h>`, `<wctype.h>`, `<wcrt/cpp_abi.h>` | Bounded x64 GCC C++ wide consumer | Wide headers and C89 isolation; binary64 long-double ABI check; conversions, classification, WEOF, formatting/scanning and wide streams |
+| [REQ-0095](req-0095-gcc-cpp-narrow-consumer.md) | [TC-0095](tc-0095-gcc-cpp-narrow-consumer.tex) | Selected C99 narrow headers and C++ `<stddef.h>` | Bounded x64 GCC C++ narrow consumer | C++ C99 declarations, max alignment, binary64 ABI, variadic I/O and conversion calls; isolated string/vector/exception header compilation |
 
 ## Shared acceptance gates
 

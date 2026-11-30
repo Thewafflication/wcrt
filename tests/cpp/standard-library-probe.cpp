@@ -1,6 +1,6 @@
 /**
  * @file standard-library-probe.cpp
- * @brief Assesses the next libstdc++ integration boundary (not yet qualified).
+ * @brief Compiles the libstdc++ header boundary; its runtime is not qualified.
  */
 #include <string>
 #include <vector>

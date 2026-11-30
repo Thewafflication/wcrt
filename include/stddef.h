@@ -28,6 +28,20 @@ typedef __WCHAR_TYPE__ wchar_t;
 #endif
 #endif
 
+#if !defined(WCRT_C89) && defined(__cplusplus) && __cplusplus >= 201103L
+/** @brief Alignment sufficient for the consumer compiler's scalar types. */
+typedef union {
+    long long __integer;
+    long double __floating;
+#if defined(__GNUC__) && defined(__SIZEOF_INT128__)
+    __extension__ __int128 __wide_integer;
+#endif
+#if defined(__GNUC__) && defined(__SIZEOF_FLOAT128__)
+    __extension__ __float128 __extended;
+#endif
+} max_align_t;
+#endif
+
 /** @brief Integer null pointer constant. */
 #ifndef NULL
 #define NULL 0

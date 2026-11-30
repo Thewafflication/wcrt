@@ -1,0 +1,56 @@
+{
+  "scope": "Link-only assessment of prebuilt GNU support libraries; no execution or compatibility claim",
+  "status": "Fail",
+  "command": [
+    "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+    "-nostdlib",
+    "-Wl,--entry,main",
+    "{repository}\\output\\gcc-cpp-probe\\stdlib-narrow\\standard-library-probe.o",
+    "-Wl,--start-group",
+    "-lstdc++",
+    "-lsupc++",
+    "-lgcc",
+    "{repository}\\output\\gcc-cpp-probe\\narrow-release\\libwcrt.dll.a",
+    "-Wl,--end-group",
+    "-lkernel32",
+    "-o",
+    "{repository}\\output\\gcc-cpp-probe\\stdlib-link-assessment\\candidate.exe"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "diagnostics": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.a(eh_globals.o):eh_globals.cc:(.text$__cxa_get_globals_fast+0x2): undefined reference to `_tls_index'\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.a(eh_globals.o):eh_globals.cc:(.text$__cxa_get_globals+0x2): undefined reference to `_tls_index'\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.a(random.o):random.cc:(.text$_ZNSt12_GLOBAL__N_1L14__winxp_rand_sEPv+0xb): undefined reference to `__imp_rand_s'\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.a(random.o):random.cc:(.text$_ZNSt13random_device9_M_getvalEv+0x33): undefined reference to `__imp__errno'\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.a(random.o):random.cc:(.text$_ZNSt13random_device9_M_getvalEv+0xa2): undefined reference to `__imp__errno'\ncollect2.exe: error: ld returned 1 exit status\n",
+  "unresolvedSymbols": [
+    "__imp__errno",
+    "__imp_rand_s",
+    "_tls_index"
+  ],
+  "inputs": [
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\stdlib-narrow\\standard-library-probe.o",
+      "sha256": "a5b3237440b3f3372f3c45aa8aa83cd4ffb444ed87dc36e680b6257ef9751fd5"
+    },
+    {
+      "path": "{repository}\\output\\gcc-cpp-probe\\narrow-release\\libwcrt.dll.a",
+      "sha256": "ab61cc42842e186a8a021a429f8ba21603a21fd068e8d13d89c2cc0cf5470cc0"
+    }
+  ],
+  "archives": [
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a",
+      "sha256": "1dac1a60e8ad7ea6b81c0babf096bd987d1611ed6bc0a185ac40393235bb5271"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libsupc++.a",
+      "sha256": "8b495dc0c3925bdc7fae1e01676b90eb0ff1dfb0937e1bc2476a747c3bc9a376"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libgcc.a",
+      "sha256": "59efed2f5879cacbb86eb71981f66490ca5f1a263753b459b87b6beca95c8374"
+    }
+  ],
+  "sourceContext": {
+    "baseRevision": "7d0d9a67",
+    "workingTree": "uncommitted REQ-0095 changes",
+    "date": "2026-11-30"
+  }
+}

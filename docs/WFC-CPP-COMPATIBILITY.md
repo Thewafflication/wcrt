@@ -1,7 +1,8 @@
 # WFC C++ compatibility work plan
 
-Status: bounded GCC C++ DLL language and wide foundations verified; full compatibility in progress,
-2026-11-14.
+Status: bounded GCC C++ DLL language, wide and narrow foundations verified;
+isolated standard-library header compilation passes; full compatibility remains
+in progress, 2026-11-30.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
 ## Objective
@@ -135,6 +136,52 @@ Use the existing qualification command with `--profile wide` and a distinct
 output directory. Historical REQ-0093 evidence remains retained unchanged;
 the wide records identify this later work set's exact source/header/tool hashes.
 
+## Verified GCC narrow C99 and standard-library header foundation
+
+[REQ-0095](req-0095-gcc-cpp-narrow-consumer.md) exposes the existing C99
+interfaces in `<ctype.h>`, `<limits.h>`, `<stdarg.h>`, `<stdio.h>` and `<stdlib.h>`
+to C++11 and later while preserving explicit C89 isolation and C behavior.
+The C++ `<stdlib.h>` extension enforces the binary64 ABI because it now declares
+`strtold`; all three consumer profiles use `-mlong-double-64 -fno-builtin`.
+This flag requirement also applies to earlier language consumers that include
+modern `<stdlib.h>`; their earlier evidence remains a historical baseline.
+
+C++ `<stddef.h>` now supplies `max_align_t`, including available GNU extended
+scalar types even with binary64 long double. The narrow consumer verifies type
+alignment and WCRT allocation, signed/unsigned 64-bit conversions, signed division,
+float/long-double parsing, overflow errno, blank classification, bounded output
+and truncation, independent `va_copy` traversal, and variadic string/stream input.
+No runtime implementations, exports or OS imports were added.
+
+| Gate | Result |
+| --- | --- |
+| Narrow consumer against fresh x64 Release WCRT | [Pass](evidence/wfc-cpp/gcc-narrow-x64-release.json) |
+| Narrow consumer against fresh x64 Debug WCRT | [Pass](evidence/wfc-cpp/gcc-narrow-x64-debug.json) |
+| Independent/repeated C++11/20 narrow headers and C89 isolation | Pass in both records |
+| Explicit incompatible 80-bit long-double modes | Rejected as expected in both C++ editions |
+| Previous language and wide Release consumer profiles | Pass with the updated scalar contract |
+| Existing TinyCC x64 C89 suite | All 15 cases pass |
+| Existing TC-0023, TC-0025, TC-0028, TC-0029 and TC-0030 | Pass, including their C89 and exit/varargs/I/O checks |
+| Import inventory and consumer import-gate Python tests | 12 cases pass |
+| Isolated C++20 string/vector/exception source | [HeaderCompilePass](evidence/wfc-cpp/standard-library-header-pass.json) |
+
+Run the existing DLL qualification with `--profile narrow` and a distinct
+output directory. The separate header gate is:
+
+```powershell
+python tools/test-gcc-stdlib-headers.py `
+  --gxx output/toolchains/w64devkit-2.11.0/w64devkit/bin/g++.exe `
+  --wcrt-include output/gcc-cpp-probe/wcrt/x64/Release/include `
+  --output output/gcc-cpp-probe/stdlib-narrow
+```
+
+That gate disables default C/C++ header search, orders libstdc++ wrappers before
+WCRT and compiler headers, audits every included-header path, and retains hashes
+for 106 included headers in this run. It records unresolved object symbols rather
+than claiming executable compatibility. The remaining references include GNU
+startup, allocation/deallocation operators, exception handling, unwind and RTTI
+machinery. The compile result does not qualify prebuilt support-library ABIs.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -145,14 +192,20 @@ the actual static-link and standard-library compile commands and diagnostics.
   use directly. Adding TinyCC's helper archive does not make that link pass.
   A GNU-compatible object/archive build and unwind qualification are still needed.
 - The original standard-library probe failed on hidden wide-character declarations;
-  REQ-0094 resolves that header visibility gap. The updated
-  [isolated standard-library assessment](evidence/wfc-cpp/standard-library-after-wide.json)
-  now reaches missing narrow C99 interfaces such as `isblank`, `lldiv_t`, `_Exit`,
-  `strtoll` and `strtof`. Those headers still need C++ exposure and ABI tests.
+  REQ-0094 resolved that gap. The historical
+  [assessment after wide support](evidence/wfc-cpp/standard-library-after-wide.json)
+  identified missing narrow C99 interfaces; REQ-0095 now resolves those declarations
+  and the `max_align_t` blocker, and the isolated probe compiles successfully.
 - libstdc++ wrappers use `include_next`, so a simple `-I include` can skip WCRT
   and silently include MinGW's host C headers. The updated assessment excludes
   default header paths and explicitly orders C++ wrappers before WCRT and
   compiler built-ins. A production C++ toolchain must preserve that boundary.
+- A [link-only assessment](evidence/wfc-cpp/standard-library-link-gap.json) with
+  grouped prebuilt GNU support archives and the WCRT import library still fails
+  on `__imp__errno`, `__imp_rand_s` and `_tls_index`. These are concrete remaining
+  CRT/TLS requirements, not permission to substitute dummy globals or an insecure
+  random implementation. The candidate is not executed; source-built support
+  libraries still need ABI, initialization, threading and unwind qualification.
 - GCC's default x64 `long double` has 16-byte storage and 64 mantissa bits,
   while WCRT's Windows runtime uses the TinyCC binary64 long-double ABI. This
   is now checked by the wide C++ header contract. Other extended headers and the

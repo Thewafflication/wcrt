@@ -50,8 +50,9 @@ int _isascii(int character);
 int isascii(int character);
 #endif
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 /** @brief Tests whether a character is a space or horizontal tab. */
 int isblank(int character);
 #endif

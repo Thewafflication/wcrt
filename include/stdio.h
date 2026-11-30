@@ -85,8 +85,9 @@ int vfprintf(FILE *WCRT_RESTRICT stream,
 int vprintf(const char *WCRT_RESTRICT format, va_list arguments);
 int vsprintf(char *WCRT_RESTRICT destination,
     const char *WCRT_RESTRICT format, va_list arguments);
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 int vfscanf(FILE *WCRT_RESTRICT stream,
     const char *WCRT_RESTRICT format, va_list arguments);
 int vscanf(const char *WCRT_RESTRICT format, va_list arguments);

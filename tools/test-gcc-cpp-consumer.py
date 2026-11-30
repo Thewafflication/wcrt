@@ -1,4 +1,4 @@
-"""Qualify bounded x64 GCC C++20 language/wide -> WCRT DLL consumer boundaries.
+"""Qualify bounded x64 GCC C++20 language, wide and narrow WCRT DLL consumers.
 
 This deliberately excludes GNU startup, exceptions, RTTI, TLS, static objects,
 and libstdc++. It must not be used as evidence of full WFC C++ compatibility.
@@ -36,6 +36,10 @@ def audit_imports(imports, profile="language"):
                      "wcstold", "swprintf", "swscanf", "fputws", "fgetws",
                      "towlower", "towupper", "wctype", "wctrans", "iswctype", "towctrans",
                      "btowc", "wctob"}
+    elif profile == "narrow":
+        required |= {"isblank", "strtoll", "strtoull", "atoll", "llabs", "lldiv",
+                     "strtof", "strtold", "snprintf", "vsnprintf", "vsscanf", "vfscanf",
+                     "malloc", "free"}
     else:
         raise ValueError(f"unknown consumer profile: {profile}")
     actual = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
@@ -51,7 +55,7 @@ def main():
     parser.add_argument("--wcrt-build", required=True, type=Path,
                         help="fresh x64 build containing wcrt.dll, wcrt.def, include/")
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-cpp-consumer")
-    parser.add_argument("--profile", choices=("language", "wide"), default="language")
+    parser.add_argument("--profile", choices=("language", "wide", "narrow"), default="language")
     args = parser.parse_args()
     gxx = args.gxx.resolve(strict=True)
     dlltool = gxx.parent / "dlltool.exe"
@@ -60,7 +64,7 @@ def main():
     if output == build:
         parser.error("output must differ from the WCRT build directory")
     output.mkdir(parents=True, exist_ok=True)
-    test_id = "TC-0093" if args.profile == "language" else "TC-0094"
+    test_id = {"language": "TC-0093", "wide": "TC-0094", "narrow": "TC-0095"}[args.profile]
     record = {"test": test_id, "profile": args.profile, "status": "Fail",
               "scope": f"x64 C++20 {args.profile}/WCRT DLL ABI only",
               "excluded": ["C++ startup", "static WCRT archive", "exceptions", "RTTI", "TLS", "libstdc++"],
@@ -96,17 +100,20 @@ def main():
         record["inputs"] = [{"path": str(path), "sha256": sha256(path)} for path in inputs]
         if PE.PeImage(build / "wcrt.dll").architecture != "x64":
             raise ValueError("WCRT DLL must be x64")
-        header_source = ROOT / ("tests/cpp/integer-headers.cpp" if args.profile == "language"
-                                else "tests/cpp/wide-headers.cpp")
-        abi_flags = ["-mlong-double-64"] if args.profile == "wide" else []
+        header_source = ROOT / "tests/cpp" / {"language": "integer-headers.cpp",
+                                             "wide": "wide-headers.cpp",
+                                             "narrow": "narrow-headers.cpp"}[args.profile]
+        abi_flags = ["-mlong-double-64"]
         record["inputs"].append({"path": str(header_source), "sha256": sha256(header_source)})
         for standard in ("c++11", "c++20"):
             for c89 in (False, True):
                 run([gxx, f"-std={standard}", *abi_flags, "-fno-builtin", "-Wall", "-Wextra", "-Werror", "-pedantic-errors",
                      "-nostdinc", "-nostdinc++", "-I", build / "include",
                      *(["-DWCRT_C89=1"] if c89 else []), "-fsyntax-only", header_source])
-            if args.profile == "wide":
-                for header in ("wchar.h", "wctype.h"):
+            if args.profile in ("wide", "narrow"):
+                headers = (("wchar.h", "wctype.h") if args.profile == "wide" else
+                           ("ctype.h", "limits.h", "stdarg.h", "stdio.h", "stdlib.h"))
+                for header in headers:
                     run([gxx, f"-std={standard}", *abi_flags, "-fno-builtin", "-Wall", "-Wextra",
                          "-Werror", "-pedantic-errors", "-nostdinc", "-nostdinc++",
                          "-I", build / "include", "-x", "c++", "-fsyntax-only", build / "include" / header])
@@ -140,7 +147,7 @@ def main():
         record["executableSha256"] = sha256(exe)
         record["runtimeOutput"] = run([exe])
         expected_output = ("WCRT C++20 language/ABI consumer passed" if args.profile == "language"
-                           else "WCRT C++ wide ABI consumer passed")
+                           else f"WCRT C++ {args.profile} ABI consumer passed")
         if record["runtimeOutput"] != expected_output:
             raise ValueError("consumer exit callback did not report success")
         record["status"] = "Pass"

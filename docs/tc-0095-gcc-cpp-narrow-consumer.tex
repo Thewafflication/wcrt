@@ -1,0 +1,28 @@
+% TC-0095 GCC C++ narrow consumer fragment.
+\def\TCID{TC-0095}
+\def\TCTitle{GCC C++ narrow C99 consumer and header foundation}
+\def\TCPurpose{Verify REQ-0095 C++ C99 selection, scalar ABI and isolated wrappers.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0095}
+\def\TCDesignRef{WFC C++ work plan; bounded narrow consumer and compile-only gate.}
+\def\TCFeatureRef{\texttt{tests/cpp/narrow-headers.cpp};
+\texttt{tests/cpp/narrow-consumer.cpp};
+\texttt{tools/test-gcc-cpp-consumer.py --profile narrow};
+\texttt{tools/test-gcc-stdlib-headers.py}.}
+\def\TCTestTechnique{Header/ABI negative controls, import audit, native execution,
+and isolated standard-library header compilation.}
+\def\TCPreconditions{Python 3; x64 GCC/G++, dlltool, nm; fresh WCRT DLL and headers.}
+\def\TCEnvironment{Native Windows x64 Debug and Release.}
+\def\TCAssumptions{Binary64 long double; builtins/default libraries disabled;
+no host C header search; full C++ runtime is not qualified.}
+\def\TCInputData{C++11/20 headers and C89 selector; integer/floating conversions,
+varargs copies, truncated output, string/stream scans and aligned allocation.}
+\def\TCInitialState{Matching WCRT artifacts and explicit compiler input.}
+\def\TCProcedure{Compile header modes and ABI negative controls; link and inspect
+consumer/runtime; execute; compile the string/vector/exception probe with
+explicit wrapper/WCRT/compiler paths, audit headers and record unresolved symbols.}
+\def\TCExpectedResult{Narrow behavior passes without host runtime dependencies;
+header assessment reports compile-only success with remaining runtime references.}
+\def\TCPostConditions{JSON evidence retains hashes, commands, imports,
+diagnostics, output and compile-only runtime limitations.}
+\TCTemplate

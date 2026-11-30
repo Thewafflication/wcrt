@@ -35,8 +35,9 @@ typedef __builtin_va_list va_list;
 #define va_end(arguments) __builtin_va_end(arguments)
 #endif
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 /** @brief Creates an independent copy of a variable-argument traversal. */
 #define va_copy(destination, source) \
     __builtin_va_copy(destination, source)
