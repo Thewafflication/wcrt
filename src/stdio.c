@@ -247,6 +247,37 @@ FILE *fopen(const char *path, const char *mode)
     return stream;
 }
 
+FILE *_wfopen(const wchar_t *path, const wchar_t *mode)
+{
+    char mode_bytes[4];
+    size_t length = 0;
+    FILE *stream;
+    if (path == NULL || mode == NULL) {
+        errno = EINVAL;
+        return NULL;
+    }
+    while (mode[length] != L'\0') {
+        if (length == sizeof(mode_bytes) - 1 || mode[length] > 127) {
+            errno = EINVAL;
+            return NULL;
+        }
+        mode_bytes[length] = (char)mode[length];
+        ++length;
+    }
+    mode_bytes[length] = '\0';
+    stream = wcrt_allocate_stream();
+    if (stream == NULL) {
+        errno = EMFILE;
+        return NULL;
+    }
+    if (__wcrt_file_open_wide(stream, path, mode_bytes) != 0) {
+        wcrt_release_stream(stream);
+        return NULL;
+    }
+    stream->descriptor = (int)(stream - wcrt_streams) + 3;
+    return stream;
+}
+
 FILE *_fsopen(const char *path, const char *mode, int sharing)
 {
     FILE *stream = wcrt_allocate_stream();

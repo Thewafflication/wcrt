@@ -1,0 +1,20 @@
+% TC-0109 native Windows UTF-16 paths.
+\def\TCID{TC-0109}
+\def\TCTitle{Windows UTF-16 stream and directory paths}
+\def\TCPurpose{Verify REQ-0109 paths, stream modes and capacity handling.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0109}
+\def\TCDesignRef{WFC GNU runtime wide filesystem compatibility.}
+\def\TCFeatureRef{\texttt{tests/mscompat/wide-path.c}.}
+\def\TCTestTechnique{Native source and packaged consumer tests.}
+\def\TCPreconditions{TinyCC and a Windows volume accepting UTF-16 names.}
+\def\TCEnvironment{Native Windows x86 or x64.}
+\def\TCAssumptions{Each process owns its fixture under the test directory.}
+\def\TCInputData{BMP directory, supplementary filename, extended and invalid modes.}
+\def\TCInitialState{An empty fixture directory.}
+\def\TCProcedure{Create and enter the directory, query its name, test mode
+rejection, write and append binary data, reopen and verify the exact bytes.}
+\def\TCExpectedResult{Unicode paths round-trip and negative cases set their
+documented errors. Packaged imports exclude a host CRT.}
+\def\TCPostConditions{The fixture is removed.}
+\TCTemplate

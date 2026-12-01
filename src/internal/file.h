@@ -38,6 +38,7 @@ struct wcrt_file {
 };
 
 int __wcrt_file_open(FILE *stream, const char *path, const char *mode);
+int __wcrt_file_open_wide(FILE *stream, const wchar_t *path, const char *mode);
 int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
     int sharing);
 int __wcrt_file_open_flags(FILE *stream, const char *path, int flags);

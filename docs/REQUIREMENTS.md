@@ -154,6 +154,7 @@ conforms to POSIX.1-2017.
 | [REQ-0104](req-0104-ms-rand-s.md) | [TC-0104](tc-0104-ms-rand-s.tex) | `<stdlib.h>` | Microsoft compatibility | Secure random integers from the Windows system RNG |
 | [REQ-0106](req-0106-ms-thread-ex.md) | [TC-0106](tc-0106-ms-thread-ex.tex) | `<process.h>` | Microsoft compatibility | Native thread creation, suspended start, thread ID and exit status |
 | [REQ-0107](req-0107-gnu-crt-diagnostics.md) | [TC-0107](tc-0107-gnu-crt-diagnostics.tex) | `<wcrt/gnu_crt.h>` | GNU archive C ABI | WCRT standard streams, bounded formatting and assertion diagnostics |
+| [REQ-0109](req-0109-ms-wide-path.md) | [TC-0109](tc-0109-ms-wide-path.tex) | `<stdio.h>`, `<direct.h>` | Microsoft compatibility | UTF-16 stream open, directory creation and working directory |
 
 ## C++ consumer foundation
 

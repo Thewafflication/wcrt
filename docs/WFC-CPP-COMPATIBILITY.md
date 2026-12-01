@@ -271,6 +271,12 @@ the actual static-link and standard-library compile commands and diagnostics.
 - The file/regex link assessment needs the native wide filesystem family and
   additional MinGW numeric/stdio helpers. WCRT now supplies the errno getter
   and setter, the locale width accessor and 64-bit stream positioning.
+  [REQ-0109](req-0109-ms-wide-path.md) also supplies `_wfopen`, `_wmkdir`,
+  `_wchdir` and `_wgetcwd`. Native x86 and x64 source and packaged consumers
+  pass with Unicode fixtures. WCRT's x86 DLL import audit passes. A separate
+  link of WFC's legacy static executable against the new archive adds
+  `CreateFileW` to the prior WCRT kernel32 import set. WFC's pinned allowlist
+  already differs from that prior set, so repinning needs a WFC audit update.
   The prebuilt archive's wide codecvt declarations also use a different
   `mbstate_t` ABI. The full file and stream workload remains unqualified.
 - Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built

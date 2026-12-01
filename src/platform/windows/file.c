@@ -53,6 +53,9 @@
 __declspec(dllimport) void *WCRT_WINAPI CreateFileA(const char *path,
     unsigned long access, unsigned long sharing, void *security,
     unsigned long creation, unsigned long attributes, void *template_file);
+__declspec(dllimport) void *WCRT_WINAPI CreateFileW(const wchar_t *path,
+    unsigned long access, unsigned long sharing, void *security,
+    unsigned long creation, unsigned long attributes, void *template_file);
 __declspec(dllimport) int WCRT_WINAPI CloseHandle(void *handle);
 __declspec(dllimport) int WCRT_WINAPI ReadFile(void *handle, void *buffer,
     unsigned long count, unsigned long *read_count, void *overlapped);
@@ -134,8 +137,8 @@ static int wcrt_file_sharing(int sharing, unsigned long *share_mode)
     return 0;
 }
 
-int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
-    int sharing)
+static int wcrt_file_open_stream(FILE *stream, const void *path,
+    const char *mode, int sharing, int wide_path)
 {
     unsigned long access = 0;
     unsigned long share_mode;
@@ -146,7 +149,8 @@ int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
     int translation = 0;
     char first;
 
-    if (stream == NULL || path == NULL || *path == '\0' ||
+    if (stream == NULL || path == NULL || (wide_path ?
+        *(const wchar_t *)path == L'\0' : *(const char *)path == '\0') ||
         mode == NULL || *mode == '\0') {
         errno = EINVAL;
         return -1;
@@ -190,8 +194,11 @@ int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
     if (translation == 'b') {
         flags |= WCRT_FILE_BINARY;
     }
-    stream->handle = CreateFileA(path, access, share_mode, NULL, creation,
-        WCRT_NORMAL_ATTRIBUTE, NULL);
+    stream->handle = wide_path ?
+        CreateFileW((const wchar_t *)path, access, share_mode, NULL, creation,
+            WCRT_NORMAL_ATTRIBUTE, NULL) :
+        CreateFileA((const char *)path, access, share_mode, NULL, creation,
+            WCRT_NORMAL_ATTRIBUTE, NULL);
     if (stream->handle == WCRT_INVALID_HANDLE) {
         unsigned long error = GetLastError();
         stream->handle = NULL;
@@ -216,6 +223,17 @@ int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
         __wcrt_file_seek(stream, 0, SEEK_END, NULL);
     }
     return 0;
+}
+
+int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
+    int sharing)
+{
+    return wcrt_file_open_stream(stream, path, mode, sharing, 0);
+}
+
+int __wcrt_file_open_wide(FILE *stream, const wchar_t *path, const char *mode)
+{
+    return wcrt_file_open_stream(stream, path, mode, _SH_DENYNO, 1);
 }
 
 int __wcrt_file_open_flags(FILE *stream, const char *path, int open_flags)

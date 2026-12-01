@@ -32,13 +32,18 @@
 
 __declspec(dllimport) int WCRT_WINAPI CreateDirectoryA(const char *path,
     void *security);
+__declspec(dllimport) int WCRT_WINAPI CreateDirectoryW(const wchar_t *path,
+    void *security);
 __declspec(dllimport) int WCRT_WINAPI SetCurrentDirectoryA(const char *path);
+__declspec(dllimport) int WCRT_WINAPI SetCurrentDirectoryW(const wchar_t *path);
 __declspec(dllimport) int WCRT_WINAPI RemoveDirectoryA(const char *path);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetFileAttributesA(
     const char *path);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetLastError(void);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetCurrentDirectoryA(
     unsigned long size, char *buffer);
+__declspec(dllimport) unsigned long WCRT_WINAPI GetCurrentDirectoryW(
+    unsigned long size, wchar_t *buffer);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetLogicalDrives(void);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetFullPathNameA(
     const char *path, unsigned long size, char *buffer, char **file_part);
@@ -105,18 +110,32 @@ char *_getdcwd(int drive, char *buffer, int size)
     return _fullpath(buffer, relative, (size_t)size);
 }
 
+static int wcrt_chdir_failure(void)
+{
+    unsigned long error = GetLastError();
+    errno = error == WCRT_ERROR_ACCESS_DENIED ||
+        error == WCRT_ERROR_SHARING_VIOLATION ? EACCES : ENOENT;
+    return -1;
+}
+
 int _chdir(const char *path)
 {
-    unsigned long error;
     if (path == NULL) {
         errno = EINVAL;
         return -1;
     }
     if (SetCurrentDirectoryA(path)) return 0;
-    error = GetLastError();
-    errno = error == WCRT_ERROR_ACCESS_DENIED ||
-        error == WCRT_ERROR_SHARING_VIOLATION ? EACCES : ENOENT;
-    return -1;
+    return wcrt_chdir_failure();
+}
+
+int _wchdir(const wchar_t *path)
+{
+    if (path == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+    if (SetCurrentDirectoryW(path)) return 0;
+    return wcrt_chdir_failure();
 }
 
 /** @brief Recognizes canonical drive and UNC share root paths. */
@@ -192,27 +211,38 @@ int _rmdir(const char *path)
     return -1;
 }
 
-int _mkdir(const char *path)
+static int wcrt_mkdir_failure(void)
 {
-    unsigned long error;
-
-    if (path == 0) {
-        errno = EINVAL;
-        return -1;
-    }
-    if (CreateDirectoryA(path, 0)) return 0;
-    error = GetLastError();
+    unsigned long error = GetLastError();
     if (error == WCRT_ERROR_ALREADY_EXISTS) {
         errno = EEXIST;
     } else if (error == WCRT_ERROR_FILE_NOT_FOUND ||
         error == WCRT_ERROR_PATH_NOT_FOUND) {
         errno = ENOENT;
-    } else if (error == WCRT_ERROR_ACCESS_DENIED) {
-        errno = EACCES;
     } else {
         errno = EACCES;
     }
     return -1;
+}
+
+int _mkdir(const char *path)
+{
+    if (path == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+    if (CreateDirectoryA(path, NULL)) return 0;
+    return wcrt_mkdir_failure();
+}
+
+int _wmkdir(const wchar_t *path)
+{
+    if (path == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+    if (CreateDirectoryW(path, NULL)) return 0;
+    return wcrt_mkdir_failure();
 }
 
 char *_getcwd(char *buffer, int size)
@@ -238,6 +268,45 @@ char *_getcwd(char *buffer, int size)
         wcrt_path_error(length >= (unsigned long)size ?
             WCRT_ERROR_INSUFFICIENT_BUFFER : GetLastError());
         if (allocated) free(result);
+        return NULL;
+    }
+    return result;
+}
+
+wchar_t *_wgetcwd(wchar_t *buffer, int size)
+{
+    unsigned long capacity;
+    unsigned long length;
+    wchar_t *result = buffer;
+    if (size <= 0) {
+        if (buffer != NULL) {
+            errno = EINVAL;
+            return NULL;
+        }
+        capacity = GetCurrentDirectoryW(0, NULL);
+        if (capacity == 0) {
+            wcrt_path_error(GetLastError());
+            return NULL;
+        }
+    } else {
+        capacity = (unsigned long)size;
+    }
+    if (result == NULL) {
+        if (capacity > (size_t)-1 / sizeof(*result)) {
+            errno = ERANGE;
+            return NULL;
+        }
+        result = (wchar_t *)malloc((size_t)capacity * sizeof(*result));
+        if (result == NULL) {
+            errno = ENOMEM;
+            return NULL;
+        }
+    }
+    length = GetCurrentDirectoryW(capacity, result);
+    if (length == 0 || length >= capacity) {
+        wcrt_path_error(length >= capacity ?
+            WCRT_ERROR_INSUFFICIENT_BUFFER : GetLastError());
+        if (buffer == NULL) free(result);
         return NULL;
     }
     return result;

@@ -53,6 +53,8 @@ int fclose(FILE *stream);
 int fflush(FILE *stream);
 FILE *fopen(const char *WCRT_RESTRICT path,
     const char *WCRT_RESTRICT mode);
+/** @brief Opens a stream at a native UTF-16 Windows path. */
+FILE *_wfopen(const wchar_t *path, const wchar_t *mode);
 /** @brief Opens a stream with an explicit Microsoft file-sharing mode. */
 FILE *_fsopen(const char *path, const char *mode, int sharing);
 /** @brief Opens a file through the Microsoft secure-CRT contract. */
