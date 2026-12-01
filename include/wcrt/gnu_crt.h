@@ -4,6 +4,8 @@
 
 #include <stdio.h>
 
+struct _stat64;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,6 +29,10 @@ int __cdecl fseeko64(FILE *stream, wcrt_ms_int64 offset, int origin);
 __declspec(dllimport)
 #endif
 wcrt_ms_int64 __cdecl ftello64(FILE *stream);
+
+int __cdecl fstat64(int descriptor, struct _stat64 *result);
+int __cdecl ftruncate64(int descriptor, wcrt_ms_int64 size);
+wcrt_ms_int64 __cdecl lseek64(int descriptor, wcrt_ms_int64 offset, int origin);
 
 int __cdecl __ms_vsnprintf(char *destination, size_t count,
     const char *format, va_list arguments);

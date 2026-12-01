@@ -57,7 +57,7 @@ int __wcrt_file_write(FILE *stream, const void *buffer, size_t count,
 int __wcrt_file_seek(FILE *stream, long long offset, int origin,
     long long *position);
 int __wcrt_file_flush(FILE *stream);
-int __wcrt_file_resize(FILE *stream, long size);
+int __wcrt_file_resize(FILE *stream, long long size);
 /** @brief Returns one snapshot of the process low-level creation mask. */
 int __wcrt_file_creation_mask(void);
 int __wcrt_file_is_terminal(FILE *stream);

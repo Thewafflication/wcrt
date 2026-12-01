@@ -599,11 +599,16 @@ wcrt_ms_int64 _filelengthi64(int descriptor)
 }
 
 /** @brief Resizes a live descriptor through the raw Windows backend. */
-int _chsize(int descriptor, long size)
+int __cdecl ftruncate64(int descriptor, wcrt_ms_int64 size)
 {
     FILE *stream = wcrt_descriptor_stream(descriptor);
     if (stream == NULL) { errno = EBADF; return -1; }
     return __wcrt_file_resize(stream, size);
+}
+
+int _chsize(int descriptor, long size)
+{
+    return ftruncate64(descriptor, size);
 }
 
 /** @brief Rejects regular-file sizes outside the signed 32-bit return range. */
@@ -620,6 +625,11 @@ long _filelength(int descriptor)
 off_t lseek(int descriptor, off_t offset, int origin)
 {
     return (off_t)wcrt_descriptor_seek(descriptor, offset, origin);
+}
+
+wcrt_ms_int64 __cdecl lseek64(int descriptor, wcrt_ms_int64 offset, int origin)
+{
+    return _lseeki64(descriptor, offset, origin);
 }
 
 int _commit(int descriptor)

@@ -6,6 +6,7 @@
 #include <io.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <wcrt/gnu_crt.h>
 #include <windows.h>
 
 #include "../../internal/stat.h"
@@ -185,6 +186,11 @@ int __cdecl _fstat64(int descriptor, struct _stat64 *result)
         __wcrt_status_handle((void *)handle, &status) != 0) return -1;
     wcrt_status_microsoft(&status, result);
     return 0;
+}
+
+int __cdecl fstat64(int descriptor, struct _stat64 *result)
+{
+    return _fstat64(descriptor, result);
 }
 
 int _access(const char *path, int mode)

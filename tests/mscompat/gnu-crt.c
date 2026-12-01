@@ -2,6 +2,7 @@
 #include <string.h>
 #include <errno.h>
 #include <locale.h>
+#include <sys/stat.h>
 #include <wcrt/gnu_crt.h>
 
 static int format(char *output, size_t count, const char *pattern, ...)
@@ -19,6 +20,8 @@ int main(int count, char **arguments)
     char recorded[5] = { 'x', 'x', 'x', 'x', '!' };
     const wcrt_ms_int64 far = ((wcrt_ms_int64)1 << 33) + 123;
     FILE *stream;
+    struct _stat64 metadata;
+    int descriptor;
     int result = 0;
     if (count > 1 && arguments[1][0] == 'f') {
         _assert("gnu archive", "gnu-crt.c", 4294967295U);
@@ -43,6 +46,14 @@ int main(int count, char **arguments)
     if (_fseeki64(stream, -23, SEEK_CUR) != 0 ||
         _ftelli64(stream) != far - 23 || _fseeki64(stream, 0, SEEK_END) != 0 ||
         ftello64(stream) != 0) result = 9;
+    descriptor = _fileno(stream);
+    if (descriptor < 0 || lseek64(descriptor, far, SEEK_SET) != far ||
+        ftruncate64(descriptor, 3) != 0 || ftello64(stream) != far ||
+        fstat64(descriptor, &metadata) != 0 || metadata.st_size != 3) result = 11;
+    if (ftruncate64(descriptor, -4294967289LL) != -1 || errno != EINVAL ||
+        fstat64(descriptor, &metadata) != 0 || metadata.st_size != 3) result = 12;
+    if (lseek64(descriptor, 0, SEEK_SET) != 0 || fgetc(stream) != 0 ||
+        fgetc(stream) != 0 || fgetc(stream) != 0 || fgetc(stream) != EOF) result = 13;
     if (fclose(stream) != 0) result = 10;
     return result;
 }

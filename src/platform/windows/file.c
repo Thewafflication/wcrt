@@ -478,7 +478,7 @@ int __wcrt_file_seek(FILE *stream, long long offset, int origin,
 }
 
 /** @brief Performs raw checked resizing and restores the borrowed position. */
-int __wcrt_file_resize(FILE *stream, long size)
+int __wcrt_file_resize(FILE *stream, long long size)
 {
     struct _stat64 status;
     long long original_position;
@@ -512,7 +512,7 @@ int __wcrt_file_resize(FILE *stream, long size)
         }
     } else {
         memset(zeros, 0, sizeof(zeros));
-        remaining = (long long)size - status.st_size;
+        remaining = size - status.st_size;
         while (remaining > 0) {
             request = remaining > sizeof(zeros) ? sizeof(zeros) :
                 (unsigned long)remaining;
