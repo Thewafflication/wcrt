@@ -1,7 +1,6 @@
-"""Compile the C++20 string/vector/exception probe with isolated WCRT headers.
+"""Compile the isolated C++20 header probe or exercise the bounded GNU runtime.
 
-This is a compile-only gate. It does not link or execute libstdc++, nor qualify
-GNU startup, allocation operators, exception machinery, or prebuilt libraries.
+The runtime mode uses the supplied x64 WCRT DLL and w64devkit archives.
 """
 
 import argparse
@@ -10,6 +9,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import importlib.util
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,15 +22,21 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gxx", required=True, type=Path)
-    parser.add_argument("--wcrt-include", required=True, type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--wcrt-include", type=Path)
+    inputs.add_argument("--wcrt-build", type=Path, help="run the runtime probe with a packaged x64 WCRT build")
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-stdlib-headers")
     args = parser.parse_args()
     gxx = args.gxx.resolve(strict=True)
-    include = args.wcrt_include.resolve(strict=True)
+    build = args.wcrt_build.resolve(strict=True) if args.wcrt_build else None
+    include = (build / "include" if build else args.wcrt_include).resolve(strict=True)
     output = args.output.resolve()
+    if output == build:
+        parser.error("output must differ from the WCRT build directory")
     output.mkdir(parents=True, exist_ok=True)
-    record = {"scope": "C++20 standard-library header compilation only; no linking or execution",
-              "status": "Fail", "commands": []}
+    scope = ("Bounded single-threaded x64 GNU C++ runtime and WCRT DLL probe" if build else
+             "C++20 standard-library header compilation")
+    record = {"scope": scope, "status": "Fail", "commands": []}
 
     def run(command):
         result = subprocess.run([str(arg) for arg in command], cwd=output, capture_output=True,
@@ -51,14 +58,16 @@ def main():
             if not header.is_file():
                 raise ValueError(f"required header is unavailable: {header}")
         nm = gxx.parent / "nm.exe"
-        source = ROOT / "tests/cpp/standard-library-probe.cpp"
+        source = ROOT / "tests/cpp" / ("standard-library-runtime.cpp" if build else "standard-library-probe.cpp")
         record["compiler"] = {"path": str(gxx), "sha256": sha256(gxx), "target": target,
                               "version": run([gxx, "--version"]).stdout.strip()}
         record["inputs"] = [{"path": str(path), "sha256": sha256(path)}
                             for path in (source, Path(__file__).resolve(), nm)]
-        obj = output / "standard-library-probe.o"
+        obj = output / f"{source.stem}.o"
         command = [gxx, "-std=c++20", "-mlong-double-64", "-fno-builtin", "-DWCRT_DLL=1",
                    "-Wall", "-Wextra", "-Werror", "-nostdinc", "-nostdinc++"]
+        if build:
+            command += ["-DWCRT_MS_ERRNO=1"]
         # libstdc++ uses include_next: its wrappers must precede WCRT's C
         # headers. No MinGW C runtime headers belong in this search path.
         for directory in (cpp, cpp / target, cpp / "backward", include, builtins):
@@ -78,13 +87,73 @@ def main():
                              for path in sorted(dependencies)]
         record["objectSha256"] = sha256(obj)
         record["undefinedSymbols"] = run([nm, "--undefined-only", "--format=posix", obj]).stdout.splitlines()
-        record["status"] = "HeaderCompilePass"
+        if build:
+            audit_and_run_runtime(build, output, gxx, obj, run, record)
+        else:
+            record["status"] = "HeaderCompilePass"
     except Exception as error:
         record["error"] = str(error)
         raise
     finally:
         (output / "result.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-    print(f"C++20 header compilation passed; runtime unqualified: {output / 'result.json'}")
+    print(f"{record['status']}: {output / 'result.json'}")
+
+
+def audit_and_run_runtime(build, output, gxx, obj, run, record):
+    pe_path = ROOT / "tools/inventory-wfc-imports.py"
+    spec = importlib.util.spec_from_file_location("wfc_imports", pe_path)
+    pe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pe)
+    dlltool = gxx.parent / "dlltool.exe"
+    import_library = output / "libwcrt.dll.a"
+    runtime = build / "wcrt.dll"
+    definition = build / "wcrt.def"
+    archive_names = ("libstdc++.a", "libsupc++.a", "libgcc.a", "libmingw32.a", "libwinpthread.a")
+    archives = []
+    for name in archive_names:
+        path = Path(run([gxx, f"-print-file-name={name}"]).stdout.strip())
+        if not path.is_absolute() or not path.is_file():
+            raise ValueError(f"GCC could not locate {name}")
+        archives.append(path.resolve(strict=True))
+    record["inputs"].extend({"path": str(path), "sha256": sha256(path)}
+                            for path in [pe_path, dlltool, runtime, definition, *archives])
+    runtime_image = pe.PeImage(runtime)
+    if runtime_image.architecture != "x64":
+        raise ValueError("WCRT DLL must target x64")
+    run([dlltool, "-m", "i386:x86-64", "-d", definition, "-D", "wcrt.dll", "-l", import_library])
+    exe = output / "standard-library-runtime.exe"
+    providers = {"_tls_index": "libmingw32.a", **dict.fromkeys(
+        ("pthread_mutex_lock", "pthread_mutex_unlock", "pthread_mutex_destroy"), "libwinpthread.a")}
+    trace_flags = [f"-Wl,--trace-symbol,{symbol}" for symbol in providers]
+    link = run([gxx, "-nostdlib", "-Wl,--entry,wcrt_cpp_entry,--subsystem,console", *trace_flags, obj,
+                "-Wl,--start-group", *archives, import_library, "-Wl,--end-group", "-lkernel32", "-o", exe])
+    for symbol, archive in providers.items():
+        providers_found = [line for line in link.stderr.splitlines() if line.endswith(f"definition of {symbol}")]
+        if len(providers_found) != 1 or f"/{archive}(" not in providers_found[0].replace("\\", "/"):
+            raise ValueError(f"{symbol} did not resolve to {archive}")
+
+    executable = pe.PeImage(exe)
+    if executable.architecture != "x64" or len(executable.directories) <= 9 or not all(executable.directories[9]):
+        raise ValueError("expected an x64 executable with a native PE TLS directory")
+    imports = executable.imports()
+    runtime_imports = runtime_image.imports()
+    if {row["module"] for row in imports} != {"wcrt.dll", "kernel32.dll"}:
+        raise ValueError("unexpected executable imports")
+    if {row["module"] for row in runtime_imports} != {"kernel32.dll"}:
+        raise ValueError("unexpected WCRT imports")
+    wcrt_symbols = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
+    required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit"}
+    if not required <= wcrt_symbols or any(symbol.startswith("pthread_") for symbol in wcrt_symbols):
+        raise ValueError("unexpected C runtime or pthread symbol provider")
+    record["imports"] = imports
+    record["runtimeImports"] = runtime_imports
+    record["tlsDirectory"] = executable.directories[9]
+    record["executableSha256"] = sha256(exe)
+    shutil.copyfile(runtime, output / "wcrt.dll")
+    record["runtimeOutput"] = run([exe]).stdout.strip()
+    if record["runtimeOutput"] != "WCRT GNU C++ runtime probe passed":
+        raise ValueError("C++ runtime shutdown check did not complete")
+    record["status"] = "RuntimePass"
 
 
 if __name__ == "__main__":

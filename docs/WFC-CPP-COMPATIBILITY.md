@@ -1,8 +1,7 @@
 # WFC C++ compatibility work plan
 
-Status: bounded GCC C++ DLL language, wide and narrow foundations verified;
-isolated standard-library header compilation passes; full compatibility remains
-in progress, 2026-11-30.
+Status: the bounded x64 GNU C++ runtime probe passes against the WCRT DLL.
+Full WFC compatibility remains in progress, 2026-12-01.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
 ## Objective
@@ -182,6 +181,28 @@ than claiming executable compatibility. The remaining references include GNU
 startup, allocation/deallocation operators, exception handling, unwind and RTTI
 machinery. The compile result does not qualify prebuilt support-library ABIs.
 
+## Verified bounded GNU runtime
+
+The x64 probe under [REQ-0105](req-0105-gcc-cpp-runtime-probe.md) links the
+selected w64devkit support archives to WCRT and exercises a single-threaded
+explicit-entry executable. It verifies native TLS access, static construction and
+destruction, vector and string operations, exception unwinding and RTTI. It
+exercises WCRT allocation, the `_errno` accessor and the system RNG. The
+executable imports only WCRT and kernel32. WCRT imports only kernel32.
+
+MinGW's startup archive supplies `_tls_index`. Winpthreads supplies the mutexes
+used by the prebuilt exception allocator. Its pointer-sized mutex layout differs
+from WCRT's struct, so the runner checks the linker trace and rejects pthread
+imports from WCRT. `_errno` returns WCRT's process-wide `wcrt_errno` so both
+calling conventions see errors written by WCRT. Thread-local CRT errno remains
+an ABI migration.
+
+The [Debug evidence](evidence/wfc-cpp/gnu-runtime-x64-debug.json) and
+[Release evidence](evidence/wfc-cpp/gnu-runtime-x64-release.json) record the
+build, import audit and execution. Reproduce with the existing
+`tools/test-gcc-stdlib-headers.py` runner by passing `--wcrt-build` with the
+directory containing the matching DLL, definition and packaged headers.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -200,26 +221,19 @@ the actual static-link and standard-library compile commands and diagnostics.
   and silently include MinGW's host C headers. The updated assessment excludes
   default header paths and explicitly orders C++ wrappers before WCRT and
   compiler built-ins. A production C++ toolchain must preserve that boundary.
-- The [initial link-only assessment](evidence/wfc-cpp/standard-library-link-gap.json) with
-  grouped prebuilt GNU support archives and the WCRT import library still fails
-  on `__imp__errno`, `__imp_rand_s` and `_tls_index`. These are concrete remaining
-  CRT/TLS requirements, not permission to substitute dummy globals or an insecure
-  random implementation. The candidate is not executed; source-built support
-  libraries still need ABI, initialization, threading and unwind qualification.
-- WCRT now exports `rand_s` under [REQ-0104](req-0104-ms-rand-s.md). Repeating
-  the grouped link with a GNU import library generated from the updated WCRT
-  definition resolves `__imp_rand_s`. The linker still reports
-  `__imp__errno` and `_tls_index`. Native x86 and x64 source, static and DLL
-  consumers pass, and the x86 Release Windows 2000 import audit passes.
+- The [initial link-only assessment](evidence/wfc-cpp/standard-library-link-gap.json)
+  identified `__imp__errno`, `__imp_rand_s` and `_tls_index`. The bounded
+  runtime probe now resolves all three. The [rand_s qualification](req-0104-ms-rand-s.md)
+  also passed for native x86 and x64 source, static and DLL consumers and the
+  x86 Release Windows 2000 import audit.
 - GCC's default x64 `long double` has 16-byte storage and 64 mantissa bits,
   while WCRT's Windows runtime uses the TinyCC binary64 long-double ABI. This
   is now checked by the wide C++ header contract. Other extended headers and the
   C++ runtime still need qualification under the same contract before adoption;
   passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
-- GNU startup, dynamic static initialization/destruction, exceptions, RTTI,
-  TLS, C++ allocation operators and libstdc++ remain unqualified. The passing
-  consumer has an explicit entry point and disables exceptions/RTTI. It proves
-  neither a full WFC build nor compatibility with existing MSVC C++ binaries.
+- WFC's full GCC build still needs broader C++ header coverage, concurrent
+  runtime and DLL lifecycle qualification, and a stable build configuration.
+  Existing MSVC C++ binaries have a separate ABI backlog.
 
 ## Ordered implementation
 

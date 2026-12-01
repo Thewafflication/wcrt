@@ -1,0 +1,1348 @@
+{
+  "scope": "Bounded single-threaded x64 GNU C++ runtime and WCRT DLL probe",
+  "status": "RuntimePass",
+  "commands": [
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-dumpmachine"
+      ],
+      "exitCode": 0,
+      "stdout": "x86_64-w64-mingw32\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-print-file-name=include"
+      ],
+      "exitCode": 0,
+      "stdout": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "g++.exe (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-std=c++20",
+        "-mlong-double-64",
+        "-fno-builtin",
+        "-DWCRT_DLL=1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-nostdinc",
+        "-nostdinc++",
+        "-DWCRT_MS_ERRNO=1",
+        "-isystem",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++",
+        "-isystem",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32",
+        "-isystem",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\backward",
+        "-isystem",
+        "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include",
+        "-isystem",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+        "-H",
+        "-c",
+        "{repository}\\tests\\cpp\\standard-library-runtime.cpp",
+        "-o",
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\standard-library-runtime.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ". {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/stdexcept\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/exception\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32/bits/c++config.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32/bits/os_defines.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32/bits/cpu_defines.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/pstl/pstl_config.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/exception.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/exception_ptr.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/exception_defines.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/cxxabi_init_exception.h\n..... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/stddef.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/typeinfo\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/hash_bytes.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/new\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/new_except.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/move.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/type_traits\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/nested_exception.h\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/string\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/requires_hosted.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stringfwd.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/memoryfwd.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/char_traits.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/postypes.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cwchar\n...... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/wchar.h\n....... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/stdarg.h\n....... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/stdint.h\n....... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/stdio.h\n........ {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/errno.h\n........ {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/wcrt/restrict.h\n........ {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/wcrt/ms_types.h\n....... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/time.h\n....... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/wcrt/cpp_abi.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/compare\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/concepts\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_construct.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_iterator_base_types.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/iterator_concepts.h\n....... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/ptr_traits.h\n....... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/ranges_cmp.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_iterator_base_funcs.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/concept_check.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/debug/assertions.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/allocator.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32/bits/c++allocator.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/new_allocator.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/new_throw.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/cpp_type_traits.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/localefwd.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32/bits/c++locale.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/clocale\n...... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/locale.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/iosfwd\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cctype\n..... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/ctype.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/ostream_insert.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/cxxabi_forced.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_iterator.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/ext/type_traits.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_function.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/backward/binders.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/ext/numeric_traits.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stdexcept_throw.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stdexcept_throwfwd.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_algobase.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_pair.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/utility.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/debug/debug.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/predefined_ops.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bit\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/range_access.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/initializer_list\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/erase_if.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/basic_string.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/ext/alloc_traits.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/alloc_traits.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/string_view\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/functional_hash.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/ranges_base.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/max_size_type.h\n....... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/numbers\n........ {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n....... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/limits\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/string_view.tcc\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/ext/string_conversions.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stdexcept_throw.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdlib\n...... {repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/stdlib.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/std_abs.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstdio\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cerrno\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/charconv.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/basic_string.tcc\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/memory_resource.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/cstddef\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/uses_allocator.h\n.... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/uses_allocator_args.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n..... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/tuple\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/invoke.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/ranges_util.h\n...... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stdexcept_except.h\n. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/vector\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_uninitialized.h\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_vector.h\n... {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stdexcept_throw.h\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/stl_bvector.h\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/vector.tcc\n.. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/bits/version.h\n. {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/stdlib.h\nMultiple include guards may be useful for:\n{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include/time.h\n{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++/stdlib.h\n"
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\nm.exe",
+        "--undefined-only",
+        "--format=posix",
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\standard-library-runtime.o"
+      ],
+      "exitCode": 0,
+      "stdout": "__cxa_allocate_exception U         \n__cxa_begin_catch U         \n__cxa_end_catch U         \n__cxa_free_exception U         \n__cxa_throw U         \n__dynamic_cast U         \n__gxx_personality_seh0 U         \n__imp___wcrt_stdout U         \n__imp__errno U         \n__imp_ExitProcess U         \n__imp_wcrt_errno U         \n__main U         \n_tls_index U         \n_Unwind_Resume U         \n_ZdlPvy U         \n_ZNSt13runtime_errorC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE U         \n_ZNSt13runtime_errorD1Ev U         \n_Znwy U         \n_ZSt17__throw_bad_allocv U         \n_ZSt19__throw_logic_errorPKc U         \n_ZSt20__throw_length_errorPKc U         \n_ZSt24__throw_out_of_range_fmtPKcz U         \n_ZSt28__throw_bad_array_new_lengthv U         \n_ZTVN10__cxxabiv117__class_type_infoE U         \n_ZTVN10__cxxabiv120__si_class_type_infoE U         \nabort U         \natexit U         \nexit U         \nfputs U         \nmemcmp U         \nmemcpy U         \nrand_s U         \nstrlen U         \n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-print-file-name=libstdc++.a"
+      ],
+      "exitCode": 0,
+      "stdout": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-print-file-name=libsupc++.a"
+      ],
+      "exitCode": 0,
+      "stdout": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libsupc++.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-print-file-name=libgcc.a"
+      ],
+      "exitCode": 0,
+      "stdout": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/libgcc.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-print-file-name=libmingw32.a"
+      ],
+      "exitCode": 0,
+      "stdout": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../lib/libmingw32.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-print-file-name=libwinpthread.a"
+      ],
+      "exitCode": 0,
+      "stdout": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../lib/libwinpthread.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\dlltool.exe",
+        "-m",
+        "i386:x86-64",
+        "-d",
+        "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\wcrt.def",
+        "-D",
+        "wcrt.dll",
+        "-l",
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\libwcrt.dll.a"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+        "-nostdlib",
+        "-Wl,--entry,wcrt_cpp_entry,--subsystem,console",
+        "-Wl,--trace-symbol,_tls_index",
+        "-Wl,--trace-symbol,pthread_mutex_lock",
+        "-Wl,--trace-symbol,pthread_mutex_unlock",
+        "-Wl,--trace-symbol,pthread_mutex_destroy",
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\standard-library-runtime.o",
+        "-Wl,--start-group",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libsupc++.a",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libgcc.a",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libmingw32.a",
+        "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libwinpthread.a",
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\libwcrt.dll.a",
+        "-Wl,--end-group",
+        "-lkernel32",
+        "-o",
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\standard-library-runtime.exe"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\cpp-gnu-runtime\\qualified-debug\\standard-library-runtime.o: reference to _tls_index\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a(eh_alloc.o): reference to pthread_mutex_destroy\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a(eh_alloc.o): reference to pthread_mutex_lock\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a(eh_alloc.o): reference to pthread_mutex_unlock\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a(eh_globals.o): reference to _tls_index\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libmingw32.a(lib64_libmingw32_a-tlssup.o): definition of _tls_index\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libwinpthread.a(libwinpthread_la-mutex.o): definition of pthread_mutex_lock\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libwinpthread.a(libwinpthread_la-mutex.o): definition of pthread_mutex_unlock\n{repository}/output/toolchains/w64devkit-2.11.0/w64devkit/bin/ld.exe: {repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libwinpthread.a(libwinpthread_la-mutex.o): definition of pthread_mutex_destroy\n"
+    },
+    {
+      "arguments": [
+        "{repository}\\output\\cpp-gnu-runtime\\qualified-debug\\standard-library-runtime.exe"
+      ],
+      "exitCode": 0,
+      "stdout": "WCRT GNU C++ runtime probe passed\n",
+      "stderr": ""
+    }
+  ],
+  "compiler": {
+    "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\g++.exe",
+    "sha256": "315c23bc298aba9eaf2aece174fa7fcb0e404247176663e6a4c7707a60f8e444",
+    "target": "x86_64-w64-mingw32",
+    "version": "g++.exe (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "inputs": [
+    {
+      "path": "{repository}\\tests\\cpp\\standard-library-runtime.cpp",
+      "sha256": "032f83b2ca7e618ce52796c94919cbb457619050aafdba7b8c6a47f2050457dd"
+    },
+    {
+      "path": "{repository}\\tools\\test-gcc-stdlib-headers.py",
+      "sha256": "018f87a99ad58086c04b8e248473d4ab1b58a1478bd8e276d6776b04132f40ec"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\nm.exe",
+      "sha256": "0d8e47d239031ed6f5af96af631eb3da9cf1498f1d52bb44b9810f5bdb113e5b"
+    },
+    {
+      "path": "{repository}\\tools\\inventory-wfc-imports.py",
+      "sha256": "8ae60651048490cc0262720e4fcc8265a6feb395fbc81197afbb183ff115d4bd"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\dlltool.exe",
+      "sha256": "ce23d0f48c797fb36e7e4e547fffc7a4d58739d39917fab06ce2ff077b9e6ec2"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\wcrt.dll",
+      "sha256": "196fa25aa33925a29067c32083be488ce57153041d30166728e81332dc11808b"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\wcrt.def",
+      "sha256": "a24200a1af327ce64e3213404c4af7e3be366c698ebf07406f2c7153bc143eba"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libstdc++.a",
+      "sha256": "1dac1a60e8ad7ea6b81c0babf096bd987d1611ed6bc0a185ac40393235bb5271"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libsupc++.a",
+      "sha256": "8b495dc0c3925bdc7fae1e01676b90eb0ff1dfb0937e1bc2476a747c3bc9a376"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libgcc.a",
+      "sha256": "59efed2f5879cacbb86eb71981f66490ca5f1a263753b459b87b6beca95c8374"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libmingw32.a",
+      "sha256": "04a3967dedc156b1966011e318231843138835ef988c9881d58eda8a07a4a0aa"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\libwinpthread.a",
+      "sha256": "09658762bf481087db70f0192e101fe092b48d896883e32c6ea13e584b9a38a7"
+    }
+  ],
+  "headers": [
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\ctype.h",
+      "sha256": "15908e85792cb357f410df1c3adebe64a6f203fe7fecb90d3e610c0d075183bc"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\errno.h",
+      "sha256": "cd7e92f0bdb7c25ec66c70be50c51a925e0ac74e2353dbbd5e4e232e666a9817"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\locale.h",
+      "sha256": "51b815d624485cadd9987c6fe82deabe5885b37869431d3217d1fb8daa2f0a07"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\stdarg.h",
+      "sha256": "28c0c3b5fbb5573a452ff9a681c3059e784d2b06fae9002342f6af9824d076f9"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\stddef.h",
+      "sha256": "d4eab87106b49a298758f4eab0ecca1a9d1c768d0d10883c6faf930c6758685d"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\stdint.h",
+      "sha256": "ed43e25aa1bd856a7e7903a8f9158106cc08e1bc5bd906427c959423b9cc25c7"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\stdio.h",
+      "sha256": "304895cc0f7d4f9081eeef62d54174c2dbc4120e6b452145728abb29167c1c9e"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\stdlib.h",
+      "sha256": "7459e09d9154348f71ecb865e23b72054daa6ffdd91fdd7dfe107bbb4dc4d65c"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\time.h",
+      "sha256": "8d220b840e051e087153c48b5b3f82082662d5ebe2595a395e2f672f8cceb915"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\wchar.h",
+      "sha256": "2e2f4dc6612888d9aacc943a35d59fceff0c7896e81c482861b2884ee85b7b88"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\wcrt\\cpp_abi.h",
+      "sha256": "bea4eefb989d8f481256a4e062e433c02a8906230553c52b8b0663f1b7eee3fc"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\wcrt\\ms_types.h",
+      "sha256": "563eef7f365ac6bbee65ab1cd2b531592552b5840fe2c5df7a157499eadadf0a"
+    },
+    {
+      "path": "{repository}\\output\\cpp-gnu-runtime\\x64\\Debug\\include\\wcrt\\restrict.h",
+      "sha256": "9d64e673479129f949e5e6a41bacfb03d54fcbd3535a5fe7a927374d9ee3c80f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\backward\\binders.h",
+      "sha256": "7e9186773e796d9d5a3ab6da935376a9ba5ae8e30a40131f9c633f6204bea31c"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bit",
+      "sha256": "d541426af0b9115a1914018b6ff3761962fa442bb0c0fa559262cc7460906527"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\alloc_traits.h",
+      "sha256": "54e479a5e1d7e713ba86acc361fd172b6590eae3fc8d52334325f75c7e8d8615"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\allocator.h",
+      "sha256": "8bf5a497b6d48692a74f4c72a3761b2dd53c59bc0a2fe6342d3ae5205d8a2aec"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\basic_string.h",
+      "sha256": "5462df795ae38415704340974e2c0ebdf819e49f1a75b1c3bcfb5167a0c43ac5"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\basic_string.tcc",
+      "sha256": "ce318ddf128df081d7869cdf15b222700e90dbe6123ea330a03d9a319d4c8d38"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\char_traits.h",
+      "sha256": "5a6abeda4f58ef9381946e1e319620374f737279d50d6042fbbe3e771f4d2b13"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\charconv.h",
+      "sha256": "083def393fd92ea37966493bd38090a588c982915ab6f56b564e9cbf60832c11"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\concept_check.h",
+      "sha256": "49390253b03a4cab93ceaf88165ea0b8793865146e9f69bf2a251d4c6e2a6457"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\cpp_type_traits.h",
+      "sha256": "c9ff19cc513a5d856b095c8d6a1e0e0ef54941548d29228af8afb906fae2dd06"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\cxxabi_forced.h",
+      "sha256": "a96e12e86ddd938c925e67a5d68cfc4f09919b71fa854e92823865287ee115e8"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\cxxabi_init_exception.h",
+      "sha256": "45f2e36f59615fd0b6fa362f3b2dc7f6f3837837d850e167cf7c6f5514f9bc37"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\erase_if.h",
+      "sha256": "947e1d8411ca7f7741781aa64832c56c6b786a0d6c5a54d56723e0e9b36120b6"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\exception.h",
+      "sha256": "262b95c5e3160e6992f81ad6aa2842a7de8781ed3c4a45a2ee9e01a81d9f69f1"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\exception_defines.h",
+      "sha256": "2d03c56e9ba23668ea3231883fe0e747d6bec384abbd3272bab54d153f2a49fb"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\exception_ptr.h",
+      "sha256": "8d7eb4b57302f7f4634ca1eb2ccc544ea01748e13b59bb9eddb3369722c97cd7"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\functional_hash.h",
+      "sha256": "b9076516de5cf39ee39581055c07c360ba675517f456d153b45c64eccf14ceab"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\hash_bytes.h",
+      "sha256": "c9fc26c79bf847050f4748f9a0e755a27276ac69d0da60acb2e6cf78a61e88e0"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\invoke.h",
+      "sha256": "95d3d50c1b488ba63c0d179610ef285c80df50380da58158a57ce9927454b8bb"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\iterator_concepts.h",
+      "sha256": "c3325f2b8ecd717a6d957fc84fe1623e1944119207d26c11370f92c21338c6eb"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\localefwd.h",
+      "sha256": "1b1268e14309d656c3ccddb02b5accf138cce173ae7db2b4b3eeecbfb17f9376"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\max_size_type.h",
+      "sha256": "e705b36ec45ab878ca3814723ec34d8aa04189b0981f85834acbd78ac8dcf15a"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\memory_resource.h",
+      "sha256": "c786ea8254db6c1467d266b13013fb73dfb5fb1ad305b58d6ff8488c96ca1911"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\memoryfwd.h",
+      "sha256": "e369bb793d9907a1afeb0d2247b338ea89acccc458e6173a79fa9ca1b29db4d0"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\move.h",
+      "sha256": "4881df4a4ffe9227d626a6cc1fe90029c2655c1900d1cc7b07202049a6004728"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\nested_exception.h",
+      "sha256": "96c3f37038b467b2072484e74547c32906906e91e354f6ffdf9af5d5be2a6fd4"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\new_allocator.h",
+      "sha256": "894bae3e5f66658e22726d7e6e2f0287f665edb72bcdc5d505901fd7cfcc7c1f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\new_except.h",
+      "sha256": "2b0c71cd1fcae9a8d4c092461be8db2cf2c914f7a949ff19989f37baadce6dfb"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\new_throw.h",
+      "sha256": "8a654e3eb906e371a409676dd4722633f88b31ffc8739c2a7a57aca0f9f17863"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\ostream_insert.h",
+      "sha256": "78ddf1c7888b47c429f7993a1f97602f573e022b3ab4db9ac7d47a2e352312fe"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\postypes.h",
+      "sha256": "b1ea6b3397fa1b63d8cb39a16858a3e4db4d0a9420e032847e1eda1dde4f9b7f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\predefined_ops.h",
+      "sha256": "420506532d36ef29350163fa55318ea5a573875857660cf0b41e782ae48b964c"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\ptr_traits.h",
+      "sha256": "ebff00cf64302b5a7941b3f09d5be06529e78664b6e5260b6dfb15677f017ace"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\range_access.h",
+      "sha256": "ca50bbc58193b06f377cc4e675213eb90874572e4c4ebd3b141f3fc49183702f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\ranges_base.h",
+      "sha256": "a5f20cd6dab571e054f54eddfe235bc250d20c64c2de46362246dd58525f78bc"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\ranges_cmp.h",
+      "sha256": "94485b7d83643f8d713d3394712bd46b04ca9fbb6b5db44d4ae06dc0b37f79ed"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\ranges_util.h",
+      "sha256": "4112c1f93eaa41ab97ac0d9a4675e809097c2cad71e123bb6ca49460bec71e40"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\requires_hosted.h",
+      "sha256": "e3a41079a079eb22fe7e9b45271ab5e8e2a051b3fff4cd4e971ecdc2ab874fe2"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\std_abs.h",
+      "sha256": "36466059c101ce8e3c90177e8e5f923b419a49f6ac3e68d57349a15e3000342d"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stdexcept_except.h",
+      "sha256": "3e92f46db2ffa3ec15ca174af23b7f59445b23148e166cf0790fcbb230988a66"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stdexcept_throw.h",
+      "sha256": "f36595ac61548e9e479c06ba7da806d4243d04abf6bed4ea9be4debe6be1af59"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stdexcept_throwfwd.h",
+      "sha256": "fc1a174c22b32403e23d7d72f3e2129b70bbd7c4f6a0cc49b67b35f9d9a2c62c"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_algobase.h",
+      "sha256": "d4526f229676944d321e4884cd854b6fab142278676e662fc776389d50c55a49"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_bvector.h",
+      "sha256": "44b7884591d286bb86bd3081d782d4aebab72a7e1b120f232d494fbc8f63b0d6"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_construct.h",
+      "sha256": "37e67aa0642f38880396b08cc938d923f70bd4ba31d336ae7f7aadd58ac6696c"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_function.h",
+      "sha256": "94e430b90515fcc0eaa94d213f45a85c27333ac527e66ffb574aa7f7b9ebdeb7"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_iterator.h",
+      "sha256": "7b7cc1905f46ee867dfce97865e115467f4889b392f6139db9c298470ae0bc2d"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_iterator_base_funcs.h",
+      "sha256": "965fcc41322b4f8af05496886107a64276a376be98673ba4674bb518b3f061b0"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_iterator_base_types.h",
+      "sha256": "2b6b82b1a6a324f3aefbff46e384c2a16c3b98f1dacf813f8ad2cc358ece5f32"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_pair.h",
+      "sha256": "243bf7af3a50b2582edcfaa7383b1b149c2c373d7a6eaf49afe061bab8720fe4"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_uninitialized.h",
+      "sha256": "ced4ef68ab9976aa083ef11356bb6c6c56450c7726d3b81fa0f4b089efc4336a"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stl_vector.h",
+      "sha256": "65d53c3cf04411129aa3843559999890711ccf59e28df3a1917d641d5ecc341f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\string_view.tcc",
+      "sha256": "42fff6189f914b1cf50123f0788b44e7974f67a4b4221bc90fc103d330cfdb03"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\stringfwd.h",
+      "sha256": "5254364dc3232569d7b78829270bc847e7a915a39ad781a3726a09d866653926"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\uses_allocator.h",
+      "sha256": "68d32453151e8c7b7e8757f4e0da5d0f6b90873a2fa51a1cf9f868c323e41950"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\uses_allocator_args.h",
+      "sha256": "3d9ad9083edbea9ad05a36d8f15f31521e659ea530ace8d763447daa4519b059"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\utility.h",
+      "sha256": "9c8744395846a008941c37a5f098ebcc00313215b41d9deb7afc6da0cdf3cd43"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\vector.tcc",
+      "sha256": "3b559a925f81f59bc07bf0622fd89928ecac6aaa26c1379802cc93d0bece1398"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\bits\\version.h",
+      "sha256": "0b17def1725b8f51de41aed30398824a1089c25dcc9760e5f0296137ab5f2462"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\cctype",
+      "sha256": "473a4b4f4411382f39b3ca4d7d25d3dca6efd5e82f94591975b68fb927478c43"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\cerrno",
+      "sha256": "f8990e8b867dbf11919482da8d3a8302d457b279c3c91c94061c8ada2b7be12c"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\clocale",
+      "sha256": "b048f40f74db3aee81017ebf7f3262946e6ebc1143f3cc3b4f2b76d56ea847cf"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\compare",
+      "sha256": "47db542b319e70a4ef30951eee91a70e6b4bdc40d2a2069990b109160636c06f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\concepts",
+      "sha256": "de8c244f3097aab0c587a756e8a4f2de751a14c803813e05e0798b9ddd43ab17"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\cstddef",
+      "sha256": "d53fe2c470aabd91d7217908c634e98670ba94cbfc5927ba2adbe3bfa824c042"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\cstdio",
+      "sha256": "86dddcc9c1da9dd2c1aabf0fce7adc1c07575f6a86eea1078dd1b904b2a7ce26"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\cstdlib",
+      "sha256": "b92855e06bca0f48ab541bfda9761f7009858c4737c8cbb820ac44a5801929e4"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\cwchar",
+      "sha256": "d2928f66088f335f03f49ac4276c7cafd96f22ad92ed1278fd1dab80eacf7f4b"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\debug\\assertions.h",
+      "sha256": "ee489aabd9c061adfb92fdd61840555d387802a016ff0096b082e486dbb2695a"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\debug\\debug.h",
+      "sha256": "42bcc09f3aaeea2f2373984b2552e51b52c23d05dd0299b1c996f36e6db423fe"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\exception",
+      "sha256": "8ed2ab1f8fc8d98f94f716959ab7c078b6f2e3bd5215fe4db9a57f8b519a032e"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\ext\\alloc_traits.h",
+      "sha256": "ccf484849f71ac5e332a12b3d187503abde689e4e3d8809ec0cc3220a486bd29"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\ext\\numeric_traits.h",
+      "sha256": "c894da5d5db7a3cddb24c86cfde13fadea0b7a9bfca117bc18eaad2ad3ddbf36"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\ext\\string_conversions.h",
+      "sha256": "962ca5bd672f469fe71f6762e897cd956c3c5d23e16a848db6c4239be123270b"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\ext\\type_traits.h",
+      "sha256": "9af07f1fee0caae065b5cdb999fec9e9f889c833149ab6728c34f9ee9b3285a2"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\initializer_list",
+      "sha256": "1da3284c42a130f6b2eb26f7f66ebd924bc674d07f2dec0d71b67badd7fc83b2"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\iosfwd",
+      "sha256": "25a87065c2c159f4d0c81c049ab21d5278e20114bdf69817a950402e0ac5c8e1"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\limits",
+      "sha256": "37569a76bb92b1b1bafb9603b093db9fb1e7422aec0c601b578986678e5f920f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\new",
+      "sha256": "38783219a47be593e4bb7ea3ba3e5f820d2da747830ee8c6787c96a2376d2e5a"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\numbers",
+      "sha256": "005b67c026337c8d64ca2797a8bad1d29040fe5fb11e56b37082a3f227a1ccc0"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\pstl\\pstl_config.h",
+      "sha256": "66d40c2f29f0702ceb8415009cffc1437f74395b60b3ab195e154d411a4ec68a"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\stdexcept",
+      "sha256": "d4045d44d6a006c3f8ec5ec9455a03fd816e80ffb7462f69529787f61588a99e"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\stdlib.h",
+      "sha256": "b2c456a0587fb73995da0cb004632b2f30c78b07813b2fe907e31ffcb06e41f3"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\string",
+      "sha256": "8c3961037402ea9dd4b60d77063e77baaea6f423fab9aa1482af7bd80c0d898d"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\string_view",
+      "sha256": "6d6092ad34cc5c442781bc01ece68108e76cfe6a94ba6e3105fcff0feabe5dfc"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\tuple",
+      "sha256": "6835b114295926a7264b71db5127080b60f445cb8a750ddb74ab190b8fcc9d59"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\type_traits",
+      "sha256": "a211a307c01ace1b9d421b22ba67c19f9974f79a01b51ae9891576bc28dcb963"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\typeinfo",
+      "sha256": "d6a0efb0ae2d2fdd2409f94e0b941d06e179868f3aea7ad30683fecaeae0b2ff"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\vector",
+      "sha256": "5580a3909d426d831bfcedeed0d6e6e069deb1cdd5be76bf7f7d28039db5e86f"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\bits\\c++allocator.h",
+      "sha256": "6d145d8b333308d2b6d6cbfd23a8186305abb350a68fbc227b9628543244f03d"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\bits\\c++config.h",
+      "sha256": "d57e2440f3b9f6f755d41e98ba65a3fb9e1559542c5803d7dc97076566b5f8eb"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\bits\\c++locale.h",
+      "sha256": "a8649bf4dee3895d8c2b7eae186c0feb52edf0a172deb11837a4fc2303eb4f88"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\bits\\cpu_defines.h",
+      "sha256": "733e1f55d23328f0b38a6c04db225be60f425bcc9d0089138811aa6f653f24e5"
+    },
+    {
+      "path": "{repository}\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\bits\\os_defines.h",
+      "sha256": "50e43cd7f25c4ca2ca0b30cb4d7d6897fe021bcb1a4a94385520c4492c2b5acf"
+    }
+  ],
+  "objectSha256": "5092a3ddf301c102a45704f1deaed357a8ebff1abff0b715737ac9a08088b918",
+  "undefinedSymbols": [
+    "__cxa_allocate_exception U         ",
+    "__cxa_begin_catch U         ",
+    "__cxa_end_catch U         ",
+    "__cxa_free_exception U         ",
+    "__cxa_throw U         ",
+    "__dynamic_cast U         ",
+    "__gxx_personality_seh0 U         ",
+    "__imp___wcrt_stdout U         ",
+    "__imp__errno U         ",
+    "__imp_ExitProcess U         ",
+    "__imp_wcrt_errno U         ",
+    "__main U         ",
+    "_tls_index U         ",
+    "_Unwind_Resume U         ",
+    "_ZdlPvy U         ",
+    "_ZNSt13runtime_errorC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE U         ",
+    "_ZNSt13runtime_errorD1Ev U         ",
+    "_Znwy U         ",
+    "_ZSt17__throw_bad_allocv U         ",
+    "_ZSt19__throw_logic_errorPKc U         ",
+    "_ZSt20__throw_length_errorPKc U         ",
+    "_ZSt24__throw_out_of_range_fmtPKcz U         ",
+    "_ZSt28__throw_bad_array_new_lengthv U         ",
+    "_ZTVN10__cxxabiv117__class_type_infoE U         ",
+    "_ZTVN10__cxxabiv120__si_class_type_infoE U         ",
+    "abort U         ",
+    "atexit U         ",
+    "exit U         ",
+    "fputs U         ",
+    "memcmp U         ",
+    "memcpy U         ",
+    "rand_s U         ",
+    "strlen U         "
+  ],
+  "imports": [
+    {
+      "module": "kernel32.dll",
+      "symbol": "CloseHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateEventA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "EnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ExitProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FormatMessageA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentThreadId",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLastError",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetModuleHandleA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcAddress",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemTimeAsFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetTickCount",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "InitializeCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LeaveCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LocalFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "QueryPerformanceCounter",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "QueryPerformanceFrequency",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RaiseException",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RtlCaptureContext",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RtlLookupFunctionEntry",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RtlUnwindEx",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RtlVirtualUnwind",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetEvent",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsGetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WaitForMultipleObjects",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WaitForSingleObject",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "__wcrt_stdout",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_errno",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "abort",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atexit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "calloc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "exit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fputs",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "free",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "getenv",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "malloc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memchr",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memcmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memcpy",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memmove",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memset",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "rand_s",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "read",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strchr",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strcmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strerror",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strlen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strtoul",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcrt_errno",
+      "kind": "direct"
+    }
+  ],
+  "runtimeImports": [
+    {
+      "module": "kernel32.dll",
+      "symbol": "CloseHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateEventA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateFileMappingA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateMutexA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreatePipe",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateProcessA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateSemaphoreA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateThread",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DuplicateHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "EnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ExitProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ExitThread",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FileTimeToLocalFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FindClose",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FindFirstFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FindNextFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FlushFileBuffers",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FreeLibrary",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetConsoleMode",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentProcessId",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentThread",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetEnvironmentVariableA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetExitCodeProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileAttributesA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileAttributesExA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileInformationByHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileType",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFullPathNameA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLastError",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLogicalDrives",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetModuleHandleA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcAddress",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcessAffinityMask",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcessHeap",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetProcessTimes",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetStdHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemDirectoryW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemInfo",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemTimeAsFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetTempFileNameA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetTempPathA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "HeapAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "HeapFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "HeapReAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "InitializeCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "IsProcessorFeaturePresent",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LeaveCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LoadLibraryW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LocalFileTimeToFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LockFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "MapViewOfFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "MoveFileA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ReadFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ReleaseMutex",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "ReleaseSemaphore",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RemoveDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetCurrentDirectoryA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetEndOfFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetEvent",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetFileAttributesA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetFilePointer",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetHandleInformation",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "Sleep",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsGetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsSetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TryEnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "UnlockFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "UnmapViewOfFile",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WaitForSingleObject",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WriteFile",
+      "kind": "direct"
+    }
+  ],
+  "tlsDirectory": [
+    83008,
+    40
+  ],
+  "executableSha256": "7c72ae71d86324abb23e0422607def6de523730134ba6cc95c6ff68183a72118",
+  "runtimeOutput": "WCRT GNU C++ runtime probe passed",
+  "sourceContext": {
+    "baseRevision": "3967347",
+    "date": "2026-12-01"
+  }
+}

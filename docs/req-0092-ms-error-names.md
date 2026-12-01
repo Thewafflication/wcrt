@@ -7,10 +7,9 @@ other POSIX-selected names, types, functions or feature advertisements. Default
 headers retain current absence of these macros; WCRT_POSIX retains its existing
 values and vocabulary. Repeated inclusion and combined selectors shall work.
 
-errno's process-global storage, lvalue ABI and WCRT_DLL import behavior remain
-unchanged. This is additive source vocabulary for existing low-I/O error codes;
-it does not qualify a historical thread-local accessor or complete Microsoft
-errno table. Genuine VC6 inventory/reference qualification remains Unknown.
+WCRT uses process-global errno storage and exposes its address through the
+accessor defined by [REQ-0105](req-0105-gcc-cpp-runtime-probe.md). Genuine VC6
+inventory/reference qualification remains Unknown.
 
 ## Verification and impact
 

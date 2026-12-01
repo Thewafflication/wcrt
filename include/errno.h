@@ -98,4 +98,18 @@ extern int wcrt_errno;
 /** @brief Modifiable lvalue containing the current error indicator. */
 #define errno wcrt_errno
 
+#if defined(WCRT_MS_ERRNO)
+/** @brief Returns the address of WCRT's process-wide error indicator. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+#if defined(WCRT_DLL)
+__declspec(dllimport)
+#endif
+int *_errno(void);
+#ifdef __cplusplus
+}
+#endif
+#endif
+
 #endif

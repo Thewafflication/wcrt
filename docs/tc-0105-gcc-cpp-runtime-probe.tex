@@ -1,0 +1,21 @@
+% TC-0105 bounded GCC C++ runtime.
+\def\TCID{TC-0105}
+\def\TCTitle{Bounded GNU C++ runtime with WCRT}
+\def\TCPurpose{Verify REQ-0105 x64 linking, startup, and runtime calls.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0105}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/cpp/standard-library-runtime.cpp}.}
+\def\TCTestTechnique{Compile, link, inspect providers and imports, then execute.}
+\def\TCPreconditions{x64 w64devkit GCC/G++, Binutils, Python, and a WCRT package.}
+\def\TCEnvironment{Native Windows x64 with Debug and Release WCRT.}
+\def\TCAssumptions{Single-threaded executable with explicit entry point.}
+\def\TCInputData{Strings, vector, standard exception, native TLS value, static object.}
+\def\TCInitialState{Matching WCRT DLL, definition, and headers.}
+\def\TCProcedure{Run the standard-library probe with the WCRT build path.
+Verify GNU TLS and mutex providers, PE TLS metadata, WCRT imports,
+startup and teardown, exception cleanup, RTTI, errno, and system RNG.}
+\def\TCExpectedResult{The probe exits successfully after static destruction.
+The executable imports WCRT and kernel32, and WCRT imports kernel32.}
+\def\TCPostConditions{The JSON evidence records inputs, commands and runtime output.}
+\TCTemplate
