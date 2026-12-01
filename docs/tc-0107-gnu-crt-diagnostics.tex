@@ -1,0 +1,20 @@
+% TC-0107 GNU archive diagnostics and standard streams.
+\def\TCID{TC-0107}
+\def\TCTitle{GNU archive diagnostics and standard streams}
+\def\TCPurpose{Verify REQ-0107 stream lookup, formatting and fatal diagnostics.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0107}
+\def\TCDesignRef{WFC GNU runtime compatibility.}
+\def\TCFeatureRef{\texttt{tests/mscompat/gnu-crt.c}.}
+\def\TCTestTechnique{Native source and packaged consumer tests.}
+\def\TCPreconditions{TinyCC and native Windows.}
+\def\TCEnvironment{Native Windows x86 or x64.}
+\def\TCAssumptions{WCRT owns all FILE objects.}
+\def\TCInputData{Stream indices, Microsoft I64 format, short output and maximum line number.}
+\def\TCInitialState{A buffer guarded by a sentinel.}
+\def\TCProcedure{Check stream identities, format and compare output and counts,
+then exercise the fatal diagnostic in a separate invocation.}
+\def\TCExpectedResult{Valid stream indices return WCRT objects. Format results and
+guard bytes match expectations. Failure prints the unsigned line and exits with three.}
+\def\TCPostConditions{The packaged consumer imports no host CRT.}
+\TCTemplate

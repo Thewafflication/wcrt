@@ -754,6 +754,12 @@ int _vsnprintf(char *destination, size_t size, const char *format,
     return result;
 }
 
+int __cdecl __ms_vsnprintf(char *destination, size_t count,
+    const char *format, va_list arguments)
+{
+    return vsnprintf(destination, count, format, arguments);
+}
+
 int fprintf(FILE *stream, const char *format, ...)
 {
     va_list arguments;

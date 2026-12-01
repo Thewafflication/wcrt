@@ -12,6 +12,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <wcrt/gnu_crt.h>
 
 #include "internal/file.h"
 #include "internal/lock.h"
@@ -19,6 +20,16 @@
 FILE __wcrt_stdin;
 FILE __wcrt_stdout;
 FILE __wcrt_stderr;
+
+FILE *__cdecl __acrt_iob_func(unsigned int index)
+{
+    switch (index) {
+        case 0: return stdin;
+        case 1: return stdout;
+        case 2: return stderr;
+        default: return NULL;
+    }
+}
 
 /** @brief Storage for dynamically opened streams. */
 static FILE wcrt_streams[FOPEN_MAX];

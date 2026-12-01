@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <wcrt/gnu_crt.h>
+
 #if defined(__TINYC__) || defined(__GNUC__)
 /** @brief Selects the Windows API calling convention. */
 #define WCRT_WINAPI __attribute__((stdcall))
@@ -76,7 +78,7 @@ static unsigned long wcrt_append_number(char *destination,
  * @param function Enclosing function, or null for the C89 diagnostic.
  */
 static void wcrt_assert_fail_impl(const char *expression, const char *file,
-    int line, const char *function)
+    unsigned int line, const char *function)
 {
     char diagnostic[512];
     unsigned long length = 0;
@@ -90,7 +92,7 @@ static void wcrt_assert_fail_impl(const char *expression, const char *file,
     length = wcrt_append(diagnostic, length, sizeof(diagnostic), file);
     length = wcrt_append(diagnostic, length, sizeof(diagnostic), ", line ");
     length = wcrt_append_number(diagnostic, length, sizeof(diagnostic),
-        (unsigned int)line);
+        line);
     if (function != (const char *)0) {
         length = wcrt_append(diagnostic, length, sizeof(diagnostic),
             ", function ");
@@ -112,4 +114,10 @@ void __wcrt_assert_fail_c99(const char *expression, const char *file,
     int line, const char *function)
 {
     wcrt_assert_fail_impl(expression, file, line, function);
+}
+
+void __cdecl _assert(const char *expression, const char *file, unsigned int line)
+{
+    wcrt_assert_fail_impl(expression != (const char *)0 ? expression : "(null)",
+        file != (const char *)0 ? file : "(null)", line, (const char *)0);
 }

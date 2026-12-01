@@ -153,6 +153,7 @@ conforms to POSIX.1-2017.
 | [REQ-0092](req-0092-ms-error-names.md) | [TC-0092](tc-0092-ms-error-names.tex) | `<errno.h>` | Selected Microsoft names | EIO/EFBIG vocabulary without POSIX surface selection |
 | [REQ-0104](req-0104-ms-rand-s.md) | [TC-0104](tc-0104-ms-rand-s.tex) | `<stdlib.h>` | Microsoft compatibility | Secure random integers from the Windows system RNG |
 | [REQ-0106](req-0106-ms-thread-ex.md) | [TC-0106](tc-0106-ms-thread-ex.tex) | `<process.h>` | Microsoft compatibility | Native thread creation, suspended start, thread ID and exit status |
+| [REQ-0107](req-0107-gnu-crt-diagnostics.md) | [TC-0107](tc-0107-gnu-crt-diagnostics.tex) | `<wcrt/gnu_crt.h>` | GNU archive C ABI | WCRT standard streams, bounded formatting and assertion diagnostics |
 
 ## C++ consumer foundation
 

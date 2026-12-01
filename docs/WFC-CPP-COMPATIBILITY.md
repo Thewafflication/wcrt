@@ -250,8 +250,11 @@ the actual static-link and standard-library compile commands and diagnostics.
   and `<mutex>`. An isolated assessment compiled these headers using
   Winpthreads' headers alongside WCRT's C headers. A `std::thread` link with
   the matching archive now resolves the thread start and exit imports via
-  [REQ-0106](req-0106-ms-thread-ex.md). It still needs `__acrt_iob_func`,
-  `__ms_vsnprintf`, `_assert` and Microsoft's `_setjmp` ABI.
+  [REQ-0106](req-0106-ms-thread-ex.md). The stream, formatting and assertion
+  adapters in [REQ-0107](req-0107-gnu-crt-diagnostics.md) leave only
+  `__imp__setjmp` unresolved. Winpthreads uses a Microsoft-layout jump buffer,
+  while WCRT's C ABI defines a smaller buffer with different offsets. Thread
+  startup, cancellation and exit require a matched save/restore pair.
 
 ## Ordered implementation
 
