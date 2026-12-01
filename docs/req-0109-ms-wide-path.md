@@ -26,3 +26,9 @@ as `_stat64`. `_wchmod` updates the Windows read-only attribute and
 `_wutime64` applies the existing signed 64-bit time contract to a UTF-16 path.
 The test checks exclusive creation, descriptor reads, size and mode reporting,
 and a timestamp beyond the 32-bit Unix range over the supplementary path.
+
+`_wopendir`, `_wreaddir` and `_wclosedir` enumerate UTF-16 names through
+native Windows search handles. The `<wcrt/gnu_crt.h>` record matches MinGW's
+layout. The name length counts UTF-16 code units and the reserved inode and
+record-length fields are zero. End of enumeration preserves the error
+indicator. A regular-file operand fails with `ENOTDIR`.

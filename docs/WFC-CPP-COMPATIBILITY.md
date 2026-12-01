@@ -272,7 +272,8 @@ the actual static-link and standard-library compile commands and diagnostics.
   additional MinGW numeric/stdio helpers. WCRT now supplies the errno getter
   and setter, the locale width accessor and 64-bit stream positioning.
   [REQ-0109](req-0109-ms-wide-path.md) also supplies `_wfopen`, `_wmkdir`,
-  `_wchdir`, `_wgetcwd`, `_wopen`, `_wstat64`, `_wchmod` and `_wutime64`.
+  `_wchdir`, `_wgetcwd`, `_wopen`, `_wstat64`, `_wchmod`, `_wutime64`
+  and the GNU wide directory enumeration functions.
   Native x86 and x64 source and packaged consumers
   pass with Unicode fixtures. WCRT's x86 DLL import audit passes. A separate
   link of WFC's legacy static executable against the new archive adds
@@ -280,6 +281,10 @@ the actual static-link and standard-library compile commands and diagnostics.
   already differs from that prior set, so repinning needs a WFC audit update.
   The prebuilt archive's wide codecvt declarations also use a different
   `mbstate_t` ABI. The full file and stream workload remains unqualified.
+  The GNU descriptor seek, resize and status calls now link. Adding the
+  matching MinGW extension archive resolves the numeric/format helpers in
+  the link assessment and leaves bounded string lengths and the wide
+  codecvt ABI outstanding.
 - Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built
   archive supplies a matched WCRT pair and uses the thread adapters in
   [REQ-0106](req-0106-ms-thread-ex.md) and diagnostic adapters in

@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 #include <sys/utime.h>
 #include <wchar.h>
+#include <wcrt/gnu_crt.h>
 
 #if defined(__TINYC__) || defined(__GNUC__)
 #define WCRT_TEST_WINAPI __attribute__((stdcall))
@@ -80,6 +81,28 @@ static int check_descriptor(void)
     return 0;
 }
 
+static int check_directory(void)
+{
+    _WDIR *directory_handle;
+    struct _wdirent *entry;
+    int found = 0;
+    int error;
+
+    if (_wopendir(filename) != NULL || errno != ENOTDIR) return 30;
+    directory_handle = _wopendir(L".\\");
+    if (directory_handle == NULL) return 31;
+    errno = 0;
+    while ((entry = _wreaddir(directory_handle)) != NULL) {
+        if (wcscmp(entry->d_name, filename) == 0) {
+            found = entry->d_namlen == wcslen(filename) &&
+                entry->d_ino == 0 && entry->d_reclen == 0;
+        }
+    }
+    error = errno;
+    if (_wclosedir(directory_handle) != 0 || error != 0 || !found) return 32;
+    return 0;
+}
+
 int main(int count, char **arguments)
 {
     wchar_t small[1];
@@ -105,6 +128,8 @@ int main(int count, char **arguments)
     result = check_stream();
     if (result) return result;
     result = check_descriptor();
+    if (result) return result;
+    result = check_directory();
     if (result) return result;
     if (!DeleteFileW(filename) || _wchdir(L"..") != 0 ||
         !RemoveDirectoryW(directory)) return 18;

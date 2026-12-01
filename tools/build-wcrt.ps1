@@ -134,7 +134,7 @@ $sources = @(
     'src/platform/windows/rand_s.c',
     'src/platform/windows/setjmp.S',
     'src/platform/windows/signal.c', 'src/platform/windows/stat.c',
-    'src/platform/windows/utime.c'
+    'src/platform/windows/utime.c', 'src/platform/windows/wdirent.c'
 ) | ForEach-Object { Join-Path $repoRoot $_ }
 
 $dllPath = Join-Path $outputDirectory 'wcrt.dll'

@@ -14,7 +14,8 @@
 \def\TCInitialState{An empty fixture directory.}
 \def\TCProcedure{Create and enter the directory, query its name, test mode
 rejection, write and append binary data, reopen and verify the exact bytes.
-Verify wide descriptor creation, permissions, status, and timestamp round-trip.}
+Verify wide descriptor creation, permissions, status, timestamp round-trip
+and directory enumeration of the supplementary filename.}
 \def\TCExpectedResult{Unicode paths round-trip and negative cases set their
 documented errors. Packaged imports exclude a host CRT.}
 \def\TCPostConditions{The fixture is removed.}

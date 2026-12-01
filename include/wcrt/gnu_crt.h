@@ -6,6 +6,17 @@
 
 struct _stat64;
 
+#pragma pack(push, 8)
+struct _wdirent {
+    long d_ino;
+    unsigned short d_reclen;
+    unsigned short d_namlen;
+    wchar_t d_name[260];
+};
+#pragma pack(pop)
+
+typedef struct wcrt_wdirectory _WDIR;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -33,6 +44,10 @@ wcrt_ms_int64 __cdecl ftello64(FILE *stream);
 int __cdecl fstat64(int descriptor, struct _stat64 *result);
 int __cdecl ftruncate64(int descriptor, wcrt_ms_int64 size);
 wcrt_ms_int64 __cdecl lseek64(int descriptor, wcrt_ms_int64 offset, int origin);
+
+_WDIR *__cdecl _wopendir(const wchar_t *path);
+struct _wdirent *__cdecl _wreaddir(_WDIR *directory);
+int __cdecl _wclosedir(_WDIR *directory);
 
 int __cdecl __ms_vsnprintf(char *destination, size_t count,
     const char *format, va_list arguments);
