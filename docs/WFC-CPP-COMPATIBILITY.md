@@ -1,6 +1,6 @@
 # WFC C++ compatibility work plan
 
-Status: the bounded x64 GNU C++ runtime probe passes against the WCRT DLL.
+Status: the bounded x64 GNU C++ runtime and thread probes pass against the WCRT DLL.
 Full WFC compatibility remains in progress, 2026-12-01.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
@@ -214,6 +214,29 @@ library. The runtime probe checks calendar time, `from_chars` overflow, and
 the Windows-to-`std::errc` access-denied mapping. The normal and C89 header
 modes keep the GNU constants hidden.
 
+## Verified source-built GNU threading
+
+[REQ-0108](req-0108-gcc-cpp-thread-probe.md) rebuilds all Winpthreads 14.0.0
+units with WCRT's jump-buffer header. The compiler sees the
+`returns_twice` declaration, and the linker binds both context operations
+to WCRT. This avoids mixing the Microsoft jump-buffer layout in the prebuilt
+archive with WCRT's different layout.
+
+The GNU thread consumer uses a C++ worker, mutex and condition variable,
+checks per-thread TLS, and joins a pthread that exits through WCRT's
+nonlocal transfer. Its header search includes the upstream thread declarations
+before the WCRT C headers and excludes MinGW's host CRT headers. Individual
+compile assessments also passed for `<filesystem>`, `<fstream>`, `<iostream>`,
+`<regex>` and `<random>` in this configuration.
+
+Obtain the MinGW-w64 14.0.0 [source archive](https://codeload.github.com/mingw-w64/mingw-w64/tar.gz/refs/tags/v14.0.0).
+The assessed archive SHA-256 is
+`d71cc644cd5a37c337f2719f3e0c79d89e8d8d5fb9e2952a62d3fa23623dc137`.
+Pass the extracted `mingw-w64-libraries/winpthreads` directory as
+`--winpthreads-source` alongside `--wcrt-build` and `--gxx`.
+See the [Debug evidence](evidence/wfc-cpp/gnu-thread-x64-debug.json) and
+[Release evidence](evidence/wfc-cpp/gnu-thread-x64-release.json).
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -245,16 +268,10 @@ the actual static-link and standard-library compile commands and diagnostics.
 - WFC's full GCC build still needs broader C++ header coverage, concurrent
   runtime and DLL lifecycle qualification, and a stable build configuration.
   Existing MSVC C++ binaries have a separate ABI backlog.
-- `<system_error>` and `<charconv>` compile with `WCRT_GNU_CPP`.
-  `<chrono>` now reaches the same pthread declaration gap as `<thread>`
-  and `<mutex>`. An isolated assessment compiled these headers using
-  Winpthreads' headers alongside WCRT's C headers. A `std::thread` link with
-  the matching archive now resolves the thread start and exit imports via
-  [REQ-0106](req-0106-ms-thread-ex.md). The stream, formatting and assertion
-  adapters in [REQ-0107](req-0107-gnu-crt-diagnostics.md) leave only
-  `__imp__setjmp` unresolved. Winpthreads uses a Microsoft-layout jump buffer,
-  while WCRT's C ABI defines a smaller buffer with different offsets. Thread
-  startup, cancellation and exit require a matched save/restore pair.
+- Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built
+  archive supplies a matched WCRT pair and uses the thread adapters in
+  [REQ-0106](req-0106-ms-thread-ex.md) and diagnostic adapters in
+  [REQ-0107](req-0107-gnu-crt-diagnostics.md).
 
 ## Ordered implementation
 

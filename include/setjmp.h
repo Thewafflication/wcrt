@@ -37,6 +37,9 @@ extern "C" {
  * @param environment Destination environment.
  * @return Zero directly or the value supplied to longjmp when resumed.
  */
+#if defined(__GNUC__) && !defined(__TINYC__)
+__attribute__((returns_twice))
+#endif
 int __wcrt_setjmp(jmp_buf environment);
 
 /**

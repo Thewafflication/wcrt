@@ -25,17 +25,22 @@ def main():
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--wcrt-include", type=Path)
     inputs.add_argument("--wcrt-build", type=Path, help="run the runtime probe with a packaged x64 WCRT build")
+    parser.add_argument("--winpthreads-source", type=Path,
+                        help="build and exercise the matching Winpthreads source with WCRT setjmp")
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-stdlib-headers")
     args = parser.parse_args()
     gxx = args.gxx.resolve(strict=True)
     build = args.wcrt_build.resolve(strict=True) if args.wcrt_build else None
+    if args.winpthreads_source and not build:
+        parser.error("--winpthreads-source requires --wcrt-build")
     include = (build / "include" if build else args.wcrt_include).resolve(strict=True)
     output = args.output.resolve()
     if output == build:
         parser.error("output must differ from the WCRT build directory")
     output.mkdir(parents=True, exist_ok=True)
-    scope = ("Bounded single-threaded x64 GNU C++ runtime and WCRT DLL probe" if build else
-             "C++20 standard-library header compilation")
+    scope = "C++20 standard-library header compilation"
+    if build:
+        scope = "Bounded x64 GNU C++ thread probe" if args.winpthreads_source else "Bounded single-threaded x64 GNU C++ runtime"
     record = {"scope": scope, "status": "Fail", "commands": []}
 
     def run(command):
@@ -70,9 +75,16 @@ def main():
                    "-Wall", "-Wextra", "-Werror", "-nostdinc", "-nostdinc++"]
         if build:
             command += ["-DWCRT_MS_ERRNO=1", "-DWCRT_GNU_CPP=1"]
+        thread_archive = None
+        thread_headers = []
+        if args.winpthreads_source:
+            thread_archive, header_directory = build_winpthreads(
+                args.winpthreads_source.resolve(strict=True), include, output, gxx, run, record)
+            thread_headers.append(header_directory)
+            command += ["-DWCRT_GNU_THREADS=1", "-DWCRT_POSIX=1", "-D_MODE_T_=1"]
         # libstdc++ uses include_next: its wrappers must precede WCRT's C
         # headers. No MinGW C runtime headers belong in this search path.
-        for directory in (cpp, cpp / target, cpp / "backward", include, builtins):
+        for directory in (cpp, cpp / target, cpp / "backward", *thread_headers, include, builtins):
             command += ["-isystem", directory]
         result = run(command + ["-H", "-c", source, "-o", obj])
         dependencies = set()
@@ -80,7 +92,7 @@ def main():
             match = re.match(r"^\.+ (.+)$", line)
             if match:
                 header = Path(match.group(1)).resolve(strict=True)
-                if not header.is_relative_to(include) and not header.is_relative_to(builtins):
+                if not any(header.is_relative_to(base) for base in [include, builtins, *thread_headers]):
                     raise ValueError(f"header escaped the isolated search roots: {header}")
                 dependencies.add(header)
         if include / "stdlib.h" not in dependencies or not any(path.is_relative_to(cpp) for path in dependencies):
@@ -90,7 +102,7 @@ def main():
         record["objectSha256"] = sha256(obj)
         record["undefinedSymbols"] = run([nm, "--undefined-only", "--format=posix", obj]).stdout.splitlines()
         if build:
-            audit_and_run_runtime(build, output, gxx, obj, run, record)
+            audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive)
         else:
             record["status"] = "HeaderCompilePass"
     except Exception as error:
@@ -101,7 +113,38 @@ def main():
     print(f"{record['status']}: {output / 'result.json'}")
 
 
-def audit_and_run_runtime(build, output, gxx, obj, run, record):
+def build_winpthreads(source, include, output, gxx, run, record):
+    gcc = gxx.parent / "gcc.exe"
+    ar = gxx.parent / "ar.exe"
+    overrides = output / "winpthreads-wcrt-headers"
+    overrides.mkdir(exist_ok=True)
+    shutil.copyfile(include / "setjmp.h", overrides / "setjmp.h")
+    inputs = [gcc, ar, include / "setjmp.h"]
+    objects = []
+    for name in ("barrier", "clock", "cond", "misc", "mutex", "nanosleep",
+                 "rwlock", "sem", "spinlock", "sched", "thread"):
+        unit = source / "src" / f"{name}.c"
+        obj = output / f"winpthread-{name}.o"
+        run([gcc, "-std=gnu11", "-O2", "-DNDEBUG", "-DIN_WINPTHREAD=1",
+             "-D__USE_MINGW_ANSI_STDIO=0", "-I", overrides, "-I", source / "include",
+             "-c", unit, "-o", obj])
+        inputs.append(unit)
+        objects.append(obj)
+    for directory in (source / "src", source / "include"):
+        inputs.extend(sorted(directory.glob("*.h")))
+    record["inputs"].extend({"path": str(path), "sha256": sha256(path)} for path in inputs)
+    archive = output / "libwinpthread-wcrt.a"
+    # A deterministic archive with only the selected object files.
+    archive.unlink(missing_ok=True)
+    run([ar, "rcsD", archive, *objects])
+    isolated = output / "winpthreads-public"
+    isolated.mkdir(exist_ok=True)
+    for name in ("pthread.h", "pthread_compat.h", "pthread_unistd.h", "sched.h"):
+        shutil.copyfile(source / "include" / name, isolated / name)
+    return archive, isolated
+
+
+def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive):
     pe_path = ROOT / "tools/inventory-wfc-imports.py"
     spec = importlib.util.spec_from_file_location("wfc_imports", pe_path)
     pe = importlib.util.module_from_spec(spec)
@@ -110,13 +153,17 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record):
     import_library = output / "libwcrt.dll.a"
     runtime = build / "wcrt.dll"
     definition = build / "wcrt.def"
-    archive_names = ("libstdc++.a", "libsupc++.a", "libgcc.a", "libmingw32.a", "libwinpthread.a")
+    archive_names = ("libstdc++.a", "libsupc++.a", "libgcc.a", "libmingw32.a")
+    if not thread_archive:
+        archive_names += ("libwinpthread.a",)
     archives = []
     for name in archive_names:
         path = Path(run([gxx, f"-print-file-name={name}"]).stdout.strip())
         if not path.is_absolute() or not path.is_file():
             raise ValueError(f"GCC could not locate {name}")
         archives.append(path.resolve(strict=True))
+    if thread_archive:
+        archives.append(thread_archive)
     record["inputs"].extend({"path": str(path), "sha256": sha256(path)}
                             for path in [pe_path, dlltool, runtime, definition, *archives])
     runtime_image = pe.PeImage(runtime)
@@ -124,8 +171,12 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record):
         raise ValueError("WCRT DLL must target x64")
     run([dlltool, "-m", "i386:x86-64", "-d", definition, "-D", "wcrt.dll", "-l", import_library])
     exe = output / "standard-library-runtime.exe"
+    pthread_provider = archives[-1].name
     providers = {"_tls_index": "libmingw32.a", **dict.fromkeys(
-        ("pthread_mutex_lock", "pthread_mutex_unlock", "pthread_mutex_destroy"), "libwinpthread.a")}
+        ("pthread_mutex_lock", "pthread_mutex_unlock", "pthread_mutex_destroy"), pthread_provider)}
+    if thread_archive:
+        providers.update(dict.fromkeys(("pthread_create", "pthread_exit", "pthread_join"), pthread_provider))
+        providers.update(dict.fromkeys(("__wcrt_setjmp", "longjmp"), import_library.name))
     trace_flags = [f"-Wl,--trace-symbol,{symbol}" for symbol in providers]
     link = run([gxx, "-nostdlib", "-Wl,--entry,wcrt_cpp_entry,--subsystem,console", *trace_flags, obj,
                 "-Wl,--start-group", *archives, import_library, "-Wl,--end-group", "-lkernel32", "-o", exe])
@@ -145,6 +196,8 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record):
         raise ValueError("unexpected WCRT imports")
     wcrt_symbols = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
     required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit", "fma", "fmal", "time"}
+    if thread_archive:
+        required |= {"__wcrt_setjmp", "longjmp", "_beginthreadex", "_endthreadex"}
     if not required <= wcrt_symbols or any(symbol.startswith("pthread_") for symbol in wcrt_symbols):
         raise ValueError("unexpected C runtime or pthread symbol provider")
     record["imports"] = imports

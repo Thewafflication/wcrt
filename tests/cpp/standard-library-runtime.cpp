@@ -1,5 +1,13 @@
 /** @file standard-library-runtime.cpp @brief Native x64 GNU runtime probe. */
 #define _CRT_RAND_S 1
+#ifdef WCRT_GNU_THREADS
+#include <stdint.h>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
+#endif
 #include <charconv>
 #include <cmath>
 #include <ctime>
@@ -16,6 +24,47 @@ extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned long);
 
 static int phase;
 static thread_local int tls_value = 17;
+
+#ifdef WCRT_GNU_THREADS
+static int exit_value = 37;
+static std::mutex worker_mutex;
+
+static void *pthread_nonlocal_exit(void *)
+{
+    pthread_exit(&exit_value);
+    return nullptr;
+}
+
+static int check_threads()
+{
+    std::atomic<int> observed{0};
+    std::condition_variable ready;
+    tls_value = 19;
+    std::thread worker([&] {
+        {
+            std::lock_guard<std::mutex> lock(worker_mutex);
+            observed = tls_value;
+            tls_value = 23;
+        }
+        ready.notify_one();
+    });
+    bool signaled;
+    {
+        std::unique_lock<std::mutex> lock(worker_mutex);
+        signaled = ready.wait_for(lock, std::chrono::seconds(5), [&] { return observed != 0; });
+    }
+    worker.join();
+    if (!signaled || observed != 17 || tls_value != 19) return 16;
+    const auto before = std::chrono::steady_clock::now();
+    if (std::chrono::steady_clock::now() < before) return 17;
+
+    pthread_t thread;
+    if (pthread_create(&thread, nullptr, pthread_nonlocal_exit, nullptr) != 0) return 18;
+    void *result = nullptr;
+    if (pthread_join(thread, &result) != 0 || result != &exit_value) return 19;
+    return 0;
+}
+#endif
 
 struct lifecycle {
     lifecycle() { phase = 1; }
@@ -55,6 +104,10 @@ static int consume()
     if (error.value() != EACCES || error != std::errc::permission_denied) return 14;
     const std::error_code access_denied{5, std::system_category()}; // ERROR_ACCESS_DENIED
     if (access_denied != std::errc::permission_denied) return 15;
+#ifdef WCRT_GNU_THREADS
+    const int thread_status = check_threads();
+    if (thread_status) return thread_status;
+#endif
 
     int unwound = 0;
     try {

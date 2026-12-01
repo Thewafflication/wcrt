@@ -1,0 +1,20 @@
+% TC-0108 x64 GNU C++ thread probe.
+\def\TCID{TC-0108}
+\def\TCTitle{Source-built Winpthreads with WCRT}
+\def\TCPurpose{Verify REQ-0108 native x64 GNU thread execution.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0108}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/cpp/standard-library-runtime.cpp}.}
+\def\TCTestTechnique{Header audit, linker trace, PE import audit and execution.}
+\def\TCPreconditions{GCC 16.2, Winpthreads 14.0.0 source, packaged x64 WCRT.}
+\def\TCEnvironment{Native x64 Windows with Debug or Release WCRT.}
+\def\TCAssumptions{The build supplies one WCRT jump-buffer layout to all thread objects.}
+\def\TCInputData{A worker with private TLS and a direct pthread exit with a result.}
+\def\TCInitialState{Native TLS metadata and matching WCRT DLL and import definition.}
+\def\TCProcedure{Rebuild Winpthreads, link and inspect symbol providers and imports,
+then exercise a C++ worker, condition variable, TLS, and nonlocal thread exit.}
+\def\TCExpectedResult{The worker observes its own TLS, signals the waiting thread
+and joins. The explicit pthread exit returns its result after a WCRT nonlocal jump.}
+\def\TCPostConditions{The executable imports WCRT and kernel32.}
+\TCTemplate

@@ -26,8 +26,8 @@ require completion of MS0--MS6 or advance the ISO C11 milestone.
 The [WFC compatibility work plan](docs/WFC-CPP-COMPATIBILITY.md) records the
 initial binary import matrix, toolchain findings, and implementation order.
 The initial inventory is partial; full WFC build and compatibility gates remain
-open. Bounded GCC C++ DLL consumers and a single-threaded x64 GNU C++
-runtime probe pass.
+open. Bounded GCC C++ DLL consumers and the x64 GNU C++ runtime and
+thread probes pass.
 
 - [ ] Inventory every import required by WFC and its C++ library dependencies,
       recording the required symbols, target architectures, calling conventions,

@@ -163,6 +163,7 @@ conforms to POSIX.1-2017.
 | [REQ-0094](req-0094-gcc-cpp-wide-consumer.md) | [TC-0094](tc-0094-gcc-cpp-wide-consumer.tex) | `<wchar.h>`, `<wctype.h>`, `<wcrt/cpp_abi.h>` | Bounded x64 GCC C++ wide consumer | Wide headers and C89 isolation; binary64 long-double ABI check; conversions, classification, WEOF, formatting/scanning and wide streams |
 | [REQ-0095](req-0095-gcc-cpp-narrow-consumer.md) | [TC-0095](tc-0095-gcc-cpp-narrow-consumer.tex) | Selected C99 narrow headers and C++ `<stddef.h>` | Bounded x64 GCC C++ narrow consumer | C++ C99 declarations, max alignment, binary64 ABI, variadic I/O and conversion calls; isolated string/vector/exception header compilation |
 | [REQ-0105](req-0105-gcc-cpp-runtime-probe.md) | [TC-0105](tc-0105-gcc-cpp-runtime-probe.tex) | `<errno.h>`, GNU runtime archives | Bounded x64 GNU C++ runtime | Shared errno accessor, native TLS, static lifecycle, exception unwinding and RTTI |
+| [REQ-0108](req-0108-gcc-cpp-thread-probe.md) | [TC-0108](tc-0108-gcc-cpp-thread-probe.tex) | `<setjmp.h>`, source-built Winpthreads | Bounded x64 GNU C++ threads | Native threads, condition variables, TLS isolation and pthread nonlocal exit |
 
 ## Shared acceptance gates
 
