@@ -11,6 +11,11 @@ WCRT uses process-global errno storage and exposes its address through the
 accessor defined by [REQ-0105](req-0105-gcc-cpp-runtime-probe.md). Genuine VC6
 inventory/reference qualification remains Unknown.
 
+This profile also declares `_get_errno` and `_set_errno` on that same
+storage. The getter writes the current value and returns zero on success.
+A null output sets and returns `EINVAL`. The setter stores the requested
+value and returns zero.
+
 ## Verification and impact
 
 TC-0092 checks numeric constant expressions, repeatability, strict/POSIX/MS

@@ -13,6 +13,21 @@ __declspec(dllimport)
 #endif
 FILE *__cdecl __acrt_iob_func(unsigned int index);
 
+#if defined(WCRT_DLL)
+__declspec(dllimport)
+#endif
+int __cdecl ___mb_cur_max_func(void);
+
+#if defined(WCRT_DLL)
+__declspec(dllimport)
+#endif
+int __cdecl fseeko64(FILE *stream, wcrt_ms_int64 offset, int origin);
+
+#if defined(WCRT_DLL)
+__declspec(dllimport)
+#endif
+wcrt_ms_int64 __cdecl ftello64(FILE *stream);
+
 int __cdecl __ms_vsnprintf(char *destination, size_t count,
     const char *format, va_list arguments);
 

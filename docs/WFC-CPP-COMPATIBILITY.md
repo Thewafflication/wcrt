@@ -268,6 +268,11 @@ the actual static-link and standard-library compile commands and diagnostics.
 - WFC's full GCC build still needs broader C++ header coverage, concurrent
   runtime and DLL lifecycle qualification, and a stable build configuration.
   Existing MSVC C++ binaries have a separate ABI backlog.
+- The file/regex link assessment needs the native wide filesystem family and
+  additional MinGW numeric/stdio helpers. WCRT now supplies the errno getter
+  and setter, the locale width accessor and 64-bit stream positioning.
+  The prebuilt archive's wide codecvt declarations also use a different
+  `mbstate_t` ABI. The full file and stream workload remains unqualified.
 - Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built
   archive supplies a matched WCRT pair and uses the thread adapters in
   [REQ-0106](req-0106-ms-thread-ex.md) and diagnostic adapters in

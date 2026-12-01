@@ -10,10 +10,12 @@
 \def\TCPreconditions{TinyCC and native Windows.}
 \def\TCEnvironment{Native Windows x86 or x64.}
 \def\TCAssumptions{WCRT owns all FILE objects.}
-\def\TCInputData{Stream indices, Microsoft I64 format, short output and maximum line number.}
+\def\TCInputData{Stream indices, Microsoft I64 format, short output, maximum line number
+and a 64-bit offset past 8 GiB.}
 \def\TCInitialState{A buffer guarded by a sentinel.}
 \def\TCProcedure{Check stream identities, format and compare output and counts,
-then exercise the fatal diagnostic in a separate invocation.}
+exercise the locale and 64-bit stream interfaces, then run the fatal
+diagnostic in a separate invocation.}
 \def\TCExpectedResult{Valid stream indices return WCRT objects. Format results and
 guard bytes match expectations. Failure prints the unsigned line and exits with three.}
 \def\TCPostConditions{The packaged consumer imports no host CRT.}

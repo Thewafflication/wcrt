@@ -6,11 +6,13 @@
 int main(int argument_count, char **arguments)
 {
     int descriptor;
+    int observed;
     wcrt_ms_int64 far_position = _I64_MAX >> 30;
     if (check_vc6_ms_errors()) return 1;
     if (_errno() != &errno) return 5;
-    *_errno() = EDOM;
-    if (errno != EDOM) return 6;
+    if (_set_errno(EDOM) != 0 || *_errno() != EDOM ||
+        _get_errno(&observed) != 0 || observed != EDOM) return 6;
+    if (_get_errno(NULL) != EINVAL || errno != EINVAL) return 7;
     if (argument_count != 2) return 2;
     descriptor = _open(arguments[1], _O_CREAT | _O_TRUNC | _O_RDWR |
         _O_BINARY, 0600);

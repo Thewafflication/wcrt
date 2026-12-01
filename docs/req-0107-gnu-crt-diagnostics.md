@@ -12,8 +12,15 @@ archive. The declarations live in `<wcrt/gnu_crt.h>`.
   [MinGW-w64 v14 source](https://raw.githubusercontent.com/mingw-w64/mingw-w64/v14.0.0/mingw-w64-crt/stdio/vsnprintf.c)
 - `_assert` emits the expression, file and unsigned line number through
   WCRT's existing assertion diagnostic and exits with status three.
+- `___mb_cur_max_func` returns the maximum multibyte length for WCRT's
+  current locale. This is one in the supported C locale.
+- `fseeko64` and `ftello64` use WCRT's stream positioning with signed 64-bit
+  offsets and results. They return failure and set `EINVAL` for a null
+  stream. The Microsoft names `_fseeki64` and `_ftelli64` are also available
+  from `<stdio.h>`.
 
 TC-0107 checks stream identity, Microsoft length modifiers, zero-count and
 truncation behavior, untouched memory outside the destination, and the full
-unsigned line number in a fatal diagnostic. The stream pointers require
-WCRT's FILE ABI.
+unsigned line number in a fatal diagnostic. It also checks the locale result,
+null stream errors, EOF reset and seeking past 8 GiB without allocating file
+data. The stream pointers require WCRT's FILE ABI.

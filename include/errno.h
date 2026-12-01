@@ -171,6 +171,14 @@ extern "C" {
 __declspec(dllimport)
 #endif
 int *_errno(void);
+#if defined(WCRT_DLL)
+__declspec(dllimport)
+#endif
+errno_t _get_errno(int *value);
+#if defined(WCRT_DLL)
+__declspec(dllimport)
+#endif
+errno_t _set_errno(int value);
 #ifdef __cplusplus
 }
 #endif

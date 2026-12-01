@@ -7,6 +7,8 @@
 
 #include <limits.h>
 #include <locale.h>
+#include <stdlib.h>
+#include <wcrt/gnu_crt.h>
 
 #include "internal/locale.h"
 
@@ -78,4 +80,9 @@ char *setlocale(int category, const char *locale)
 struct lconv *localeconv(void)
 {
     return &wcrt_c_conventions;
+}
+
+int __cdecl ___mb_cur_max_func(void)
+{
+    return (int)MB_CUR_MAX;
 }

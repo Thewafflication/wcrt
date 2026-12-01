@@ -129,9 +129,11 @@ size_t fwrite(const void *WCRT_RESTRICT source, size_t size, size_t count,
     FILE *WCRT_RESTRICT stream);
 int fgetpos(FILE *WCRT_RESTRICT stream, fpos_t *WCRT_RESTRICT position);
 int fseek(FILE *stream, long offset, int origin);
+int _fseeki64(FILE *stream, wcrt_ms_int64 offset, int origin);
 int fsetpos(FILE *WCRT_RESTRICT stream,
     const fpos_t *WCRT_RESTRICT position);
 long ftell(FILE *stream);
+wcrt_ms_int64 _ftelli64(FILE *stream);
 void rewind(FILE *stream);
 void clearerr(FILE *stream);
 int feof(FILE *stream);

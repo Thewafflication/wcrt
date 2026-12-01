@@ -994,7 +994,7 @@ int fgetpos(FILE *stream, fpos_t *position)
     return 0;
 }
 
-int fseek(FILE *stream, long offset, int origin)
+static int wcrt_seek_stream(FILE *stream, wcrt_ms_int64 offset, int origin)
 {
     __wcrt_prepare_stream(stream);
     if (__wcrt_file_seek(stream, offset, origin, NULL) != 0) {
@@ -1005,6 +1005,40 @@ int fseek(FILE *stream, long offset, int origin)
     stream->pushback = EOF;
     __wcrt_reset_stream_conversion(stream);
     return 0;
+}
+
+int fseek(FILE *stream, long offset, int origin)
+{
+    return wcrt_seek_stream(stream, offset, origin);
+}
+
+int __cdecl fseeko64(FILE *stream, wcrt_ms_int64 offset, int origin)
+{
+    if (stream == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+    return wcrt_seek_stream(stream, offset, origin);
+}
+
+wcrt_ms_int64 __cdecl ftello64(FILE *stream)
+{
+    fpos_t position;
+    if (stream == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+    return fgetpos(stream, &position) == 0 ? position : (wcrt_ms_int64)-1;
+}
+
+int _fseeki64(FILE *stream, wcrt_ms_int64 offset, int origin)
+{
+    return fseeko64(stream, offset, origin);
+}
+
+wcrt_ms_int64 _ftelli64(FILE *stream)
+{
+    return ftello64(stream);
 }
 
 int fsetpos(FILE *stream, const fpos_t *position)
