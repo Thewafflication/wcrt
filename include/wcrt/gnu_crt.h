@@ -49,6 +49,9 @@ _WDIR *__cdecl _wopendir(const wchar_t *path);
 struct _wdirent *__cdecl _wreaddir(_WDIR *directory);
 int __cdecl _wclosedir(_WDIR *directory);
 
+size_t __cdecl strnlen(const char *text, size_t capacity);
+size_t __cdecl wcsnlen(const wchar_t *text, size_t capacity);
+
 int __cdecl __ms_vsnprintf(char *destination, size_t count,
     const char *format, va_list arguments);
 

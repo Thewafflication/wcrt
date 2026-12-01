@@ -9,6 +9,13 @@
 #include <stdint.h>
 #include <wchar.h>
 
+size_t __cdecl wcsnlen(const wchar_t *text, size_t capacity)
+{
+    size_t length = 0;
+    while (length < capacity && text[length] != L'\0') ++length;
+    return length;
+}
+
 size_t wcslen(const wchar_t *string)
 {
     const wchar_t *current = string;

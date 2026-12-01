@@ -22,6 +22,9 @@ archive. The declarations live in `<wcrt/gnu_crt.h>`.
   offsets and sizes. Resizing preserves the borrowed position and zero-fills
   new bytes. The `fstat64` entry point writes WCRT's fixed `_stat64` record,
   which matches the checked x64 MinGW layout.
+- `strnlen` and `wcsnlen` count elements before the first terminator, up to
+  the supplied capacity. They stop at the bound even if the range is
+  unterminated. A zero capacity reads no elements.
 
 TC-0107 checks stream identity, Microsoft length modifiers, zero-count and
 truncation behavior, untouched memory outside the destination, and the full
@@ -30,4 +33,5 @@ null stream errors, EOF reset and seeking past 8 GiB without allocating file
 data. It checks descriptor status, size changes, position preservation,
 zero-filled extension and rejection of a negative 64-bit truncation length
 whose low word alone would be positive. The stream pointers require WCRT's
-FILE ABI.
+FILE ABI. The test also checks bounded narrow and wide lengths, including
+unterminated inputs and a surrogate pair counted as two wide code units.

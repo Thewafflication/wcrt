@@ -18,6 +18,8 @@ static int format(char *output, size_t count, const char *pattern, ...)
 int main(int count, char **arguments)
 {
     char recorded[5] = { 'x', 'x', 'x', 'x', '!' };
+    const char bytes[] = { 'x', 'y' };
+    const wchar_t wide[] = { 0xd83d, 0xde80 };
     const wcrt_ms_int64 far = ((wcrt_ms_int64)1 << 33) + 123;
     FILE *stream;
     struct _stat64 metadata;
@@ -35,6 +37,9 @@ int main(int count, char **arguments)
     if (format(recorded, 4, "%s", "abc") != 3 ||
         strcmp(recorded, "abc") != 0 || recorded[4] != '!') return 4;
     if (setlocale(LC_ALL, "C") == NULL || ___mb_cur_max_func() != 1) return 5;
+    if (strnlen(bytes, 2) != 2 || strnlen(bytes, 0) != 0 ||
+        strnlen("short", 9) != 5 || wcsnlen(wide, 2) != 2 ||
+        wcsnlen(wide, 0) != 0 || wcsnlen(L"short", 9) != 5) return 14;
     errno = 0;
     if (fseeko64(NULL, 0, SEEK_SET) != -1 || errno != EINVAL ||
         ftello64(NULL) != -1 || errno != EINVAL) return 6;

@@ -296,6 +296,13 @@ size_t strlen(const char *string)
     return (size_t)(end - string);
 }
 
+size_t __cdecl strnlen(const char *text, size_t capacity)
+{
+    size_t length = 0;
+    while (length < capacity && text[length] != '\0') ++length;
+    return length;
+}
+
 int _strnicmp(const char *left, const char *right, size_t count)
 {
     if (count == 0) return 0;

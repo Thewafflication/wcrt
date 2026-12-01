@@ -283,8 +283,8 @@ the actual static-link and standard-library compile commands and diagnostics.
   `mbstate_t` ABI. The full file and stream workload remains unqualified.
   The GNU descriptor seek, resize and status calls now link. Adding the
   matching MinGW extension archive resolves the numeric/format helpers in
-  the link assessment and leaves bounded string lengths and the wide
-  codecvt ABI outstanding.
+  the link assessment. WCRT now supplies the bounded string lengths, and
+  the wide codecvt ABI is being assessed with GCC's matching source files.
 - Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built
   archive supplies a matched WCRT pair and uses the thread adapters in
   [REQ-0106](req-0106-ms-thread-ex.md) and diagnostic adapters in
