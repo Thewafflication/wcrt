@@ -1,0 +1,20 @@
+% TC-0106 native thread startup and exit.
+\def\TCID{TC-0106}
+\def\TCTitle{Microsoft-compatible Windows thread startup and exit}
+\def\TCPurpose{Verify REQ-0106 startup, flags, and exit behavior.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0106}
+\def\TCDesignRef{WFC GNU runtime compatibility.}
+\def\TCFeatureRef{\texttt{tests/mscompat/thread-ex.c}.}
+\def\TCTestTechnique{Windows native and packaged consumers.}
+\def\TCPreconditions{TinyCC and Windows with stack reservation support.}
+\def\TCEnvironment{Native Windows x86 or x64.}
+\def\TCAssumptions{Caller closes a successful native thread handle.}
+\def\TCInputData{Null callback, unknown flag, callback data and exit status.}
+\def\TCInitialState{Unchanged thread ID sentinel for failed calls.}
+\def\TCProcedure{Call the invalid routes, start immediate and suspended threads,
+resume and join them, and read native exit codes.}
+\def\TCExpectedResult{Invalid calls preserve the ID, successful calls return
+working handles, and returned or explicit status matches the callback input.}
+\def\TCPostConditions{Successful handles are closed and packaged imports are audited.}
+\TCTemplate

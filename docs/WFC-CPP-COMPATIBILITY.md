@@ -247,8 +247,11 @@ the actual static-link and standard-library compile commands and diagnostics.
   Existing MSVC C++ binaries have a separate ABI backlog.
 - `<system_error>` and `<charconv>` compile with `WCRT_GNU_CPP`.
   `<chrono>` now reaches the same pthread declaration gap as `<thread>`
-  and `<mutex>`. Those declarations must match the selected Winpthreads
-  archive before WFC can use them.
+  and `<mutex>`. An isolated assessment compiled these headers using
+  Winpthreads' headers alongside WCRT's C headers. A `std::thread` link with
+  the matching archive now resolves the thread start and exit imports via
+  [REQ-0106](req-0106-ms-thread-ex.md). It still needs `__acrt_iob_func`,
+  `__ms_vsnprintf`, `_assert` and Microsoft's `_setjmp` ABI.
 
 ## Ordered implementation
 
