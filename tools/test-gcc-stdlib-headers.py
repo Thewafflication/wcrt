@@ -142,7 +142,7 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record):
     if {row["module"] for row in runtime_imports} != {"kernel32.dll"}:
         raise ValueError("unexpected WCRT imports")
     wcrt_symbols = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
-    required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit"}
+    required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit", "fma", "fmal"}
     if not required <= wcrt_symbols or any(symbol.startswith("pthread_") for symbol in wcrt_symbols):
         raise ValueError("unexpected C runtime or pthread symbol provider")
     record["imports"] = imports

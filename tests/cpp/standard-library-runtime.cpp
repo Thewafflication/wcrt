@@ -1,5 +1,6 @@
 /** @file standard-library-runtime.cpp @brief Native x64 GNU runtime probe. */
 #define _CRT_RAND_S 1
+#include <cmath>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -35,6 +36,10 @@ static int consume()
     if (errno != EDOM) return 4;
     unsigned int random_value;
     if (rand_s(&random_value) != 0 || errno != EDOM) return 7;
+    volatile std::double_t input = 2.5;
+    if (std::fma(input, 2.0, 1.0) != 6.0) return 8;
+    if (std::fmal(static_cast<long double>(input), 2.0L, 1.0L) != 6.0L) return 9;
+    if (std::fpclassify(input) != FP_NORMAL || !std::signbit(-input)) return 10;
 
     int unwound = 0;
     try {

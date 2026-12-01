@@ -187,7 +187,8 @@ The x64 probe under [REQ-0105](req-0105-gcc-cpp-runtime-probe.md) links the
 selected w64devkit support archives to WCRT and exercises a single-threaded
 explicit-entry executable. It verifies native TLS access, static construction and
 destruction, vector and string operations, exception unwinding and RTTI. It
-exercises WCRT allocation, the `_errno` accessor and the system RNG. The
+exercises WCRT allocation, the `_errno` accessor, the system RNG, and
+`<cmath>` classification and fused multiply-add. The
 executable imports only WCRT and kernel32. WCRT imports only kernel32.
 
 MinGW's startup archive supplies `_tls_index`. Winpthreads supplies the mutexes
@@ -202,6 +203,10 @@ The [Debug evidence](evidence/wfc-cpp/gnu-runtime-x64-debug.json) and
 build, import audit and execution. Reproduce with the existing
 `tools/test-gcc-stdlib-headers.py` runner by passing `--wcrt-build` with the
 directory containing the matching DLL, definition and packaged headers.
+
+C++11 and later expose WCRT's C99 math declarations and evaluation types with
+the binary64 scalar ABI enforced. The Release and Debug probes check `fma` and
+`fmal` through the DLL. TC-0035 checks the C99 math surface and C89 isolation.
 
 ## Remaining compiler integration gaps
 
@@ -234,6 +239,10 @@ the actual static-link and standard-library compile commands and diagnostics.
 - WFC's full GCC build still needs broader C++ header coverage, concurrent
   runtime and DLL lifecycle qualification, and a stable build configuration.
   Existing MSVC C++ binaries have a separate ABI backlog.
+- The isolated GNU header build still needs `timespec` for `<chrono>`,
+  the GNU/MinGW error-code vocabulary for `<system_error>` and `<charconv>`,
+  and matching thread declarations for headers that include the GNU mutex or
+  pthread wrappers.
 
 ## Ordered implementation
 

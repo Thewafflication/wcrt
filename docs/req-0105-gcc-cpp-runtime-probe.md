@@ -14,6 +14,8 @@ ABI, including allocation, `_errno`, `rand_s`, and normal termination.
 TC-0105 shall exercise standard strings and vectors, throwing and catching a
 standard exception with stack cleanup, RTTI, native TLS access, initialization
 and destruction of a static object, and WCRT's errno and random-number calls.
+The probe also exercises C++ `<cmath>` classification and the WCRT DLL's
+fused multiply-add functions for double and binary64 long double.
 The runner shall check the linker providers, PE TLS directory, and executable
 and DLL imports before execution. Evidence shall retain tool and input hashes
 and the exact build commands.

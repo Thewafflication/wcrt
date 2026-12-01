@@ -9,8 +9,25 @@
 /** @brief Finite positive range-error value retained by the C89 contract. */
 #define HUGE_VAL 1.7976931348623157e+308
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
+#include <wcrt/cpp_abi.h>
+
+#ifdef __cplusplus
+/* GCC's C++ wrappers use these types from the selected C math header. */
+#if defined(__FLT_EVAL_METHOD__) && __FLT_EVAL_METHOD__ == 2
+typedef long double float_t;
+typedef long double double_t;
+#elif defined(__FLT_EVAL_METHOD__) && __FLT_EVAL_METHOD__ == 1
+typedef double float_t;
+typedef double double_t;
+#else
+typedef float float_t;
+typedef double double_t;
+#endif
+#endif
+
 #define HUGE_VALF 3.40282346638528859811704183484516925440e+38F
 #define HUGE_VALL 1.7976931348623157e+308L
 #define INFINITY (1.0F / 0.0F)
@@ -56,8 +73,9 @@ double fabs(double value);
 double floor(double value);
 double fmod(double numerator, double denominator);
 
-#if !defined(WCRT_C89) && defined(__STDC_VERSION__) && \
-    __STDC_VERSION__ >= 199901L
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
 
 /* Implementation helpers used by the single-evaluation inquiry macros. */
 int __wcrt_fpclassifyf(float value);
