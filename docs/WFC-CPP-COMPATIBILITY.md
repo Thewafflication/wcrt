@@ -208,6 +208,12 @@ C++11 and later expose WCRT's C99 math declarations and evaluation types with
 the binary64 scalar ABI enforced. The Release and Debug probes check `fma` and
 `fmal` through the DLL. TC-0035 checks the C99 math surface and C89 isolation.
 
+C++11 and later also receive the wide `timespec` layout. The opt-in
+`WCRT_GNU_CPP` profile adds the error constants required by the selected GNU
+library. The runtime probe checks calendar time, `from_chars` overflow, and
+the Windows-to-`std::errc` access-denied mapping. The normal and C89 header
+modes keep the GNU constants hidden.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -239,10 +245,10 @@ the actual static-link and standard-library compile commands and diagnostics.
 - WFC's full GCC build still needs broader C++ header coverage, concurrent
   runtime and DLL lifecycle qualification, and a stable build configuration.
   Existing MSVC C++ binaries have a separate ABI backlog.
-- The isolated GNU header build still needs `timespec` for `<chrono>`,
-  the GNU/MinGW error-code vocabulary for `<system_error>` and `<charconv>`,
-  and matching thread declarations for headers that include the GNU mutex or
-  pthread wrappers.
+- `<system_error>` and `<charconv>` compile with `WCRT_GNU_CPP`.
+  `<chrono>` now reaches the same pthread declaration gap as `<thread>`
+  and `<mutex>`. Those declarations must match the selected Winpthreads
+  archive before WFC can use them.
 
 ## Ordered implementation
 

@@ -16,6 +16,11 @@ standard exception with stack cleanup, RTTI, native TLS access, initialization
 and destruction of a static object, and WCRT's errno and random-number calls.
 The probe also exercises C++ `<cmath>` classification and the WCRT DLL's
 fused multiply-add functions for double and binary64 long double.
+Modern C++ consumers receive the existing wide `timespec` layout from
+`<time.h>`. Under `WCRT_GNU_CPP`, C++11 and later receive the errno constants
+needed by MinGW libstdc++ with its numeric values. `WCRT_C89` suppresses these
+additions. The probe checks `<ctime>`, integer `from_chars` error reporting,
+and conversion of Windows access denied to `std::errc::permission_denied`.
 The runner shall check the linker providers, PE TLS directory, and executable
 and DLL imports before execution. Evidence shall retain tool and input hashes
 and the exact build commands.

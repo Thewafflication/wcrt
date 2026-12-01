@@ -14,7 +14,8 @@
 \def\TCInitialState{Matching WCRT DLL, definition, and headers.}
 \def\TCProcedure{Run the standard-library probe with the WCRT build path.
 Verify GNU TLS and mutex providers, PE TLS metadata, WCRT imports,
-startup and teardown, exception cleanup, RTTI, errno, system RNG and math.}
+startup and teardown, exception cleanup, RTTI, errno, system RNG, math,
+calendar time, integer conversion and error-code mapping.}
 \def\TCExpectedResult{The probe exits successfully after static destruction.
 The executable imports WCRT and kernel32, and WCRT imports kernel32.}
 \def\TCPostConditions{The JSON evidence records inputs, commands and runtime output.}

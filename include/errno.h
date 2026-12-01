@@ -6,6 +6,11 @@
 #ifndef WCRT_ERRNO_H
 #define WCRT_ERRNO_H
 
+#if defined(WCRT_GNU_CPP) && defined(__cplusplus) && \
+    __cplusplus >= 201103L && !defined(WCRT_C89)
+#define WCRT_GNU_CPP_ERRNO_ACTIVE 1
+#endif
+
 /** @brief Domain error reported by a mathematical function. */
 #define EDOM 33
 
@@ -60,7 +65,7 @@
 /** @brief A directory cannot be removed because it is not empty. */
 #define ENOTEMPTY 41
 
-#if defined(WCRT_POSIX) || defined(WCRT_MS_ERRNO)
+#if defined(WCRT_POSIX) || defined(WCRT_MS_ERRNO) || defined(WCRT_GNU_CPP_ERRNO_ACTIVE)
 /** @brief A low-level input/output error occurred. */
 #define EIO 5
 
@@ -68,7 +73,7 @@
 #define EFBIG 27
 #endif
 
-#if defined(WCRT_POSIX)
+#if defined(WCRT_POSIX) || defined(WCRT_GNU_CPP_ERRNO_ACTIVE)
 /** @brief Operation was not permitted. */
 #define EPERM 1
 
@@ -83,6 +88,65 @@
 
 /** @brief The requested operation is not implemented. */
 #define ENOSYS 40
+#endif
+
+#if defined(WCRT_GNU_CPP_ERRNO_ACTIVE)
+/* Error-code values expected by the MinGW libstdc++ headers and binaries. */
+#define ESRCH 3
+#define E2BIG 7
+#define ENOEXEC 8
+#define ECHILD 10
+#define EFAULT 14
+#define EXDEV 18
+#define ENODEV 19
+#define ENFILE 23
+#define ENOTTY 25
+#define EROFS 30
+#define EMLINK 31
+#define EDEADLK EDEADLOCK
+#define ENAMETOOLONG 38
+#define ENOLCK 39
+#define EADDRINUSE 100
+#define EADDRNOTAVAIL 101
+#define EAFNOSUPPORT 102
+#define EALREADY 103
+#define EBADMSG 104
+#define ECANCELED 105
+#define ECONNABORTED 106
+#define ECONNREFUSED 107
+#define ECONNRESET 108
+#define EDESTADDRREQ 109
+#define EHOSTUNREACH 110
+#define EIDRM 111
+#define EINPROGRESS 112
+#define EISCONN 113
+#define ELOOP 114
+#define EMSGSIZE 115
+#define ENETDOWN 116
+#define ENETRESET 117
+#define ENETUNREACH 118
+#define ENOBUFS 119
+#define ENODATA 120
+#define ENOLINK 121
+#define ENOMSG 122
+#define ENOPROTOOPT 123
+#define ENOSR 124
+#define ENOSTR 125
+#define ENOTCONN 126
+#define ENOTRECOVERABLE 127
+#define ENOTSOCK 128
+#define ENOTSUP 129
+#define EOPNOTSUPP 130
+#define EOVERFLOW 132
+#define EOWNERDEAD 133
+#define EPROTO 134
+#define EPROTONOSUPPORT 135
+#define EPROTOTYPE 136
+#define ETIME 137
+#define ETIMEDOUT 138
+#define ETXTBSY 139
+#define EWOULDBLOCK 140
+#undef WCRT_GNU_CPP_ERRNO_ACTIVE
 #endif
 
 /** @brief Microsoft secure-CRT error-code type. */

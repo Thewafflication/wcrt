@@ -1,8 +1,11 @@
 /** @file standard-library-runtime.cpp @brief Native x64 GNU runtime probe. */
 #define _CRT_RAND_S 1
+#include <charconv>
 #include <cmath>
+#include <ctime>
 #include <stdexcept>
 #include <string>
+#include <system_error>
 #include <vector>
 #include <errno.h>
 #include <stdio.h>
@@ -40,6 +43,18 @@ static int consume()
     if (std::fma(input, 2.0, 1.0) != 6.0) return 8;
     if (std::fmal(static_cast<long double>(input), 2.0L, 1.0L) != 6.0L) return 9;
     if (std::fpclassify(input) != FP_NORMAL || !std::signbit(-input)) return 10;
+    const timespec timestamp{1, 250000000L};
+    if (timestamp.tv_sec != 1 || timestamp.tv_nsec != 250000000L) return 11;
+    static_assert(sizeof(timestamp.tv_sec) == 8 && sizeof(timestamp.tv_nsec) == 4);
+    if (std::time(nullptr) == static_cast<std::time_t>(-1)) return 12;
+    const char overflow[] = "99999999999999999999";
+    int parsed = 0;
+    const auto conversion = std::from_chars(overflow, overflow + sizeof(overflow) - 1, parsed);
+    if (conversion.ec != std::errc::result_out_of_range || parsed != 0) return 13;
+    const auto error = std::make_error_code(std::errc::permission_denied);
+    if (error.value() != EACCES || error != std::errc::permission_denied) return 14;
+    const std::error_code access_denied{5, std::system_category()}; // ERROR_ACCESS_DENIED
+    if (access_denied != std::errc::permission_denied) return 15;
 
     int unwound = 0;
     try {

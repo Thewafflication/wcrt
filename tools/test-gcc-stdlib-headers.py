@@ -45,7 +45,9 @@ def main():
                                    "exitCode": result.returncode,
                                    "stdout": result.stdout, "stderr": result.stderr})
         if result.returncode:
-            raise RuntimeError(f"command failed: {command[0]}\n{result.stderr}")
+            diagnostics = "\n".join(line for line in result.stderr.splitlines()
+                                    if not re.match(r"^\.+ ", line))
+            raise RuntimeError(f"command failed: {command[0]}\n{diagnostics[:6000]}")
         return result
 
     try:
@@ -67,7 +69,7 @@ def main():
         command = [gxx, "-std=c++20", "-mlong-double-64", "-fno-builtin", "-DWCRT_DLL=1",
                    "-Wall", "-Wextra", "-Werror", "-nostdinc", "-nostdinc++"]
         if build:
-            command += ["-DWCRT_MS_ERRNO=1"]
+            command += ["-DWCRT_MS_ERRNO=1", "-DWCRT_GNU_CPP=1"]
         # libstdc++ uses include_next: its wrappers must precede WCRT's C
         # headers. No MinGW C runtime headers belong in this search path.
         for directory in (cpp, cpp / target, cpp / "backward", include, builtins):
@@ -142,7 +144,7 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record):
     if {row["module"] for row in runtime_imports} != {"kernel32.dll"}:
         raise ValueError("unexpected WCRT imports")
     wcrt_symbols = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
-    required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit", "fma", "fmal"}
+    required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit", "fma", "fmal", "time"}
     if not required <= wcrt_symbols or any(symbol.startswith("pthread_") for symbol in wcrt_symbols):
         raise ValueError("unexpected C runtime or pthread symbol provider")
     record["imports"] = imports

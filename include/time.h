@@ -39,8 +39,10 @@ typedef wcrt_ms_int64 time_t;
 #define _TIME_T_DEFINED
 #endif
 
-#if defined(WCRT_POSIX)
-/** @brief POSIX seconds and nanoseconds timestamp. */
+#if defined(WCRT_POSIX) || \
+    (defined(__cplusplus) && __cplusplus >= 201103L && \
+     !defined(WCRT_C89) && !defined(WCRT_VC6_TIME32))
+/** @brief Seconds and nanoseconds timestamp used by POSIX and C++ clocks. */
 struct timespec {
     time_t tv_sec; /**< Whole seconds. */
     long tv_nsec;  /**< Nanoseconds within the second. */
