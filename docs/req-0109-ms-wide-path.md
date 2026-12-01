@@ -19,3 +19,10 @@ caller frees any allocated result. A short supplied buffer fails with `ERANGE`.
 TC-0109 exercises a non-ASCII directory and supplementary Unicode filename,
 with creation, lookup, binary output, append, input, invalid modes and
 ownership cleanup. The x86 import gate covers the wide Windows 2000 APIs.
+
+`_wopen` shares WCRT's descriptor flags, default translation, creation mask
+and permissions with `_open`. `_wstat64` fills the same fixed metadata record
+as `_stat64`. `_wchmod` updates the Windows read-only attribute and
+`_wutime64` applies the existing signed 64-bit time contract to a UTF-16 path.
+The test checks exclusive creation, descriptor reads, size and mode reporting,
+and a timestamp beyond the 32-bit Unix range over the supplementary path.

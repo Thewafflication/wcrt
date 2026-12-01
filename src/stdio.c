@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <io.h>
+#include <share.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -381,9 +382,26 @@ int _open(const char *path, int flags, ...)
     return stream->descriptor;
 }
 
-int _sopen(const char *path, int flags, int sharing, ...)
+static int wcrt_open_descriptor(const void *path, int flags, int sharing,
+    int permissions, int wide_path)
 {
     FILE *stream;
+    stream = wcrt_allocate_stream();
+    if (stream == NULL) {
+        errno = EMFILE;
+        return -1;
+    }
+    if ((wide_path ? __wcrt_file_open_wide_flags(stream, path, flags, permissions) :
+        __wcrt_file_open_shared_flags(stream, path, flags, sharing, permissions)) != 0) {
+        wcrt_release_stream(stream);
+        return -1;
+    }
+    stream->descriptor = (int)(stream - wcrt_streams) + 3;
+    return stream->descriptor;
+}
+
+int _sopen(const char *path, int flags, int sharing, ...)
+{
     int permissions = _S_IREAD | _S_IWRITE;
     if (path == NULL || *path == '\0') {
         errno = EINVAL;
@@ -395,18 +413,23 @@ int _sopen(const char *path, int flags, int sharing, ...)
         permissions = va_arg(arguments, int);
         va_end(arguments);
     }
-    stream = wcrt_allocate_stream();
-    if (stream == NULL) {
-        errno = EMFILE;
+    return wcrt_open_descriptor(path, flags, sharing, permissions, 0);
+}
+
+int _wopen(const wchar_t *path, int flags, ...)
+{
+    int permissions = _S_IREAD | _S_IWRITE;
+    if (path == NULL || *path == L'\0') {
+        errno = EINVAL;
         return -1;
     }
-    if (__wcrt_file_open_shared_flags(stream, path, flags, sharing,
-        permissions) != 0) {
-        wcrt_release_stream(stream);
-        return -1;
+    if (flags & _O_CREAT) {
+        va_list arguments;
+        va_start(arguments, flags);
+        permissions = va_arg(arguments, int);
+        va_end(arguments);
     }
-    stream->descriptor = (int)(stream - wcrt_streams) + 3;
-    return stream->descriptor;
+    return wcrt_open_descriptor(path, flags, _SH_DENYNO, permissions, 1);
 }
 
 int open(const char *path, int flags, ...)

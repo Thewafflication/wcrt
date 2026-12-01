@@ -3,6 +3,7 @@
 #ifndef WCRT_SYS_STAT_H
 #define WCRT_SYS_STAT_H
 
+#include <stddef.h>
 #include <wcrt/ms_types.h>
 #include <sys/types.h>
 
@@ -109,6 +110,7 @@ extern "C" {
 
 /** @brief Obtains 64-bit status for a path. */
 int __cdecl _stat64(const char *path, struct _stat64 *result);
+int __cdecl _wstat64(const wchar_t *path, struct _stat64 *result);
 /** @brief Obtains 64-bit status for an open descriptor. */
 int __cdecl _fstat64(int descriptor, struct _stat64 *result);
 /** @brief Obtains metadata through the explicit 32-bit WCRT ABI. */
@@ -117,6 +119,7 @@ int __cdecl wcrt_stat32(const char *path, struct wcrt_stat32 *result);
 int __cdecl wcrt_fstat32(int descriptor, struct wcrt_stat32 *result);
 /** @brief Maps write permission to the Windows read-only attribute. */
 int __cdecl _chmod(const char *path, int mode);
+int __cdecl _wchmod(const wchar_t *path, int mode);
 #if (defined(__i386__) || defined(_M_IX86)) && !defined(WCRT_VC6_STAT32)
 /** @brief Provides TinyCC's linker-compatible x86 status alias. */
 int __cdecl _stat(const char *path, struct _stat64 *result);

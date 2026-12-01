@@ -90,6 +90,7 @@ int _open_osfhandle(__wcrt_intptr_t handle, int flags);
 int _close(int descriptor);
 /** @brief Opens a descriptor with explicit sharing and creation permissions. */
 int _sopen(const char *path, int flags, int sharing, ...);
+int _wopen(const wchar_t *path, int flags, ...);
 /** @brief Creates or truncates a shared read/write text descriptor. */
 int _creat(const char *path, int permissions);
 /** @brief Replaces the process creation mask and returns its previous value. */

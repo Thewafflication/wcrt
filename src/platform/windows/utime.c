@@ -63,7 +63,7 @@ static int wcrt_time_values(long long access_time, long long modification_time,
 }
 
 /** @brief Applies checked timestamps to a named regular file. */
-static int wcrt_set_times(const char *path, long long access_time,
+static int wcrt_set_times(const void *path, int wide, long long access_time,
     long long modification_time, int use_current, long long maximum)
 {
     WIN32_FILE_ATTRIBUTE_DATA attributes;
@@ -75,7 +75,9 @@ static int wcrt_set_times(const char *path, long long access_time,
         errno = EINVAL;
         return -1;
     }
-    if (!GetFileAttributesExA(path, GetFileExInfoStandard, &attributes)) {
+    if (!(wide ? GetFileAttributesExW((const wchar_t *)path,
+        GetFileExInfoStandard, &attributes) :
+        GetFileAttributesExA((const char *)path, GetFileExInfoStandard, &attributes))) {
         errno = wcrt_utime_error(GetLastError());
         return -1;
     }
@@ -86,9 +88,11 @@ static int wcrt_set_times(const char *path, long long access_time,
     }
     if (wcrt_time_values(access_time, modification_time, use_current, maximum,
         &access_value, &modification_value) != 0) return -1;
-    file = CreateFileA(path, FILE_WRITE_ATTRIBUTES,
+    file = wide ? CreateFileW((const wchar_t *)path, FILE_WRITE_ATTRIBUTES,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
-        OPEN_EXISTING, 0, NULL);
+        OPEN_EXISTING, 0, NULL) : CreateFileA((const char *)path, FILE_WRITE_ATTRIBUTES,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
+            OPEN_EXISTING, 0, NULL);
     if (file == INVALID_HANDLE_VALUE) {
         errno = wcrt_utime_error(GetLastError());
         return -1;
@@ -105,13 +109,19 @@ static int wcrt_set_times(const char *path, long long access_time,
 
 int __cdecl _utime32(const char *path, struct __utimbuf32 *times)
 {
-    return wcrt_set_times(path, times == NULL ? 0 : times->actime,
+    return wcrt_set_times(path, 0, times == NULL ? 0 : times->actime,
         times == NULL ? 0 : times->modtime, times == NULL, 2147483647LL);
 }
 
 int __cdecl _utime64(const char *path, struct __utimbuf64 *times)
 {
-    return wcrt_set_times(path, times == NULL ? 0 : times->actime,
+    return wcrt_set_times(path, 0, times == NULL ? 0 : times->actime,
+        times == NULL ? 0 : times->modtime, times == NULL, WCRT_UTIME64_MAX);
+}
+
+int __cdecl _wutime64(const wchar_t *path, struct __utimbuf64 *times)
+{
+    return wcrt_set_times(path, 1, times == NULL ? 0 : times->actime,
         times == NULL ? 0 : times->modtime, times == NULL, WCRT_UTIME64_MAX);
 }
 

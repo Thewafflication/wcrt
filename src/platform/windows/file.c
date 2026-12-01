@@ -67,7 +67,11 @@ __declspec(dllimport) unsigned long WCRT_WINAPI SetFilePointer(void *handle,
 __declspec(dllimport) int WCRT_WINAPI DeleteFileA(const char *path);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetFileAttributesA(
     const char *path);
+__declspec(dllimport) unsigned long WCRT_WINAPI GetFileAttributesW(
+    const wchar_t *path);
 __declspec(dllimport) int WCRT_WINAPI SetFileAttributesA(const char *path,
+    unsigned long attributes);
+__declspec(dllimport) int WCRT_WINAPI SetFileAttributesW(const wchar_t *path,
     unsigned long attributes);
 __declspec(dllimport) int WCRT_WINAPI MoveFileA(const char *old_path,
     const char *new_path);
@@ -137,6 +141,17 @@ static int wcrt_file_sharing(int sharing, unsigned long *share_mode)
     return 0;
 }
 
+static void *wcrt_open_native(const void *path, int wide, unsigned long access,
+    unsigned long sharing, unsigned long creation)
+{
+    if (wide) {
+        return CreateFileW((const wchar_t *)path, access, sharing, NULL,
+            creation, WCRT_NORMAL_ATTRIBUTE, NULL);
+    }
+    return CreateFileA((const char *)path, access, sharing, NULL,
+        creation, WCRT_NORMAL_ATTRIBUTE, NULL);
+}
+
 static int wcrt_file_open_stream(FILE *stream, const void *path,
     const char *mode, int sharing, int wide_path)
 {
@@ -194,11 +209,7 @@ static int wcrt_file_open_stream(FILE *stream, const void *path,
     if (translation == 'b') {
         flags |= WCRT_FILE_BINARY;
     }
-    stream->handle = wide_path ?
-        CreateFileW((const wchar_t *)path, access, share_mode, NULL, creation,
-            WCRT_NORMAL_ATTRIBUTE, NULL) :
-        CreateFileA((const char *)path, access, share_mode, NULL, creation,
-            WCRT_NORMAL_ATTRIBUTE, NULL);
+    stream->handle = wcrt_open_native(path, wide_path, access, share_mode, creation);
     if (stream->handle == WCRT_INVALID_HANDLE) {
         unsigned long error = GetLastError();
         stream->handle = NULL;
@@ -242,8 +253,8 @@ int __wcrt_file_open_flags(FILE *stream, const char *path, int open_flags)
         _SH_DENYNO, _S_IREAD | _S_IWRITE);
 }
 
-int __wcrt_file_open_shared_flags(FILE *stream, const char *path,
-    int open_flags, int sharing, int permissions)
+static int wcrt_file_open_flags(FILE *stream, const void *path,
+    int open_flags, int sharing, int permissions, int wide_path)
 {
     unsigned long access;
     unsigned long share_mode;
@@ -287,8 +298,7 @@ int __wcrt_file_open_shared_flags(FILE *stream, const char *path,
     }
     if (open_flags & _O_APPEND) flags |= WCRT_FILE_APPEND;
     if (open_flags & _O_BINARY) flags |= WCRT_FILE_BINARY;
-    stream->handle = CreateFileA(path, access, share_mode, NULL, creation,
-        WCRT_NORMAL_ATTRIBUTE, NULL);
+    stream->handle = wcrt_open_native(path, wide_path, access, share_mode, creation);
     open_error = GetLastError();
     if (stream->handle == WCRT_INVALID_HANDLE) {
         stream->handle = NULL;
@@ -298,9 +308,13 @@ int __wcrt_file_open_shared_flags(FILE *stream, const char *path,
     if ((open_flags & _O_CREAT) && !(permissions & _S_IWRITE) &&
         (creation == WCRT_CREATE_NEW ||
         open_error != WCRT_ERROR_ALREADY_EXISTS)) {
-        unsigned long attributes = GetFileAttributesA(path);
+        unsigned long attributes = wide_path ?
+            GetFileAttributesW((const wchar_t *)path) :
+            GetFileAttributesA((const char *)path);
         if (attributes == WCRT_INVALID_ATTRIBUTES ||
-            !SetFileAttributesA(path, attributes | WCRT_READONLY_ATTRIBUTE)) {
+            !(wide_path ?
+                SetFileAttributesW((const wchar_t *)path, attributes | WCRT_READONLY_ATTRIBUTE) :
+                SetFileAttributesA((const char *)path, attributes | WCRT_READONLY_ATTRIBUTE))) {
             unsigned long error = GetLastError();
             CloseHandle(stream->handle);
             stream->handle = NULL;
@@ -320,6 +334,18 @@ int __wcrt_file_open_shared_flags(FILE *stream, const char *path,
     stream->delete_path[0] = '\0';
     if (flags & WCRT_FILE_APPEND) __wcrt_file_seek(stream, 0, SEEK_END, NULL);
     return 0;
+}
+
+int __wcrt_file_open_shared_flags(FILE *stream, const char *path,
+    int open_flags, int sharing, int permissions)
+{
+    return wcrt_file_open_flags(stream, path, open_flags, sharing, permissions, 0);
+}
+
+int __wcrt_file_open_wide_flags(FILE *stream, const wchar_t *path,
+    int open_flags, int permissions)
+{
+    return wcrt_file_open_flags(stream, path, open_flags, _SH_DENYNO, permissions, 1);
 }
 
 int __wcrt_file_open_directory(FILE *stream, const char *path)

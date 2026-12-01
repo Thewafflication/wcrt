@@ -6,6 +6,7 @@
 #ifndef WCRT_SYS_UTIME_H
 #define WCRT_SYS_UTIME_H
 
+#include <stddef.h>
 #include <wcrt/ms_types.h>
 
 #if defined(WCRT_VC6_UTIME32)
@@ -37,6 +38,7 @@ extern "C" {
 int __cdecl _utime32(const char *path, struct __utimbuf32 *times);
 /** @brief Sets file times from signed 64-bit Unix timestamps. */
 int __cdecl _utime64(const char *path, struct __utimbuf64 *times);
+int __cdecl _wutime64(const wchar_t *path, struct __utimbuf64 *times);
 /** @brief Updates a borrowed regular-file descriptor with 32-bit times. */
 int __cdecl _futime32(int descriptor, struct __utimbuf32 *times);
 /** @brief Updates a borrowed regular-file descriptor with 64-bit times. */

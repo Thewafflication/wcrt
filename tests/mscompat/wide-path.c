@@ -1,9 +1,13 @@
 /** @file wide-path.c @brief Runs the native UTF-16 path and stream checks. */
 #include <direct.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <io.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
+#include <sys/utime.h>
 #include <wchar.h>
 
 #if defined(__TINYC__) || defined(__GNUC__)
@@ -44,6 +48,38 @@ static int check_stream(void)
     return 0;
 }
 
+static int check_descriptor(void)
+{
+    struct _stat64 status;
+    struct __utimbuf64 times = { 2240611200LL, 2240611202LL };
+    int fd;
+    char buffer[4] = {0};
+
+    if (_wstat64(filename, &status) != 0 || status.st_size != 3 ||
+        (status.st_mode & _S_IFREG) == 0) return 19;
+    if (_wchmod(filename, _S_IREAD) != 0 ||
+        _wstat64(filename, &status) != 0 || (status.st_mode & _S_IWRITE)) return 20;
+    if (_wchmod(filename, _S_IREAD | _S_IWRITE) != 0 ||
+        _wstat64(filename, &status) != 0 || !(status.st_mode & _S_IWRITE)) return 21;
+    if (_wopen(filename, _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY,
+        _S_IREAD | _S_IWRITE) != -1 || errno != EEXIST) return 22;
+    fd = _wopen(filename, _O_RDONLY | _O_BINARY);
+    if (fd < 0) return 23;
+    if (_read(fd, buffer, 3) != 3 || strcmp(buffer, "A\nB") != 0) {
+        _close(fd);
+        return 24;
+    }
+    if (_close(fd) != 0) return 25;
+    if (!DeleteFileW(filename)) return 26;
+    fd = _wopen(filename, _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY,
+        _S_IREAD | _S_IWRITE);
+    if (fd < 0 || _close(fd) != 0) return 27;
+    if (_wstat64(filename, &status) != 0 || status.st_size != 0) return 28;
+    if (_wutime64(filename, &times) != 0 || _wstat64(filename, &status) != 0 ||
+        status.st_mtime != times.modtime) return 29;
+    return 0;
+}
+
 int main(int count, char **arguments)
 {
     wchar_t small[1];
@@ -67,6 +103,8 @@ int main(int count, char **arguments)
     free(current);
     if (result) return 17;
     result = check_stream();
+    if (result) return result;
+    result = check_descriptor();
     if (result) return result;
     if (!DeleteFileW(filename) || _wchdir(L"..") != 0 ||
         !RemoveDirectoryW(directory)) return 18;

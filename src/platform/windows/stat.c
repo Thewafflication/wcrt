@@ -73,7 +73,8 @@ int __wcrt_status_handle(void *handle, struct wcrt_file_status *result)
     return 0;
 }
 
-int __wcrt_status_path(const char *path, struct wcrt_file_status *result)
+static int wcrt_status_path(const void *path, int wide,
+    struct wcrt_file_status *result)
 {
     void *handle;
     int status;
@@ -81,9 +82,12 @@ int __wcrt_status_path(const char *path, struct wcrt_file_status *result)
         errno = EINVAL;
         return -1;
     }
-    handle = CreateFileA(path, 0,
+    handle = wide ? CreateFileW((const wchar_t *)path, 0,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
-        OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+        OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL) :
+        CreateFileA((const char *)path, 0,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
+            OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
     if (handle == INVALID_HANDLE_VALUE) {
         wcrt_status_error(GetLastError());
         return -1;
@@ -91,6 +95,11 @@ int __wcrt_status_path(const char *path, struct wcrt_file_status *result)
     status = __wcrt_status_handle(handle, result);
     CloseHandle(handle);
     return status;
+}
+
+int __wcrt_status_path(const char *path, struct wcrt_file_status *result)
+{
+    return wcrt_status_path(path, 0, result);
 }
 
 /** @brief Copies shared metadata to the fixed Microsoft ABI. */
@@ -108,26 +117,38 @@ static void wcrt_status_microsoft(const struct wcrt_file_status *source,
     result->st_ctime = source->creation_time;
 }
 
-int __cdecl _chmod(const char *path, int mode)
+static int wcrt_chmod_path(const void *path, int mode, int wide)
 {
     unsigned long attributes;
     if (path == NULL) {
         errno = EINVAL;
         return -1;
     }
-    attributes = GetFileAttributesA(path);
+    attributes = wide ? GetFileAttributesW((const wchar_t *)path) :
+        GetFileAttributesA((const char *)path);
     if (attributes == INVALID_FILE_ATTRIBUTES) {
         wcrt_status_error(GetLastError());
         return -1;
     }
     if (mode & _S_IWRITE) attributes &= ~FILE_ATTRIBUTE_READONLY;
     else attributes |= FILE_ATTRIBUTE_READONLY;
-    if (SetFileAttributesA(path, attributes)) return 0;
+    if (wide ? SetFileAttributesW((const wchar_t *)path, attributes) :
+        SetFileAttributesA((const char *)path, attributes)) return 0;
     wcrt_status_error(GetLastError());
     return -1;
 }
 
-int __cdecl _stat64(const char *path, struct _stat64 *result)
+int __cdecl _chmod(const char *path, int mode)
+{
+    return wcrt_chmod_path(path, mode, 0);
+}
+
+int __cdecl _wchmod(const wchar_t *path, int mode)
+{
+    return wcrt_chmod_path(path, mode, 1);
+}
+
+static int wcrt_stat64_path(const void *path, int wide, struct _stat64 *result)
 {
     struct wcrt_file_status status;
     if (result == NULL) {
@@ -135,9 +156,19 @@ int __cdecl _stat64(const char *path, struct _stat64 *result)
         return -1;
     }
     memset(result, 0, sizeof(*result));
-    if (__wcrt_status_path(path, &status) != 0) return -1;
+    if (wcrt_status_path(path, wide, &status) != 0) return -1;
     wcrt_status_microsoft(&status, result);
     return 0;
+}
+
+int __cdecl _stat64(const char *path, struct _stat64 *result)
+{
+    return wcrt_stat64_path(path, 0, result);
+}
+
+int __cdecl _wstat64(const wchar_t *path, struct _stat64 *result)
+{
+    return wcrt_stat64_path(path, 1, result);
 }
 
 int __cdecl _fstat64(int descriptor, struct _stat64 *result)

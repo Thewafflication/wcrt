@@ -44,6 +44,8 @@ int __wcrt_file_open_shared(FILE *stream, const char *path, const char *mode,
 int __wcrt_file_open_flags(FILE *stream, const char *path, int flags);
 int __wcrt_file_open_shared_flags(FILE *stream, const char *path, int flags,
     int sharing, int permissions);
+int __wcrt_file_open_wide_flags(FILE *stream, const wchar_t *path, int flags,
+    int permissions);
 int __wcrt_file_open_directory(FILE *stream, const char *path);
 int __wcrt_file_create_pipe(FILE *reader, FILE *writer,
     unsigned int size, int binary);
