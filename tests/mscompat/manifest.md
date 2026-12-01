@@ -2,6 +2,7 @@
 
 | Requirement | Specification | Source | Coverage |
 | --- | --- | --- | --- |
+| REQ-0104 | [TC-0104](../../docs/tc-0104-ms-rand-s.tex) | `rand-s.c` | Secure random status, invalid input, varied output, errno preservation and rand state isolation |
 | REQ-0103 | [TC-0103](../../docs/tc-0103-ms-sentinel-copy.tex) | `presence/sentinel-copy.c`, `sentinel-copy.c`, `sentinel-copy-main.c` | All byte values, bounded stops, converted sentinels, guards and return pointers |
 | REQ-0095 | [TC-0095](../../docs/tc-0095-vc6-calendar-time32.tex) | `presence/calendar-time32.c`, `calendar-time32.c`, `vc6-calendar-time32.c`, `calendar-clock-errors.c` | Narrow calendar source ABI, guards/bounds, normalization/static storage and deterministic epoch/current-time providers |
 | REQ-0096 | [TC-0096](../../docs/tc-0096-vc6-find32.tex) | `presence/find32.c`, `find32.c`, `find32-errors.c`, `vc6-find32.c` | Narrow records/source selection, native searches, overflow, guards and handle cleanup |

@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0104', 'REQ-0104', 'Microsoft compatibility', 'Secure random integer',
+        'tests\mscompat\run-tc-0104.ps1'),
     @('TC-0019', 'REQ-0019', 'C99', 'Bounded formatted output',
         'tests\c99\run-tc-0019.ps1'),
     @('TC-0021', 'REQ-0021', 'C99', 'Boolean type and values',

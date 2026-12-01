@@ -7,6 +7,9 @@
 #define WCRT_STDLIB_H
 
 #include <stddef.h>
+#if defined(_CRT_RAND_S)
+#include <errno.h>
+#endif
 #include <wcrt/restrict.h>
 #include <wcrt/ms_types.h>
 
@@ -73,6 +76,10 @@ wcrt_ms_int64 _strtoi64(const char *string, char **end_pointer, int base);
 wcrt_ms_uint64 _strtoui64(const char *string, char **end_pointer, int base);
 int rand(void);
 void srand(unsigned int seed);
+#if defined(_CRT_RAND_S)
+/** @brief Fills an unsigned integer using the Windows system RNG. */
+errno_t rand_s(unsigned int *random_value);
+#endif
 /** @brief Copies swapped byte pairs, leaving an odd trailing byte untouched. */
 void __cdecl _swab(char *source, char *destination, int count);
 void *calloc(size_t count, size_t size);

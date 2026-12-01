@@ -151,6 +151,7 @@ conforms to POSIX.1-2017.
 | [REQ-0090](req-0090-ms-native-handle-adoption.md) | [TC-0090](tc-0090-ms-native-handle-adoption.tex) | `<io.h>` | Microsoft compatibility | Pointer-sized native-handle ownership transfer |
 | [REQ-0091](req-0091-ms-utime32-route.md) | [TC-0091](tc-0091-ms-utime32-route.tex) | `<sys/utime.h>` | Explicit narrow source route | Legacy timestamp spellings mapped to existing 32-bit interfaces |
 | [REQ-0092](req-0092-ms-error-names.md) | [TC-0092](tc-0092-ms-error-names.tex) | `<errno.h>` | Selected Microsoft names | EIO/EFBIG vocabulary without POSIX surface selection |
+| [REQ-0104](req-0104-ms-rand-s.md) | [TC-0104](tc-0104-ms-rand-s.tex) | `<stdlib.h>` | Microsoft compatibility | Secure random integers from the Windows system RNG |
 
 ## C++ consumer foundation
 

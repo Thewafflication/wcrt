@@ -1,0 +1,20 @@
+% TC-0104 secure random integer.
+\def\TCID{TC-0104}
+\def\TCTitle{Secure random integer}
+\def\TCPurpose{Verify REQ-0104 status, error handling and rand state isolation.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0104}
+\def\TCDesignRef{Microsoft runtime compatibility for GNU C++ support.}
+\def\TCFeatureRef{\texttt{tests/mscompat/rand-s.c}.}
+\def\TCTestTechnique{Native source and packaged consumer tests.}
+\def\TCPreconditions{TinyCC and Windows with SystemFunction036.}
+\def\TCEnvironment{Native Windows.}
+\def\TCAssumptions{The Windows provider supplies random bytes.}
+\def\TCInputData{Null output, repeated draws and a fixed rand seed.}
+\def\TCInitialState{Set errno and reset the rand seed.}
+\def\TCProcedure{Check the null call, draw unsigned values and compare the rand sequence.
+Run against the static library and DLL when supplied.}
+\def\TCExpectedResult{Null returns EINVAL. Valid calls succeed, preserve errno and
+produce varied output. The seeded rand sequence matches the control.}
+\def\TCPostConditions{The packaged consumer imports no host CRT.}
+\TCTemplate

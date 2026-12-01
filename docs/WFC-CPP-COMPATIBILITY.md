@@ -200,12 +200,17 @@ the actual static-link and standard-library compile commands and diagnostics.
   and silently include MinGW's host C headers. The updated assessment excludes
   default header paths and explicitly orders C++ wrappers before WCRT and
   compiler built-ins. A production C++ toolchain must preserve that boundary.
-- A [link-only assessment](evidence/wfc-cpp/standard-library-link-gap.json) with
+- The [initial link-only assessment](evidence/wfc-cpp/standard-library-link-gap.json) with
   grouped prebuilt GNU support archives and the WCRT import library still fails
   on `__imp__errno`, `__imp_rand_s` and `_tls_index`. These are concrete remaining
   CRT/TLS requirements, not permission to substitute dummy globals or an insecure
   random implementation. The candidate is not executed; source-built support
   libraries still need ABI, initialization, threading and unwind qualification.
+- WCRT now exports `rand_s` under [REQ-0104](req-0104-ms-rand-s.md). Repeating
+  the grouped link with a GNU import library generated from the updated WCRT
+  definition resolves `__imp_rand_s`. The linker still reports
+  `__imp__errno` and `_tls_index`. Native x86 and x64 source, static and DLL
+  consumers pass, and the x86 Release Windows 2000 import audit passes.
 - GCC's default x64 `long double` has 16-byte storage and 64 mantissa bits,
   while WCRT's Windows runtime uses the TinyCC binary64 long-double ABI. This
   is now checked by the wide C++ header contract. Other extended headers and the

@@ -131,6 +131,7 @@ $sources = @(
     'src/platform/windows/mman.c',
     'src/platform/windows/popen.c', 'src/platform/windows/posix_files.c',
     'src/platform/windows/process.c', 'src/platform/windows/pthread.c',
+    'src/platform/windows/rand_s.c',
     'src/platform/windows/setjmp.S',
     'src/platform/windows/signal.c', 'src/platform/windows/stat.c',
     'src/platform/windows/utime.c'
