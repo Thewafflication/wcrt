@@ -102,3 +102,7 @@ byte I/O operation binds byte orientation and then follows the existing path.
 pushback/conversion state but preserves an established orientation. An
 opposing-orientation call is a documented no-transfer WCRT error extension and
 must not change valid narrow-stream results.
+
+Binary `fwrite` transfers contiguous blocks through the native file backend.
+The return value counts complete elements, and the stream error indicator
+records failed or stalled writes. Text streams retain CR-LF translation.

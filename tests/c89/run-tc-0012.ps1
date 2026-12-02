@@ -42,7 +42,7 @@ $bulkArguments = @('-std=c89', '-Wall', '-Werror', '-I',
     (Join-Path $repoRoot 'include')) + $bulkSources + @('-o', $bulkExecutable)
 $bulkOutput = & $TinyCc @bulkArguments 2>&1
 if ($LASTEXITCODE -ne 0) {
-    throw "TC-0012 bulk-read build failed:`n$($bulkOutput | Out-String)"
+    throw "TC-0012 bulk I/O build failed:`n$($bulkOutput | Out-String)"
 }
 $stdinArguments = @('-std=c89', '-Wall', '-Werror', '-I',
     (Join-Path $repoRoot 'include')) + $stdinSources + @('-o', $stdinExecutable)
@@ -58,7 +58,7 @@ try {
     $exitCode = $LASTEXITCODE
     & $bulkExecutable
     if ($LASTEXITCODE -ne 0) {
-        throw "TC-0012 bulk-read regression failed with code $LASTEXITCODE."
+        throw "TC-0012 bulk I/O regression failed with code $LASTEXITCODE."
     }
 } finally {
     Pop-Location
@@ -93,6 +93,7 @@ if ($LASTEXITCODE -ne 0) {
     RelativeAndDriveQualifiedPaths = 'Pass'
     CharacterAndDirectIo = 'Pass'
     BulkBinaryReadOperationsAndState = 'Pass'
+    BulkBinaryWriteOperationsAndState = 'Pass'
     PositionAndIndicators = 'Pass'
     FormattedOutput = 'Pass'
     FormattedInput = 'Pass'

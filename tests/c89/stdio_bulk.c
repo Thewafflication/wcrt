@@ -1,4 +1,4 @@
-/** @file stdio_bulk.c @brief Regresses issue 5 bulk binary stream reads. */
+/** @file stdio_bulk.c @brief Regresses bulk binary stream reads and writes. */
 
 #include <stdio.h>
 #include <string.h>
@@ -114,11 +114,35 @@ static int check_state(const char *path)
     return fclose(stream) == 0 ? 0 : 33;
 }
 
+/** @brief Verifies append, error indicators, and text translation for writes. */
+static int check_write_state(const char *path)
+{
+    unsigned char buffer[8];
+    FILE *stream = fopen(path, "w");
+    if (stream == NULL || fwrite("a\nb", 1, 3, stream) != 3 ||
+        fclose(stream) != 0) return 50;
+    stream = fopen(path, "ab");
+    if (stream == NULL) return 51;
+    if (fwrite(buffer, 0, 5, stream) != 0 || fwrite(buffer, (size_t)-1, 2, stream) != 0 ||
+        fwide(stream, 0) != 0 || fseek(stream, 0, SEEK_SET) != 0 ||
+        fwrite("\0\n", 2, 1, stream) != 1 || ftell(stream) != 6 || ferror(stream) ||
+        fclose(stream) != 0) return 52;
+    stream = fopen(path, "rb");
+    if (stream == NULL || fread(buffer, 1, 6, stream) != 6 ||
+        memcmp(buffer, "a\r\nb\0\n", 6) != 0 || fwrite("x", 1, 1, stream) != 0 ||
+        !ferror(stream) || fclose(stream) != 0) return 53;
+    stream = fopen(path, "ab");
+    if (stream == NULL || fwide(stream, 1) <= 0 || fwrite("x", 1, 1, stream) != 0 ||
+        !ferror(stream) || fclose(stream) != 0) return 54;
+    return 0;
+}
+
 /** @brief Runs operation-count and stream-semantics regression checks. */
 int main(void)
 {
-    const char *path = "wcrt-bulk-read.tmp";
+    const char *path = "wcrt-bulk-stdio.tmp";
     unsigned char buffer[65536];
+    struct test_io_counters before, after;
     FILE *stream = fopen(path, "wb");
     size_t index;
     int chunk, result, mode;
@@ -126,17 +150,22 @@ int main(void)
     for (index = 0; index < sizeof(buffer); ++index) {
         buffer[index] = (unsigned char)(index * 37);
     }
+    if (!read_counters(&before)) return 43;
     for (chunk = 0; chunk < 16; ++chunk) {
         if (fwrite(buffer, 1, sizeof(buffer), stream) != sizeof(buffer)) {
             return 41;
         }
     }
     if (fwrite(buffer, 1, 7, stream) != 7 || fclose(stream) != 0) return 42;
+    if (!read_counters(&after) || after.write_operations - before.write_operations > 64) return 44;
+    printf("Bulk fwrite: %llu writes for %lu bytes\n",
+        after.write_operations - before.write_operations, (unsigned long)(16 * sizeof(buffer) + 7));
     for (mode = -1; mode <= 3; ++mode) {
         result = check_bulk(path, mode);
         if (result != 0) return result;
     }
     result = check_state(path);
+    if (result == 0) result = check_write_state(path);
     remove(path);
     return result;
 }

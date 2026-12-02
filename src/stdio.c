@@ -1037,12 +1037,35 @@ size_t fwrite(const void *source, size_t size, size_t count, FILE *stream)
         return 0;
     }
     total = size * count;
+    if (total == 0 || stream == NULL) return 0;
+    if (__wcrt_require_orientation(stream, WCRT_ORIENTATION_BYTE) != 0) return 0;
+    if (!(stream->flags & WCRT_FILE_WRITE)) {
+        stream->error = 1;
+        return 0;
+    }
+    if (stream->flags & WCRT_FILE_BINARY) {
+        index = 0;
+        while (index < total) {
+            size_t request = total - index;
+            size_t transferred;
+            int status;
+            /* Keep writes usable on pipes with native request limits. */
+            if (request > 65536U) request = 65536U;
+            status = __wcrt_file_write(stream, input + index, request, &transferred);
+            index += transferred;
+            if (status != 0 || transferred == 0) {
+                stream->error = 1;
+                break;
+            }
+        }
+        return index / size;
+    }
     for (index = 0; index < total; ++index) {
         if (fputc(input[index], stream) == EOF) {
             break;
         }
     }
-    return size == 0 ? 0 : index / size;
+    return index / size;
 }
 
 int fgetpos(FILE *stream, fpos_t *position)

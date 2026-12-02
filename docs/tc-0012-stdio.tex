@@ -34,13 +34,14 @@ handle, write exact \texttt{n\textbackslash r\textbackslash n} and
 \texttt{fgets}, EOF, and error indicators.
 \item Exercise \texttt{fgets} using a genuine Windows console input handle.
 \item Exercise formatted output, input, suppression, scansets, and counts.
-\item Read a 1 MiB plus seven-byte binary fixture in 64 KiB chunks under
+\item Write and read a 1 MiB plus seven-byte binary fixture in 64 KiB chunks.
+Read under
 default, full, line, and unbuffered modes, including null and caller-owned
-full buffers. Require no more than 64 native process read operations per
-pass, using Windows process I/O counters, and verify every byte.
+full buffers. Require no more than 64 native process operations for the
+write and for each read pass, and verify every byte.
 \item Check zero and overflowing requests, partial elements, empty files,
 pushback before data and at EOF, seeking, byte/wide orientation, write-only
-streams, injected invalid-handle errors, recovery, and CR-LF translation.
+streams, injected invalid-handle errors, recovery, append, and CR-LF translation.
 \item Cross-link the complete subsystem as PE/COFF ARM64.
 \end{enumerate}}
 \def\TCExpectedResult{All 41 WCRT functions pass behavioral checks and the
