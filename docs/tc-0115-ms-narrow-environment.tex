@@ -1,0 +1,21 @@
+% TC-0115 Microsoft narrow environment enumeration.
+\def\TCID{TC-0115}
+\def\TCTitle{Narrow process environment vector}
+\def\TCPurpose{Verify the environment enumeration required by WFC.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0115}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/narrow-environment.c}.}
+\def\TCTestTechnique{Native source, static archive and DLL consumers.}
+\def\TCPreconditions{Native Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{The test process controls a local environment entry.}
+\def\TCInputData{A Windows environment entry containing a non-ASCII character.}
+\def\TCInitialState{The fixture is set before the first environment access.}
+\def\TCProcedure{Access the initial vector from two threads. Find the fixture,
+compare it against the live lookup, then update the process value and change
+the environment pointer.}
+\def\TCExpectedResult{Both threads see a complete initial vector. The fixture
+uses the active code page and the initial vector retains its data and pointer.}
+\def\TCPostConditions{The test restores the pointer and removes its fixture.}
+\TCTemplate

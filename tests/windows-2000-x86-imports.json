@@ -29,6 +29,7 @@
       "FindNextFileA",
       "FindNextFileW",
       "FlushFileBuffers",
+      "FreeEnvironmentStringsW",
       "FreeLibrary",
       "GetConsoleMode",
       "GetCurrentDirectoryA",
@@ -36,6 +37,7 @@
       "GetCurrentProcess",
       "GetCurrentProcessId",
       "GetCurrentThread",
+      "GetEnvironmentStringsW",
       "GetEnvironmentVariableA",
       "GetExitCodeProcess",
       "GetFileAttributesA",
@@ -95,6 +97,7 @@
       "UnlockFile",
       "UnmapViewOfFile",
       "WaitForSingleObject",
+      "WideCharToMultiByte",
       "WriteFile"
     ]
   }

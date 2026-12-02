@@ -90,6 +90,15 @@ void exit(int status);
 char *getenv(const char *name);
 /** @brief Copies a process environment value into storage owned by the caller. */
 errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name);
+/** @brief Returns the address of the CRT's narrow environment vector. */
+char ***__cdecl __p__environ(void);
+/** @brief Initializes the CRT's narrow environment vector on first use. */
+int __cdecl _initialize_narrow_environment(void);
+/** @brief Returns the narrow environment vector captured at initialization. */
+char **__cdecl _get_initial_narrow_environment(void);
+#ifndef _environ
+#define _environ (*__p__environ())
+#endif
 /** @brief Resolves a narrow path to an absolute Windows path. */
 char *_fullpath(char *absolute, const char *relative, size_t size);
 /** @brief Constructs a narrow path in a caller-sized buffer. */

@@ -293,6 +293,9 @@ headers need a consistent type-selection rule before a full source build.
 [REQ-0114](req-0114-ms-wide-string-compat.md) supplies wide comparison,
 bounded length and secure copy. The copy includes the C++ array overload used
 by the WFC Windows UI. Native x86 and x64 source, static and DLL tests pass.
+[REQ-0115](req-0115-ms-narrow-environment.md) supplies the narrow process
+environment vector used by `Environ(n)`. Native x86 and x64 tests cover the
+vector's encoding, simultaneous first reads and separation from live lookups.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

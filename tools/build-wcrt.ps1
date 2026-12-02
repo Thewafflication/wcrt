@@ -126,6 +126,7 @@ $sources = @(
     'src/platform/windows/cpu.c',
     'src/platform/windows/directory.c',
     'src/platform/windows/dirent.c',
+    'src/platform/windows/environment.c',
     'src/platform/windows/file.c', 'src/platform/windows/heap.c',
     'src/platform/windows/lock.c',
     'src/platform/windows/mman.c',

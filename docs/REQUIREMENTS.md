@@ -158,6 +158,7 @@ conforms to POSIX.1-2017.
 | [REQ-0111](req-0111-ms-dupenv-s.md) | [TC-0111](tc-0111-ms-dupenv-s.tex) | `<stdlib.h>` | Microsoft compatibility | Owned snapshots of process environment values |
 | [REQ-0112](req-0112-ms-localtime-s.md) | [TC-0112](tc-0112-ms-localtime-s.tex) | `<time.h>` | Microsoft compatibility | Caller-owned local calendar conversion at both Windows timestamp widths |
 | [REQ-0114](req-0114-ms-wide-string-compat.md) | [TC-0114](tc-0114-ms-wide-string-compat.tex) | `<string.h>`, `<wchar.h>` | Microsoft compatibility | Case-insensitive UTF-16 comparison, bounded length and secure bounded copy |
+| [REQ-0115](req-0115-ms-narrow-environment.md) | [TC-0115](tc-0115-ms-narrow-environment.tex) | `<stdlib.h>` | Microsoft compatibility | Narrow environment vector for WFC enumeration |
 
 ## C++ consumer foundation
 
