@@ -250,13 +250,15 @@ The packaged GNU archive uses a different `mbstate_t` layout. The assessment
 builds the matching GCC source for the affected file-stream and conversion
 facet types with WCRT headers. The rebuilt units and their consumer use distinct
 names for those types to avoid linking to the prebuilt layout. The probe
-installs the matching narrow and wide locale facets. It also links the selected
-MinGW extension archive for GNU numeric and formatting helpers.
+installs the matching narrow and wide locale facets. GNU `tellg`, `tellp` and
+`std::fpos` seek instantiations also use WCRT's conversion state. WFC's package
+reader uses the `seekg` position overload. The probe links the selected MinGW
+extension archive for GNU numeric and formatting helpers.
 
 Pass `--libstdcxx-source` with the `libstdc++-v3` directory of the matching
 [GCC 16.2.0 source](https://github.com/gcc-mirror/gcc/tree/releases/gcc-16.2.0/libstdc%2B%2B-v3)
 in addition to the existing threaded-probe arguments. The runner records the
-four source inputs and their hashes. See the
+four GCC source inputs, the local position instantiations and their hashes. See the
 [Debug evidence](evidence/wfc-cpp/gnu-streams-x64-debug.json) and
 [Release evidence](evidence/wfc-cpp/gnu-streams-x64-release.json).
 

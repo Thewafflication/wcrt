@@ -186,12 +186,13 @@ def build_winpthreads(source, include, output, gxx, run, record):
 
 
 def build_file_support(source, output, command, run, record):
-    units = {"codecvt11": "src/c++11/codecvt.cc", "codecvt98": "src/c++98/codecvt.cc",
-             "codecvt-members": "config/locale/generic/codecvt_members.cc",
-             "fstream-inst": "src/c++11/fstream-inst.cc"}
+    units = {"codecvt11": source / "src/c++11/codecvt.cc",
+             "codecvt98": source / "src/c++98/codecvt.cc",
+             "codecvt-members": source / "config/locale/generic/codecvt_members.cc",
+             "fstream-inst": source / "src/c++11/fstream-inst.cc",
+             "stream-positions": ROOT / "src/cpp/gnu-stream-positions.cpp"}
     objects = []
-    for name, relative in units.items():
-        unit = source / relative
+    for name, unit in units.items():
         record["inputs"].append({"path": str(unit), "sha256": sha256(unit)})
         obj = output / f"{name}.o"
         run(command + ["-O2", "-ffunction-sections", "-fdata-sections", "-include", "stdint.h",

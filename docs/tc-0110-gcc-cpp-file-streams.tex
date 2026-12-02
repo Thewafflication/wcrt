@@ -15,7 +15,7 @@ source, a packaged x64 WCRT DLL and its headers.}
 \def\TCInitialState{An empty temporary working directory.}
 \def\TCProcedure{Build the threaded probe with the file stream option. Audit the
 imports and run the stream, filesystem, thread and runtime checks.}
-\def\TCExpectedResult{The file round trip, console output and runtime shutdown
-checks pass, and the expected WCRT file imports are present.}
+\def\TCExpectedResult{The file round trip and stream position queries and seeks
+pass. Console output, shutdown and the WCRT import audit also pass.}
 \def\TCPostConditions{The test file is removed. Only WCRT and kernel32 are imported.}
 \TCTemplate

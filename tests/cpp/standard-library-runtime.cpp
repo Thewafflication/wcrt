@@ -94,10 +94,17 @@ static int check_file_streams()
     {
         std::ofstream output(path, std::ios::binary | std::ios::trunc);
         output << text;
+        const auto end = output.tellp();
+        if (end != std::streampos(text.size())) return 28;
+        output.seekp(std::streampos(0));
+        output << text.front();
+        output.seekp(end);
         output.close();
         if (!output) return 22;
     }
     std::ifstream input(path, std::ios::binary);
+    if (input.get() != text.front() || input.tellg() != std::streampos(1)) return 29;
+    input.seekg(std::streampos(0));
     std::string read;
     std::getline(input, read);
     input.close();
