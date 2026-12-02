@@ -92,6 +92,12 @@ size_t __cdecl _msize(void *memory);
 void abort(void);
 int atexit(void (*function)(void));
 void exit(int status);
+#if !defined(WCRT_C89) && \
+    ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L) || \
+     (defined(__cplusplus) && __cplusplus >= 201103L))
+int at_quick_exit(void (__cdecl *function)(void));
+void quick_exit(int status);
+#endif
 /** @brief Terminates immediately with the supplied process status. */
 void __cdecl _exit(int status);
 char *getenv(const char *name);

@@ -1,0 +1,21 @@
+% TC-0130 Microsoft process exit callbacks.
+\def\TCID{TC-0130}
+\def\TCTitle{Normal and quick exit callbacks}
+\def\TCPurpose{Verify the WFC startup imports in REQ-0130.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0130}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/process-exit.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC with C11 header selection.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{Each test process has independent exit tables.}
+\def\TCInputData{Normal and quick callbacks, including a 70-callback list and
+128 normal registrations from four threads.}
+\def\TCInitialState{A fresh process for each exit mode.}
+\def\TCProcedure{Apply minimal and normal cleanup, register callbacks during
+and after cleanup, then test normal and quick process termination.}
+\def\TCExpectedResult{Checks report reverse registration order and the
+expected status codes. The two callback tables remain independent.}
+\def\TCPostConditions{Each test process has exited.}
+\TCTemplate

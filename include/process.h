@@ -38,6 +38,14 @@ extern "C" {
 
 /** @brief Terminates immediately with the supplied process status. */
 void __cdecl _exit(int status);
+/** @brief Runs normal process callbacks and returns. */
+void __cdecl _cexit(void);
+/** @brief Starts minimal process cleanup and returns. */
+void __cdecl _c_exit(void);
+/** @brief Registers a callback for normal process termination. */
+int __cdecl _crt_atexit(_PVFV function);
+/** @brief Registers a callback for quick process termination. */
+int __cdecl _crt_at_quick_exit(_PVFV function);
 
 /** @brief Runs the non-null functions in a half-open initializer range. */
 void __cdecl _initterm(_PVFV *first, _PVFV *last);

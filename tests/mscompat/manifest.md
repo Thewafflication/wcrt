@@ -45,6 +45,7 @@
 | REQ-0127 | [TC-0127](../../docs/tc-0127-ms-allocation-size.tex) | `allocation-size.c` | Allocation size across malloc, calloc and realloc, and invalid input |
 | REQ-0128 | [TC-0128](../../docs/tc-0128-ms-new-handler.tex) | `new-handler.c` | Direct callback dispatch, allocation retry, and retained realloc input |
 | REQ-0129 | [TC-0129](../../docs/tc-0129-ms-stream-locks.tex) | `stream-locks.c` | Recursive locking, independent streams, and narrow and wide formatted writes |
+| REQ-0130 | [TC-0130](../../docs/tc-0130-ms-process-exit.tex) | `process-exit.c` | Normal and quick callback lists, returning cleanup and process status |
 | REQ-0020 | [TC-0020](../../docs/tc-0020-ms-stdio-bounded-format.tex) | `presence/stdio.c`, `stdio.c` | Legacy bounds, termination, null-buffer queries, and return values |
 | REQ-0043 | [TC-0043](../../docs/tc-0043-ms-io-header.tex) | `presence/io.c` | Header presence, repeatability, isolation, and controlled surface |
 | REQ-0044 | [TC-0044](../../docs/tc-0044-ms-fileno.tex) | `presence/fileno.c`, `fileno.c`, POSIX presence/absence fixtures | Declarations, descriptor and native-handle mapping, stream-state preservation, errors, isolation, and logger compatibility |

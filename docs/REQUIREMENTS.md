@@ -166,6 +166,7 @@ conforms to POSIX.1-2017.
 | [REQ-0127](req-0127-ms-allocation-size.md) | [TC-0127](tc-0127-ms-allocation-size.tex) | `<stdlib.h>` | Microsoft compatibility | WFC Debug process-heap allocation size queries |
 | [REQ-0128](req-0128-ms-new-handler.md) | [TC-0128](tc-0128-ms-new-handler.tex) | `<new.h>` | Microsoft compatibility | WFC allocation-failure callback and retry mode |
 | [REQ-0129](req-0129-ms-stream-locks.md) | [TC-0129](tc-0129-ms-stream-locks.tex) | `<stdio.h>` | Microsoft compatibility | Recursive locking for WFC and GNU formatted I/O |
+| [REQ-0130](req-0130-ms-process-exit.md) | [TC-0130](tc-0130-ms-process-exit.tex) | `<process.h>`, `<stdlib.h>` | Microsoft compatibility | Normal and quick WFC process exit callbacks |
 
 ## C++ consumer foundation
 

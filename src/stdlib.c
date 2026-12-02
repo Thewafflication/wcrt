@@ -8,17 +8,26 @@
 #include <float.h>
 #include <inttypes.h>
 #include <limits.h>
+#include <process.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "internal/lock.h"
 #include "internal/stdlib.h"
 
-#define WCRT_ATEXIT_MAX 32
+#define WCRT_EXIT_BLOCK_CAPACITY 32
 
-/** @brief Registered normal-termination callbacks. */
-static void (*wcrt_exit_functions[WCRT_ATEXIT_MAX])(void);
-/** @brief Number of registered callbacks. */
-static unsigned int wcrt_exit_function_count;
+struct wcrt_exit_block {
+    struct wcrt_exit_block *previous;
+    unsigned int count;
+    _PVFV callbacks[WCRT_EXIT_BLOCK_CAPACITY];
+};
+
+static struct wcrt_exit_block wcrt_initial_exit_block;
+static struct wcrt_exit_block wcrt_initial_quick_exit_block;
+static struct wcrt_exit_block *wcrt_exit_callbacks = &wcrt_initial_exit_block;
+static struct wcrt_exit_block *wcrt_quick_exit_callbacks = &wcrt_initial_quick_exit_block;
+static struct wcrt_lock wcrt_exit_lock;
 /** @brief Pseudo-random sequence state. */
 static unsigned long wcrt_random_state = 1;
 
@@ -762,20 +771,92 @@ void free(void *memory)
     __wcrt_heap_free(memory);
 }
 
+static int wcrt_register_exit_callback(struct wcrt_exit_block **table, _PVFV function)
+{
+    struct wcrt_exit_block *spare = NULL;
+    struct wcrt_exit_block *block;
+
+    if (function == NULL) return 0;
+    if (__wcrt_lock_acquire(&wcrt_exit_lock) != 0) return -1;
+    if ((*table)->count == WCRT_EXIT_BLOCK_CAPACITY) {
+        /* Allocation can invoke a new-handler that registers an exit callback. */
+        __wcrt_lock_release(&wcrt_exit_lock);
+        spare = malloc(sizeof(*spare));
+        if (spare == NULL) return -1;
+        /* A lock that has already initialized can always be reacquired. */
+        __wcrt_lock_acquire(&wcrt_exit_lock);
+        if ((*table)->count == WCRT_EXIT_BLOCK_CAPACITY) {
+            spare->previous = *table;
+            spare->count = 0;
+            *table = spare;
+            spare = NULL;
+        }
+    }
+    block = *table;
+    block->callbacks[block->count++] = function;
+    __wcrt_lock_release(&wcrt_exit_lock);
+    free(spare);
+    return 0;
+}
+
+/* A null table selects minimal cleanup. The caller retains control. */
+static void wcrt_process_cleanup(struct wcrt_exit_block **table)
+{
+    if (__wcrt_lock_acquire(&wcrt_exit_lock) != 0) return;
+    if (table != NULL) {
+        while ((*table)->count != 0) {
+            struct wcrt_exit_block *block = *table;
+            _PVFV function = block->callbacks[--block->count];
+            if (block->count == 0 && block->previous != NULL) {
+                *table = block->previous;
+                free(block);
+            }
+            function();
+        }
+    }
+    __wcrt_lock_release(&wcrt_exit_lock);
+}
+
+int __cdecl _crt_atexit(_PVFV function)
+{
+    return wcrt_register_exit_callback(&wcrt_exit_callbacks, function);
+}
+
+int __cdecl _crt_at_quick_exit(_PVFV function)
+{
+    return wcrt_register_exit_callback(&wcrt_quick_exit_callbacks, function);
+}
+
 int atexit(void (*function)(void))
 {
-    if (function == NULL || wcrt_exit_function_count == WCRT_ATEXIT_MAX) {
-        return -1;
-    }
-    wcrt_exit_functions[wcrt_exit_function_count++] = function;
-    return 0;
+    return function == NULL ? -1 : _crt_atexit(function);
+}
+
+int at_quick_exit(_PVFV function)
+{
+    return function == NULL ? -1 : _crt_at_quick_exit(function);
+}
+
+void __cdecl _cexit(void)
+{
+    /* WCRT stream writes are immediate, so no pending stream bytes remain. */
+    wcrt_process_cleanup(&wcrt_exit_callbacks);
+}
+
+void __cdecl _c_exit(void)
+{
+    wcrt_process_cleanup(NULL);
 }
 
 void exit(int status)
 {
-    while (wcrt_exit_function_count != 0) {
-        wcrt_exit_functions[--wcrt_exit_function_count]();
-    }
+    _cexit();
+    __wcrt_process_exit((unsigned int)status);
+}
+
+void quick_exit(int status)
+{
+    wcrt_process_cleanup(&wcrt_quick_exit_callbacks);
     __wcrt_process_exit((unsigned int)status);
 }
 

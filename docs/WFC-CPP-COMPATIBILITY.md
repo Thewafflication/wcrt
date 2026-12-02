@@ -483,6 +483,11 @@ C99 utility regressions. ARM64 passed compile and link.
 serialize WCRT stream I/O with explicit acquisitions. Native x86 and x64
 source, static and DLL consumers passed the recursive locking test.
 ARM64 compile and link checks and the Windows 2000 x86 import gate passed.
+[REQ-0130](req-0130-ms-process-exit.md) supplies the normal and quick exit
+callbacks required by MSVC WFC. Native x86 and x64 tests covered source,
+static and DLL consumers, including 128 registrations from four threads.
+The returning cleanup order and null Microsoft registrations matched the
+installed UCRT on x64. ARM64 passed compile and link.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

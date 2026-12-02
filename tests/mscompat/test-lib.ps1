@@ -22,6 +22,7 @@ function Invoke-WcrtCompatibilityTest {
         [Parameter(Mandatory)][string]$PresenceSource,
         [Parameter(Mandatory)][string]$BehaviorSource,
         [string[]]$Arguments = @(),
+        [int]$ExpectedExitCode = 0,
         [string]$LanguageMode = 'c89',
         [string[]]$ExcludedSources = @(),
         [string[]]$AdditionalSources = @(),
@@ -50,13 +51,13 @@ function Invoke-WcrtCompatibilityTest {
     }
     if (-not $CompileOnly) {
         & $executable @Arguments
-        if ($LASTEXITCODE -ne 0) {
-            throw "$TestCase behavior failed with code $LASTEXITCODE."
+        if ($LASTEXITCODE -ne $ExpectedExitCode) {
+            throw "$TestCase expected exit code $ExpectedExitCode and received $LASTEXITCODE."
         }
     }
     [PSCustomObject]@{
         TestCase = $TestCase
-        ExitCode = $(if ($CompileOnly) { $null } else { 0 })
+        ExitCode = $(if ($CompileOnly) { $null } else { $ExpectedExitCode })
         Execution = $(if ($CompileOnly) { 'Not run (compile/link only)' }
             else { 'Pass' })
     }
@@ -70,6 +71,8 @@ function Invoke-WcrtPackagedCompatibilityTest {
         [Parameter(Mandatory)][string]$RuntimeDirectory,
         [Parameter(Mandatory)][string]$BehaviorSource,
         [string[]]$Arguments = @(),
+        [int]$ExpectedExitCode = 0,
+        [string]$LanguageMode = 'c89',
         [switch]$CompileOnly
     )
     . (Join-Path $RepositoryRoot 'tests/c89/startup-test-lib.ps1')
@@ -88,7 +91,7 @@ function Invoke-WcrtPackagedCompatibilityTest {
         $options = @()
         if ($kind -eq 'dll') { $options += '-DWCRT_DLL=1' }
         $executable = Join-Path $RuntimeDirectory "$TestCase-$kind.exe"
-        & $TinyCc -std=c89 -Wall -Werror -nostdlib '-Wl,-nostdlib' `
+        & $TinyCc "-std=$LanguageMode" -Wall -Werror -nostdlib '-Wl,-nostdlib' `
             '-Wl,-subsystem=console' @options `
             -I (Join-Path $RuntimeDirectory 'include') `
             (Join-Path $RuntimeDirectory 'wcrt-startup-console.o') `
@@ -100,8 +103,8 @@ function Invoke-WcrtPackagedCompatibilityTest {
         }
         if (-not $CompileOnly) {
             & $executable @Arguments
-            if ($LASTEXITCODE -ne 0) {
-                throw "$TestCase $kind package failed with $LASTEXITCODE."
+            if ($LASTEXITCODE -ne $ExpectedExitCode) {
+                throw "$TestCase $kind package expected exit code $ExpectedExitCode and received $LASTEXITCODE."
             }
         }
     }
