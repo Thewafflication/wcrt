@@ -15,6 +15,7 @@
 #ifndef WCRT_TIME_H
 #define WCRT_TIME_H
 
+#include <errno.h>
 #include <stddef.h>
 #include <wcrt/restrict.h>
 #include <wcrt/ms_types.h>
@@ -29,9 +30,11 @@ typedef long time_t;
 #define difftime wcrt_difftime32
 #define gmtime wcrt_gmtime32
 #define localtime wcrt_localtime32
+#define localtime_s _localtime32_s
 #define ctime wcrt_ctime32
 #else
 typedef wcrt_ms_int64 time_t;
+#define localtime_s _localtime64_s
 #endif
 
 /** @brief Prevents Microsoft-compatible headers from redefining time_t. */
@@ -92,6 +95,10 @@ double __cdecl wcrt_difftime32(long end, long beginning);
 struct tm *__cdecl wcrt_gmtime32(const long *timer);
 /** @brief Converts a nonnegative narrow timestamp using Windows local time. */
 struct tm *__cdecl wcrt_localtime32(const long *timer);
+/** @brief Writes local calendar fields into caller-owned storage. */
+errno_t __cdecl _localtime32_s(struct tm *destination, const long *timer);
+/** @brief Writes local calendar fields for a signed 64-bit timestamp. */
+errno_t __cdecl _localtime64_s(struct tm *destination, const wcrt_ms_int64 *timer);
 /** @brief Formats a narrow timestamp into the existing shared text buffer. */
 char *__cdecl wcrt_ctime32(const long *timer);
 

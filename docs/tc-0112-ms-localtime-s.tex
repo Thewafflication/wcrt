@@ -1,0 +1,20 @@
+% TC-0112 Microsoft caller-owned local calendar conversion.
+\def\TCID{TC-0112}
+\def\TCTitle{Caller-owned local calendar fields}
+\def\TCPurpose{Verify the WFC local calendar conversion and error contract.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0112}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/localtime-s.c}.}
+\def\TCTestTechnique{Native source, static archive and DLL consumers.}
+\def\TCPreconditions{Native Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{The process uses its configured Windows timezone.}
+\def\TCInputData{Epoch, post-2038, maximum, negative and null inputs.}
+\def\TCInitialState{A populated legacy calendar conversion buffer.}
+\def\TCProcedure{Exercise the default and explicit entry points with valid and
+invalid inputs. Compare the epoch results and check legacy storage.}
+\def\TCExpectedResult{Valid local fields and DST flag, preserved shared
+calendar state, and the specified errors and destination fields.}
+\def\TCPostConditions{The legacy conversion buffer preserves its contents.}
+\TCTemplate

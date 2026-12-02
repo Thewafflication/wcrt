@@ -24,6 +24,29 @@ struct wcrt_file_time {
     unsigned long high;
 };
 
+/** @brief Windows civil timestamp and recurring timezone transition date. */
+struct wcrt_system_time {
+    unsigned short year;
+    unsigned short month;
+    unsigned short day_of_week;
+    unsigned short day;
+    unsigned short hour;
+    unsigned short minute;
+    unsigned short second;
+    unsigned short milliseconds;
+};
+
+/** @brief Standard and daylight offsets returned by the Windows timezone API. */
+struct wcrt_time_zone {
+    long bias;
+    wchar_t standard_name[32];
+    struct wcrt_system_time standard_date;
+    long standard_bias;
+    wchar_t daylight_name[32];
+    struct wcrt_system_time daylight_date;
+    long daylight_bias;
+};
+
 __declspec(dllimport) void WCRT_WINAPI GetSystemTimeAsFileTime(
     struct wcrt_file_time *value);
 __declspec(dllimport) void *WCRT_WINAPI GetCurrentProcess(void);
@@ -34,6 +57,15 @@ __declspec(dllimport) int WCRT_WINAPI FileTimeToLocalFileTime(
     const struct wcrt_file_time *utc, struct wcrt_file_time *local);
 __declspec(dllimport) int WCRT_WINAPI LocalFileTimeToFileTime(
     const struct wcrt_file_time *local, struct wcrt_file_time *utc);
+__declspec(dllimport) int WCRT_WINAPI FileTimeToSystemTime(
+    const struct wcrt_file_time *file, struct wcrt_system_time *system);
+__declspec(dllimport) int WCRT_WINAPI SystemTimeToFileTime(
+    const struct wcrt_system_time *system, struct wcrt_file_time *file);
+__declspec(dllimport) unsigned long WCRT_WINAPI GetTimeZoneInformation(
+    struct wcrt_time_zone *zone);
+__declspec(dllimport) int WCRT_WINAPI SystemTimeToTzSpecificLocalTime(
+    const struct wcrt_time_zone *zone, const struct wcrt_system_time *utc,
+    struct wcrt_system_time *local);
 
 /** @brief Combines a Windows FILETIME into an unsigned tick count. */
 static unsigned long long wcrt_file_ticks(const struct wcrt_file_time *value)
@@ -101,6 +133,25 @@ time_t __wcrt_utc_to_local(time_t utc)
         return utc;
     }
     return (time_t)(wcrt_file_ticks(&output) / 10000000ULL) - 11644473600LL;
+}
+
+int __wcrt_utc_to_local_calendar(time_t utc, time_t *local, int *daylight)
+{
+    struct wcrt_file_time file;
+    struct wcrt_system_time utc_fields;
+    struct wcrt_system_time local_fields;
+    struct wcrt_time_zone zone;
+
+    wcrt_store_ticks(&file, (unsigned long long)utc * 10000000ULL + WCRT_EPOCH_TICKS);
+    if (!FileTimeToSystemTime(&file, &utc_fields) ||
+        GetTimeZoneInformation(&zone) == 0xffffffffUL ||
+        !SystemTimeToTzSpecificLocalTime(&zone, &utc_fields, &local_fields) ||
+        !SystemTimeToFileTime(&local_fields, &file)) return 0;
+    *local = (time_t)(wcrt_file_ticks(&file) / 10000000ULL) - 11644473600LL;
+    *daylight = zone.standard_date.month != 0 && zone.daylight_date.month != 0 &&
+        zone.standard_bias != zone.daylight_bias &&
+        utc - *local == ((time_t)zone.bias + zone.daylight_bias) * 60;
+    return 1;
 }
 
 time_t __wcrt_local_to_utc(time_t local)

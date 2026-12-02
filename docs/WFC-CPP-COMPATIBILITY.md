@@ -265,11 +265,13 @@ four source inputs and their hashes. See the
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
 the actual static-link and standard-library compile commands and diagnostics.
 
-An isolated x64 GCC source assessment compiled WFC's parser, x64 emitter,
+An isolated x64 GCC source assessment compiled WFC's lexer, parser, x64 emitter,
 project loader and CLI entry translation units. The entry unit uses
 [`_dupenv_s`](req-0111-ms-dupenv-s.md), which now passes source, static and DLL
-tests on x86 and x64. The lexer also requires `_localtime64_s` through the
-Windows form of `localtime_s`. The MinGW Windows SDK headers declare a
+tests on x86 and x64. The lexer uses [`_localtime64_s`](req-0112-ms-localtime-s.md)
+through the Windows form of `localtime_s`. That API passes the same native
+gates, and its results matched the test host's UCRT for 17 seasonal and boundary
+timestamps without a CRT `TZ` override. The MinGW Windows SDK headers declare a
 different `wint_t`; WFC units that combine those headers with WCRT's wide
 headers need a consistent type-selection rule before a full source build.
 

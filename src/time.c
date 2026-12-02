@@ -83,7 +83,7 @@ static void wcrt_civil_from_days(long long days, int *year, int *month,
 }
 
 /** @brief Populates a broken-down UTC-like value from epoch seconds. */
-static struct tm *wcrt_break_down(time_t value)
+static struct tm *wcrt_break_down(time_t value, struct tm *destination)
 {
     long long days = wcrt_floor_div(value, 86400LL);
     long long seconds = value - days * 86400LL;
@@ -94,19 +94,19 @@ static struct tm *wcrt_break_down(time_t value)
 
     wcrt_civil_from_days(days, &year, &month, &day);
     year_start = wcrt_days_from_civil(year, 1, 1);
-    wcrt_broken_down.tm_sec = (int)(seconds % 60);
-    wcrt_broken_down.tm_min = (int)((seconds / 60) % 60);
-    wcrt_broken_down.tm_hour = (int)(seconds / 3600);
-    wcrt_broken_down.tm_mday = day;
-    wcrt_broken_down.tm_mon = month - 1;
-    wcrt_broken_down.tm_year = year - 1900;
-    wcrt_broken_down.tm_wday = (int)((days + 4) % 7);
-    if (wcrt_broken_down.tm_wday < 0) {
-        wcrt_broken_down.tm_wday += 7;
+    destination->tm_sec = (int)(seconds % 60);
+    destination->tm_min = (int)((seconds / 60) % 60);
+    destination->tm_hour = (int)(seconds / 3600);
+    destination->tm_mday = day;
+    destination->tm_mon = month - 1;
+    destination->tm_year = year - 1900;
+    destination->tm_wday = (int)((days + 4) % 7);
+    if (destination->tm_wday < 0) {
+        destination->tm_wday += 7;
     }
-    wcrt_broken_down.tm_yday = (int)(days - year_start);
-    wcrt_broken_down.tm_isdst = -1;
-    return &wcrt_broken_down;
+    destination->tm_yday = (int)(days - year_start);
+    destination->tm_isdst = -1;
+    return destination;
 }
 
 clock_t clock(void)
@@ -133,7 +133,7 @@ struct tm *gmtime(const time_t *timer)
     if (timer == NULL) {
         return NULL;
     }
-    return wcrt_break_down(*timer);
+    return wcrt_break_down(*timer, &wcrt_broken_down);
 }
 
 struct tm *localtime(const time_t *timer)
@@ -141,7 +141,32 @@ struct tm *localtime(const time_t *timer)
     if (timer == NULL) {
         return NULL;
     }
-    return wcrt_break_down(__wcrt_utc_to_local(*timer));
+    return wcrt_break_down(__wcrt_utc_to_local(*timer), &wcrt_broken_down);
+}
+
+errno_t __cdecl _localtime64_s(struct tm *destination, const wcrt_ms_int64 *timer)
+{
+    time_t utc;
+    time_t local;
+    int daylight;
+    if (destination == NULL) return errno = EINVAL;
+    utc = timer != NULL ? *timer : -1;
+    if (utc < 0 || utc > 32536799999LL ||
+        !__wcrt_utc_to_local_calendar(utc, &local, &daylight)) {
+        memset(destination, -1, sizeof(*destination));
+        return errno = EINVAL;
+    }
+    wcrt_break_down(local, destination);
+    destination->tm_isdst = daylight;
+    return 0;
+}
+
+errno_t __cdecl _localtime32_s(struct tm *destination, const long *timer)
+{
+    wcrt_ms_int64 wide;
+    if (destination == NULL || timer == NULL) return _localtime64_s(destination, NULL);
+    wide = *timer;
+    return _localtime64_s(destination, &wide);
 }
 
 /** @brief Normalizes calendar arithmetic before timezone conversion. */
