@@ -47,6 +47,12 @@ static FILE wcrt_streams[FOPEN_MAX];
 static unsigned char wcrt_stream_used[FOPEN_MAX];
 /** @brief Serializes claims and releases of the dynamic stream table. */
 static struct wcrt_lock wcrt_stream_lock;
+enum { WCRT_NO_COMMIT, WCRT_COMMIT_READ, WCRT_COMMIT_WRITE };
+#define WCRT_MS_IOCOMMIT 0x0800
+static int wcrt_commode;
+/* Commit mode is published only after opening the stream. fflush(NULL)
+ * can then skip streams that have no work or may be blocked reading. */
+static unsigned char wcrt_commit_streams[FOPEN_MAX + 3];
 /* The locks outlive each use of a slot. Reopening a file resets its stream
  * state without replacing the critical section or changing the FILE layout. */
 static struct wcrt_lock wcrt_file_locks[FOPEN_MAX + 3];
@@ -110,14 +116,38 @@ static int wcrt_stream_index(FILE *stream)
     return (int)(offset / sizeof(FILE));
 }
 
-static struct wcrt_lock *wcrt_file_lock(FILE *stream)
+static int wcrt_file_slot(FILE *stream)
 {
     int index;
-    if (stream == stdin) return &wcrt_file_locks[0];
-    if (stream == stdout) return &wcrt_file_locks[1];
-    if (stream == stderr) return &wcrt_file_locks[2];
+    if (stream == stdin) return 0;
+    if (stream == stdout) return 1;
+    if (stream == stderr) return 2;
     index = wcrt_stream_index(stream);
-    return index < 0 ? NULL : &wcrt_file_locks[index + 3];
+    return index < 0 ? -1 : index + 3;
+}
+
+static struct wcrt_lock *wcrt_file_lock(FILE *stream)
+{
+    int slot = wcrt_file_slot(stream);
+    return slot < 0 ? NULL : &wcrt_file_locks[slot];
+}
+
+int *__cdecl __p__commode(void)
+{
+    return &wcrt_commode;
+}
+
+static void wcrt_set_stream_commit(FILE *stream, const char *mode)
+{
+    int commit = WCRT_NO_COMMIT;
+    if (mode && (strchr(mode, 'c') ||
+        ((wcrt_commode & WCRT_MS_IOCOMMIT) && !strchr(mode, 'n')))) {
+        commit = stream->flags & WCRT_FILE_WRITE ? WCRT_COMMIT_WRITE : WCRT_COMMIT_READ;
+    }
+    if (__wcrt_lock_acquire(&wcrt_stream_lock) == 0) {
+        wcrt_commit_streams[wcrt_file_slot(stream)] = (unsigned char)commit;
+        __wcrt_lock_release(&wcrt_stream_lock);
+    }
 }
 
 int __wcrt_lock_stream(FILE *stream)
@@ -291,12 +321,13 @@ FILE *fopen(const char *path, const char *mode)
         return NULL;
     }
     stream->descriptor = (int)(stream - wcrt_streams) + 3;
+    wcrt_set_stream_commit(stream, mode);
     return stream;
 }
 
 FILE *_wfopen(const wchar_t *path, const wchar_t *mode)
 {
-    char mode_bytes[4];
+    char mode_bytes[5];
     size_t length = 0;
     FILE *stream;
     if (path == NULL || mode == NULL) {
@@ -322,6 +353,7 @@ FILE *_wfopen(const wchar_t *path, const wchar_t *mode)
         return NULL;
     }
     stream->descriptor = (int)(stream - wcrt_streams) + 3;
+    wcrt_set_stream_commit(stream, mode_bytes);
     return stream;
 }
 
@@ -337,6 +369,7 @@ FILE *_fsopen(const char *path, const char *mode, int sharing)
         return NULL;
     }
     stream->descriptor = (int)(stream - wcrt_streams) + 3;
+    wcrt_set_stream_commit(stream, mode);
     return stream;
 }
 
@@ -362,11 +395,13 @@ static FILE *wcrt_freopen_unlocked(const char *path, const char *mode, FILE *str
     }
     __wcrt_prepare_stream(stream);
     descriptor = stream->descriptor;
+    wcrt_set_stream_commit(stream, NULL);
     __wcrt_file_close(stream);
     if (__wcrt_file_open(stream, path, mode) != 0) {
         return NULL;
     }
     stream->descriptor = descriptor;
+    wcrt_set_stream_commit(stream, mode);
     return stream;
 }
 
@@ -385,6 +420,7 @@ int fclose(FILE *stream)
     int result;
     if (__wcrt_lock_stream(stream) != 0) return EOF;
     __wcrt_prepare_stream(stream);
+    wcrt_set_stream_commit(stream, NULL);
     result = __wcrt_file_close(stream);
     __wcrt_unlock_stream(stream);
     wcrt_release_stream(stream);
@@ -737,10 +773,11 @@ int _setmode(int descriptor, int mode)
     return previous;
 }
 
-FILE *_fdopen(int descriptor, const char *mode)
+static FILE *wcrt_fdopen_unlocked(FILE *stream, int descriptor, const char *mode)
 {
-    FILE *stream = wcrt_descriptor_stream(descriptor);
-    if (stream == NULL) {
+    const char *commit;
+    __wcrt_prepare_stream(stream);
+    if (stream->handle == NULL || stream->descriptor != descriptor) {
         errno = EBADF;
         return NULL;
     }
@@ -758,9 +795,29 @@ FILE *_fdopen(int descriptor, const char *mode)
         errno = EINVAL;
         return NULL;
     }
+    commit = strpbrk(mode, "cn");
+    if (commit && strpbrk(commit + 1, "cn")) {
+        errno = EINVAL;
+        return NULL;
+    }
     if (*mode == 'a') stream->flags |= WCRT_FILE_APPEND;
     if (strchr(mode, 'b') != NULL) stream->flags |= WCRT_FILE_BINARY;
+    wcrt_set_stream_commit(stream, mode);
     return stream;
+}
+
+FILE *_fdopen(int descriptor, const char *mode)
+{
+    FILE *stream = wcrt_descriptor_slot(descriptor);
+    FILE *result;
+    if (stream == NULL) {
+        errno = EBADF;
+        return NULL;
+    }
+    if (__wcrt_lock_stream(stream) != 0) return NULL;
+    result = wcrt_fdopen_unlocked(stream, descriptor, mode);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 FILE *fdopen(int descriptor, const char *mode)
@@ -772,25 +829,29 @@ int _dup2(int descriptor, int target)
 {
     FILE *source = wcrt_descriptor_stream(descriptor);
     FILE *destination = wcrt_descriptor_slot(target);
+    int was_open;
+    int result;
     if (source == NULL || destination == NULL) {
         errno = EBADF;
         return -1;
     }
     if (descriptor == target) return 0;
+    if (__wcrt_lock_stream(destination) != 0) return -1;
+    was_open = destination->handle != NULL;
     wcrt_claim_stream(destination);
-    if (__wcrt_file_duplicate(source, destination) != 0) {
-        wcrt_release_stream(destination);
-        return -1;
-    }
-    destination->descriptor = target;
-    return 0;
+    result = __wcrt_file_duplicate(source, destination);
+    if (result == 0) destination->descriptor = target;
+    __wcrt_unlock_stream(destination);
+    if (result != 0 && !was_open) wcrt_release_stream(destination);
+    return result;
 }
 
 int _dup(int descriptor)
 {
+    FILE *source = wcrt_descriptor_stream(descriptor);
     FILE *destination;
     int target;
-    if (wcrt_descriptor_stream(descriptor) == NULL) {
+    if (source == NULL) {
         errno = EBADF;
         return -1;
     }
@@ -800,7 +861,12 @@ int _dup(int descriptor)
         return -1;
     }
     target = (int)(destination - wcrt_streams) + 3;
-    return _dup2(descriptor, target) == 0 ? target : -1;
+    if (__wcrt_file_duplicate(source, destination) != 0) {
+        wcrt_release_stream(destination);
+        return -1;
+    }
+    destination->descriptor = target;
+    return target;
 }
 
 int dup(int descriptor) { return _dup(descriptor); }
@@ -858,14 +924,44 @@ int pipe(int descriptors[2])
     return _pipe(descriptors, 0, _O_BINARY);
 }
 
+static int wcrt_flush_stream(FILE *stream, int writable_only)
+{
+    int mode = WCRT_NO_COMMIT;
+    int result = 0;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    if (__wcrt_lock_acquire(&wcrt_stream_lock) == 0) {
+        mode = wcrt_commit_streams[wcrt_file_slot(stream)];
+        __wcrt_lock_release(&wcrt_stream_lock);
+    }
+    if (mode == WCRT_COMMIT_WRITE || (!writable_only && mode == WCRT_COMMIT_READ)) {
+        if (__wcrt_file_flush(stream) != 0) {
+            errno = EBADF;
+            result = EOF;
+        }
+    }
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
 int fflush(FILE *stream)
 {
-    /* Stream writes currently go directly to the backend. */
-    if (stream != NULL) {
-        if (__wcrt_lock_stream(stream) != 0) return EOF;
-        __wcrt_unlock_stream(stream);
+    unsigned char modes[FOPEN_MAX + 3];
+    int slot;
+    int result = 0;
+    /* Ordinary writes go directly to the backend. Only commit-mode
+     * streams need a filesystem call. */
+    if (stream != NULL) return wcrt_flush_stream(stream, 0);
+    if (__wcrt_lock_acquire(&wcrt_stream_lock) != 0) {
+        errno = ENOMEM;
+        return EOF;
     }
-    return 0;
+    memcpy(modes, wcrt_commit_streams, sizeof(modes));
+    __wcrt_lock_release(&wcrt_stream_lock);
+    for (slot = 0; slot < FOPEN_MAX + 3; ++slot) {
+        if (modes[slot] == WCRT_COMMIT_WRITE &&
+            wcrt_flush_stream(wcrt_descriptor_slot(slot), 1) == EOF) result = EOF;
+    }
+    return result;
 }
 
 int setvbuf(FILE *stream, char *buffer, int mode, size_t size)

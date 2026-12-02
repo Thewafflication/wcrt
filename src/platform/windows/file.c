@@ -162,6 +162,7 @@ static int wcrt_file_open_stream(FILE *stream, const void *path,
     const char *part;
     int update = 0;
     int translation = 0;
+    int commit = 0;
     char first;
 
     if (stream == NULL || path == NULL || (wide_path ?
@@ -192,6 +193,8 @@ static int wcrt_file_open_stream(FILE *stream, const void *path,
         if (*part == '+' && !update) update = 1;
         else if ((*part == 'b' || *part == 't') && !translation) {
             translation = *part;
+        } else if ((*part == 'c' || *part == 'n') && !commit) {
+            commit = *part;
         } else {
             errno = EINVAL;
             return -1;

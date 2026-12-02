@@ -175,6 +175,7 @@ conforms to POSIX.1-2017.
 | [REQ-0139](req-0139-ms-termination.md) | [TC-0139](tc-0139-ms-termination.tex) | `<process.h>`, `<wcrt/ms_terminate.h>` | Microsoft compatibility | WFC application type, executable TLS cleanup, and termination |
 | [REQ-0140](req-0140-ms-seh-exe.md) | [TC-0140](tc-0140-ms-seh-exe.tex) | `<process.h>` | Microsoft compatibility | WFC executable exception filtering |
 | [REQ-0141](req-0141-ms-matherr.md) | [TC-0141](tc-0141-ms-matherr.tex) | `<math.h>` | Microsoft compatibility | WFC math error callback registration |
+| [REQ-0142](req-0142-ms-commode.md) | [TC-0142](tc-0142-ms-commode.tex) | `<stdio.h>` | Microsoft compatibility | WFC stream commit mode |
 
 ## C++ consumer foundation
 

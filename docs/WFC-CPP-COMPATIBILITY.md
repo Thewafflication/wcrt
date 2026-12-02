@@ -539,6 +539,12 @@ records, suppression of `errno` updates and function-specific use of
 the replacement result. The controlled Microsoft C runtime import
 matrix now has 130 of 149 x86, 136 of 143 x64 and 135 of 142 ARM64
 names in the WCRT export tables. These counts measure name coverage.
+[REQ-0142](req-0142-ms-commode.md) supplies WFC's stream commit default.
+Native x86 and x64 source, static and DLL tests passed, and ARM64 compiled
+and linked. Explicit commit modes matched the installed UCRT on a regular
+file and the Windows null device. WCRT's global setting follows the
+documented open-time default. A direct write through `__p__commode` did
+not change the behavior of the installed UCRT in the reference process.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

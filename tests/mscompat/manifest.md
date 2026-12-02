@@ -53,6 +53,7 @@
 | REQ-0139 | [TC-0139](../../docs/tc-0139-ms-termination.tex) | `ms-termination.c` | Application mode, TLS callback ordering and process termination status |
 | REQ-0140 | [TC-0140](../../docs/tc-0140-ms-seh-exe.tex) | `ms-seh.c` | Executable exception mappings, disposition reset and floating subtypes |
 | REQ-0141 | [TC-0141](../../docs/tc-0141-ms-matherr.tex) | `ms-matherr.c` | Math error callback registration, record, return and errno |
+| REQ-0142 | [TC-0142](../../docs/tc-0142-ms-commode.tex) | `ms-commode.c` | Process commit default, stream overrides and flush errors |
 | REQ-0020 | [TC-0020](../../docs/tc-0020-ms-stdio-bounded-format.tex) | `presence/stdio.c`, `stdio.c` | Legacy bounds, termination, null-buffer queries, and return values |
 | REQ-0043 | [TC-0043](../../docs/tc-0043-ms-io-header.tex) | `presence/io.c` | Header presence, repeatability, isolation, and controlled surface |
 | REQ-0044 | [TC-0044](../../docs/tc-0044-ms-fileno.tex) | `presence/fileno.c`, `fileno.c`, POSIX presence/absence fixtures | Declarations, descriptor and native-handle mapping, stream-state preservation, errors, isolation, and logger compatibility |

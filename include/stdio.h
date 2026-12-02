@@ -51,6 +51,8 @@ FILE *tmpfile(void);
 char *tmpnam(char *name);
 int fclose(FILE *stream);
 int fflush(FILE *stream);
+/** @brief Returns the process default for committing streams on flush. */
+int *__cdecl __p__commode(void);
 /** @brief Recursively locks a stream for the calling thread. */
 void __cdecl _lock_file(FILE *stream);
 /** @brief Releases one lock held by the calling thread on the stream. */
