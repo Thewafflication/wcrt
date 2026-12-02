@@ -3,10 +3,10 @@
   "WfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
   "WfcVersion": "wfc 0.8.32",
   "Compiler": "tcc version 0.9.28rc (i386 Windows)",
-  "Sha256": "BFD66D8E82D011465908C9B111F03639C53126CCD039EB94C3DB969E4A29ED27",
+  "Sha256": "195A448BD628908E9E7CFF22ADAF37AFA2B959127B03D548D9B621E344C0809C",
   "CliSha256": "83BE57BA851FDD46E434940F52E319336B6583FD9867A75191A83113BAE402DF",
-  "WcrtDllSha256": "737D42F96B174D7FDAA07C7656A6C9B80B091C6DF5042277E9BB021A4CBCC196",
-  "StaticLibrarySha256": "576BFB7BE0BDB9CA0272E990D19E529DAE2D7C2767CB9BCF344FFD1DE6D23DAD",
+  "WcrtDllSha256": "98EFFC0A83B09826C5EDEA79FFA3B9494085557E7365654B768A4AB96400B450",
+  "StaticLibrarySha256": "DBFFE2EC4B27065E481F673F55D6141658311B3952D137DE1A77CEBAAF6BC1C7",
   "Imports": [
     {
       "Module": "kernel32.dll",
@@ -47,6 +47,18 @@
     {
       "Module": "kernel32.dll",
       "Name": "ExitProcess"
+    },
+    {
+      "Module": "kernel32.dll",
+      "Name": "FindClose"
+    },
+    {
+      "Module": "kernel32.dll",
+      "Name": "FindFirstFileA"
+    },
+    {
+      "Module": "kernel32.dll",
+      "Name": "FindNextFileA"
     },
     {
       "Module": "kernel32.dll",
@@ -158,6 +170,10 @@
     },
     {
       "Module": "kernel32.dll",
+      "Name": "IsDBCSLeadByte"
+    },
+    {
+      "Module": "kernel32.dll",
       "Name": "IsProcessorFeaturePresent"
     },
     {
@@ -235,6 +251,7 @@
     "GetProcessAffinityMask",
     "GetSystemInfo",
     "InitializeCriticalSection",
+    "IsDBCSLeadByte",
     "IsProcessorFeaturePresent",
     "LeaveCriticalSection",
     "ReleaseMutex",

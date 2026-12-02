@@ -425,8 +425,8 @@ UCRT in 50,006 comparisons. [Math evidence](evidence/wfc-cpp/wfc-math-overflow.j
 `wfcw2k.exe` with the current WCRT archive. On the current Windows host,
 34 supported legacy programs matched native WFC output, error output, and
 exit status. WFC refused 21 unsupported programs and passed the default and
-explicit target checks. The 52 imports all fit the union of the existing
-Windows 2000 WFC and WCRT policies. WFC's own list needs the 24 additions
+explicit target checks. The 56 imports all fit the union of the existing
+Windows 2000 WFC and WCRT policies. WFC's own list needs the 25 additions
 recorded in the evidence when it repins WCRT. [Legacy evidence](evidence/wfc-cpp/wfc-win2000-repin.json)
 
 ## Remaining compiler integration gaps
@@ -488,6 +488,11 @@ callbacks required by MSVC WFC. Native x86 and x64 tests covered source,
 static and DLL consumers, including 128 registrations from four threads.
 The returning cleanup order and null Microsoft registrations matched the
 installed UCRT on x64. ARM64 passed compile and link.
+[REQ-0131](req-0131-ms-narrow-argv.md) supplies the WFC startup imports
+for argument configuration and access. The WCRT console entry uses the
+same vector it exposes to the application. Native x86 and x64 source,
+static and DLL consumers passed. On x64, 924 command-line and mode
+comparisons matched the installed UCRT. ARM64 compiled and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

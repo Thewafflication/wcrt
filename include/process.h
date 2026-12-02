@@ -2,6 +2,8 @@
 #ifndef WCRT_PROCESS_H
 #define WCRT_PROCESS_H
 
+#include <errno.h>
+
 #ifndef _CRT_ONEXIT_T_DEFINED
 #define _CRT_ONEXIT_T_DEFINED
 typedef int (__cdecl *_onexit_t)(void);
@@ -9,6 +11,11 @@ typedef int (__cdecl *_onexit_t)(void);
 
 typedef void (__cdecl *_PVFV)(void);
 typedef int (__cdecl *_PIFV)(void);
+typedef enum _crt_argv_mode {
+    _crt_argv_no_arguments = 0,
+    _crt_argv_unexpanded_arguments = 1,
+    _crt_argv_expanded_arguments = 2
+} _crt_argv_mode;
 typedef struct _onexit_table_t {
     _PVFV *_first;
     _PVFV *_last;
@@ -42,6 +49,8 @@ void __cdecl _exit(int status);
 void __cdecl _cexit(void);
 /** @brief Starts minimal process cleanup and returns. */
 void __cdecl _c_exit(void);
+/** @brief Configures the process's narrow argument count and vector. */
+errno_t __cdecl _configure_narrow_argv(_crt_argv_mode mode);
 /** @brief Registers a callback for normal process termination. */
 int __cdecl _crt_atexit(_PVFV function);
 /** @brief Registers a callback for quick process termination. */

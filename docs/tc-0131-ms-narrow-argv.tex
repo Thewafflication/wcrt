@@ -1,0 +1,21 @@
+% TC-0131 Microsoft narrow process arguments.
+\def\TCID{TC-0131}
+\def\TCTitle{Narrow argument modes and global getters}
+\def\TCPurpose{Verify the WFC startup imports in REQ-0131.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0131}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/narrow-argv.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{The runner can create files in the repository test directory.}
+\def\TCInputData{A quoted argument, a two-file wildcard and an unmatched wildcard.}
+\def\TCInitialState{The process has its original command line.}
+\def\TCProcedure{Configure no arguments, an invalid mode, the unexpanded
+mode and the expanded mode. Reconfigure while retaining the prior vector.}
+\def\TCExpectedResult{The globals mirror the configured vector. Matched
+files replace their wildcard and the unmatched pattern remains literal.
+Prior vectors are still readable. TC-0017 exercises quoting and startup.}
+\def\TCPostConditions{Fixture argument files are removed.}
+\TCTemplate

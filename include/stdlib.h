@@ -92,6 +92,10 @@ size_t __cdecl _msize(void *memory);
 void abort(void);
 int atexit(void (*function)(void));
 void exit(int status);
+/** @brief Returns the address of the configured narrow argument count. */
+int *__cdecl __p___argc(void);
+/** @brief Returns the address of the configured narrow argument vector. */
+char ***__cdecl __p___argv(void);
 #if !defined(WCRT_C89) && \
     ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L) || \
      (defined(__cplusplus) && __cplusplus >= 201103L))
