@@ -1,0 +1,20 @@
+% TC-0132 WFC compiler with ARM64 Windows GCC.
+\def\TCID{TC-0132}
+\def\TCTitle{ARM64 Windows GCC builds the WFC compiler path}
+\def\TCPurpose{Verify REQ-0132 against real WFC translation units.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0132}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/cpp/wfc-arm64-compiler.cpp}.}
+\def\TCTestTechnique{Target compilation, PE import audit and native execution.}
+\def\TCPreconditions{ARM64 Windows GCC, its MinGW SDK and an ARM64 WCRT DLL build.}
+\def\TCEnvironment{Cross-build host and optional Windows ARM64 execution host.}
+\def\TCAssumptions{The pinned WFC checkout includes its control and BRUN71 sources.}
+\def\TCInputData{A BASIC date literal and a BASIC module containing a print statement.}
+\def\TCInitialState{No host C runtime linked into the probe.}
+\def\TCProcedure{Compile the actual WFC source units. Statically link the GNU
+runtime and audit the PE dependencies. Run the resulting executable on Windows ARM64.}
+\def\TCExpectedResult{The ARM64 image imports WCRT and kernel32. The native
+probe returns zero after validating the generated BASIC program image.}
+\def\TCPostConditions{The executable, import audit and report are retained.}
+\TCTemplate

@@ -16,6 +16,7 @@
 | REQ-0122 | [TC-0122](../../docs/tc-0122-gcc-wfc-shared-distribution.tex) | `../../tools/test-gcc-wfc-cli.py --control-directory` | Shared controls in the CLI, runtime DLL, and native dynamic package |
 | REQ-0125 | [TC-0125](../../docs/tc-0125-gcc-wfc-math.tex) | `../../tools/test-gcc-wfc-cli.py` | WFC exponential and power overflow in the interpreter and native compiler |
 | REQ-0126 | [TC-0126](../../docs/tc-0126-wfc-win2000-repin.tex) | `../../tools/test-wfc-win2000-repin.ps1` | Native legacy fixtures and the Windows 2000 import policy delta |
+| REQ-0132 | [TC-0132](../../docs/tc-0132-gcc-wfc-arm64-compiler.tex) | `wfc-arm64-compiler.cpp`, `../../tools/test-gcc-wfc-arm64-compiler.py` | Real WFC BASIC-to-ARM64 compiler path with static GNU libraries and WCRT |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

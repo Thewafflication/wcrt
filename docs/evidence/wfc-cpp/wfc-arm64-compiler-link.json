@@ -1,0 +1,1906 @@
+{
+  "test": "TC-0132",
+  "architecture": "arm64",
+  "status": "LinkPass",
+  "commands": [
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-dumpmachine"
+      ],
+      "exitCode": 0,
+      "stdout": "aarch64-w64-mingw32\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-print-file-name=include"
+      ],
+      "exitCode": 0,
+      "stdout": "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/bin/../lib/gcc/aarch64-w64-mingw32/17.0.0/include\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-print-file-name=libstdc++.a"
+      ],
+      "exitCode": 0,
+      "stdout": "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/bin/../lib/gcc/aarch64-w64-mingw32/17.0.0/libstdc++.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-print-file-name=libsupc++.a"
+      ],
+      "exitCode": 0,
+      "stdout": "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/bin/../lib/gcc/aarch64-w64-mingw32/17.0.0/libsupc++.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-print-file-name=libgcc.a"
+      ],
+      "exitCode": 0,
+      "stdout": "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/bin/../lib/gcc/aarch64-w64-mingw32/17.0.0/libgcc.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-print-file-name=libmingw32.a"
+      ],
+      "exitCode": 0,
+      "stdout": "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/bin/../lib/gcc/aarch64-w64-mingw32/17.0.0/../../../../aarch64-w64-mingw32/lib/libmingw32.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-print-file-name=libmingwex.a"
+      ],
+      "exitCode": 0,
+      "stdout": "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/bin/../lib/gcc/aarch64-w64-mingw32/17.0.0/../../../../aarch64-w64-mingw32/lib/libmingwex.a\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "git",
+        "-C",
+        "<WFC>",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "git",
+        "-C",
+        "<WFC>/lib/wfc-comdlg32",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "a340ab529724ed6b620e822841644da22a9c3e90\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "git",
+        "-C",
+        "<WFC>/lib/wfc-mscomctl",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "645af3f9bdbb8f183329b4cbfd2db9c203fddc28\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "git",
+        "-C",
+        "<WFC>/lib/wfc-mscomctl2",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "0780ff7fbce07950457574fad6356a537faea2d1\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "git",
+        "-C",
+        "<WFC>/lib/wfc-mswinsck",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "a2fdb56eddd41682321fb53f8fa4e68b48b0ac76\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "git",
+        "-C",
+        "<WFC>/lib/wfc-brun71",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "e121a1cad0a2e7829f3c1b435dce8509b3206b44\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WCRT>/tests/cpp/wfc-arm64-compiler.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/wfc-arm64-compiler.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/compiler/lexer.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/lexer.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/compiler/parser.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/parser.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/compiler/arm64.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/arm64.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/compiler/lower.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/lower.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/interpreter/native_engine.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/native_engine.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/compiler/native_host.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/native_host.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "<WFC>/src/compiler/native_host.cpp:21:9: warning: 'NOMINMAX' redefined\n   21 | #define NOMINMAX\n      |         ^~~~~~~~\nIn file included from <WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32/bits/c++config.h:733,\n                 from <WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/bits/requires_hosted.h:31,\n                 from <WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/string:40,\n                 from <WFC>/src/compiler/native_host.hpp:7,\n                 from <WFC>/src/compiler/native_host.cpp:1:\n<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32/bits/os_defines.h:45:9: note: this is the location of the previous definition\n   45 | #define NOMINMAX 1\n      |         ^~~~~~~~\n<WFC>/src/compiler/native_host.cpp: In function 'void wfc::compiler::{anonymous}::end_program()':\n<WFC>/src/compiler/native_host.cpp:289:1: warning: 'noreturn' function does return\n  289 | }\n      | ^\n"
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/ui/control_lookup.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/control_lookup.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/ui/control_tables.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/control_tables.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/lib/wfc-comdlg32/src/comdlg32_tables.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/comdlg32_tables.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/lib/wfc-mscomctl/src/mscomctl_tables.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/mscomctl_tables.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/lib/wfc-mscomctl2/src/mscomctl2_tables.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/mscomctl2_tables.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/lib/wfc-mswinsck/src/mswinsck_tables.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/mswinsck_tables.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/interpreter/files.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/files.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-std=c++20",
+        "-O0",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DWCRT_DLL=1",
+        "-DWCRT_GNU_CPP=1",
+        "-DWCRT_POSIX=1",
+        "-D_WINT_T=1",
+        "-D_MODE_T_=1",
+        "-nostdinc",
+        "-nostdinc++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/backward",
+        "-isystem",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/include",
+        "-isystem",
+        "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers",
+        "-isystem",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include",
+        "-idirafter",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include",
+        "-include",
+        "wchar.h",
+        "-I",
+        "<WFC>/src",
+        "-I",
+        "<WFC>/include",
+        "-I",
+        "<WFC>/lib/wfc-comdlg32/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl/include",
+        "-I",
+        "<WFC>/lib/wfc-mscomctl2/include",
+        "-I",
+        "<WFC>/lib/wfc-mswinsck/include",
+        "-I",
+        "<WFC>/lib/wfc-brun71/include",
+        "-c",
+        "<WFC>/src/interpreter/builtin_misc.cpp",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/builtin_misc.o"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "<WFC>/src/interpreter/builtin_misc.cpp:17:9: warning: 'NOMINMAX' redefined\n   17 | #define NOMINMAX\n      |         ^~~~~~~~\nIn file included from <WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32/bits/c++config.h:733,\n                 from <WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/bits/stl_algobase.h:59,\n                 from <WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/algorithm:62,\n                 from <WFC>/src/interpreter/vb_numeric.hpp:8,\n                 from <WFC>/src/interpreter/vb_value.hpp:8,\n                 from <WFC>/src/interpreter/ado_helper.hpp:8,\n                 from <WFC>/src/interpreter/builtin_misc.cpp:5:\n<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/include/c++/aarch64-w64-mingw32/bits/os_defines.h:45:9: note: this is the location of the previous definition\n   45 | #define NOMINMAX 1\n      |         ^~~~~~~~\n<WFC>/src/interpreter/builtin_misc.cpp:48:57: warning: 'stdcall' attribute directive ignored [-Wattributes]\n   48 |                            DWORD font_type, LPARAM param) {\n      |                                                         ^\n"
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+        "-m",
+        "arm64",
+        "-d",
+        "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/wcrt.def",
+        "-D",
+        "wcrt.dll",
+        "-l",
+        "<WCRT>/output/gcc-wfc-arm64-certified/libwcrt.dll.a"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "-nostdlib",
+        "-static",
+        "-Wl,--entry,wcrt_cpp_entry,--subsystem,console,--gc-sections,--no-insert-timestamp",
+        "<WCRT>/output/gcc-wfc-arm64-certified/wfc-arm64-compiler.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/lexer.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/parser.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/lower.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/arm64.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/native_host.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/native_engine.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/builtin_misc.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/files.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/control_lookup.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/control_tables.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/comdlg32_tables.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/mscomctl_tables.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/mscomctl2_tables.o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/mswinsck_tables.o",
+        "-Wl,--start-group",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/libstdc++.a",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/libsupc++.a",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/libgcc.a",
+        "<WCRT>/output/gcc-wfc-arm64-certified/libwcrt.dll.a",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/lib/libmingw32.a",
+        "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/lib/libmingwex.a",
+        "-lkernel32",
+        "-Wl,--end-group",
+        "-o",
+        "<WCRT>/output/gcc-wfc-arm64-certified/wfc-arm64-compiler.exe"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "compiler": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)",
+  "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+  "controls": {
+    "wfc-comdlg32": "a340ab529724ed6b620e822841644da22a9c3e90",
+    "wfc-mscomctl": "645af3f9bdbb8f183329b4cbfd2db9c203fddc28",
+    "wfc-mscomctl2": "0780ff7fbce07950457574fad6356a537faea2d1",
+    "wfc-mswinsck": "a2fdb56eddd41682321fb53f8fa4e68b48b0ac76"
+  },
+  "brun71Revision": "e121a1cad0a2e7829f3c1b435dce8509b3206b44",
+  "inputs": {
+    "<WCRT>/tests/cpp/wfc-arm64-compiler.cpp": "a995d1e5070b04e44af21b2522b8b34269c92267f197648a466e1de051c35802",
+    "<WFC>/src/compiler/lexer.cpp": "f1a378ea34228368596877ef6d4e41692bc1f98e48e7c718be09de50498ed1ae",
+    "<WFC>/src/compiler/parser.cpp": "0e652e6399891f1bd564a69e4519da9637201d8e0f68eeece6680c6f8492ca09",
+    "<WFC>/src/compiler/lower.cpp": "45f98c6337c84c2bc304db5fedc3cb73367814df238e473e40e4feca3a9a2815",
+    "<WFC>/src/compiler/arm64.cpp": "76b0805de111a682378fba67ec2c50de1ccac8c7fca84561b8c65ec807babec2",
+    "<WFC>/src/compiler/native_host.cpp": "10c9361091ec88694dc8dfd804d3008f3d70c05e712a4af30dc3288f1b90960c",
+    "<WFC>/src/interpreter/native_engine.cpp": "63ec044759ddcb334f6908c337da6887570f07530b376dcce6cfbfca104d8582",
+    "<WFC>/src/interpreter/builtin_misc.cpp": "069653aadc8843dd0dd38b9d6f574176f4854cce23c3483779a7135a4ce49f85",
+    "<WFC>/src/interpreter/files.cpp": "67de99f11aba3cb60eec4dd22a3f222117a65ef53dd53be25d3c745da4f31ada",
+    "<WFC>/src/ui/control_lookup.cpp": "72548bf460b31942c5cea5ee6479b9a1968dc99c417d556807c585a9efffa2d3",
+    "<WFC>/src/ui/control_tables.cpp": "8453b47b8a4a81dec1d8e907d00c7e08e0b71def737c91c9f61cef91087662b3",
+    "<WFC>/lib/wfc-comdlg32/src/comdlg32_tables.cpp": "b2e5b043eee53dd623779746c8e4fa9272448a8294ea5d804c49f654eb7d423d",
+    "<WFC>/lib/wfc-mscomctl/src/mscomctl_tables.cpp": "8617225112562695bbda6bdaf624c39c7bfd94ac960567bdac3c55bfd9583c72",
+    "<WFC>/lib/wfc-mscomctl2/src/mscomctl2_tables.cpp": "de6081925617c4b6935bf8b21455def566605a4fc482c2ecfb1575ccdc409998",
+    "<WFC>/lib/wfc-mswinsck/src/mswinsck_tables.cpp": "8f9ca5702fff6f8f9d474a4504b97e060f17f324838f602009d2e9230fbd2dbf",
+    "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/libstdc++.a": "4cb7ed3a364299d7cf69e5eac89d5c8125a12fa94de349d98cd5ba85c1829365",
+    "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/libsupc++.a": "f1add07c078371e54ca44c9fafbfb80c52f3b1160818998cc37fa29f6102d2e4",
+    "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/lib/gcc/aarch64-w64-mingw32/17.0.0/libgcc.a": "23527fec53865b356c40eb7b883eb811455fb70038126a93b4a81c9a63eeddeb",
+    "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/lib/libmingw32.a": "457529d1d55a8f1710f8e415e5dec7384e2b2de58b98548aea12570b80a1677d",
+    "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/lib/libmingwex.a": "7b69c4d1e937f1e6d854639cf2537841541d4ced6f6214db203a64fb6f07d4eb",
+    "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers/sys/timeb.h": "b0435d5a79b71fa5959ff0c96fa0ff267156768e8d969da1e22f3c7c1a27e6f7",
+    "<WCRT>/output/toolchains/arm-gnu-windows-2026-11-28/extracted/aarch64-w64-mingw32/include/corecrt.h": "ced98e18a9592ed7e773959646d9d7d124c6af894a5add724de166d2bb747232",
+    "<WCRT>/output/gcc-wfc-arm64-certified/gthr-headers/corecrt.h": "8628df9514b0dcdddd7a0e2a651aec45f6dc5b5f27b4d8430737706deedec1d3",
+    "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/wcrt.dll": "73b440af2f114d22a3dadff0b49b54bdf59bf395ab0f7594618b73180c72872e",
+    "<WCRT>/output/wcrt-wfc-ms-thread/arm64/Release/wcrt.def": "f06577f55124a04ae01cf4f72371119b6204d2cd3423bdb101c44b286a494bef"
+  },
+  "imports": [
+    {
+      "module": "kernel32.dll",
+      "symbol": "CloseHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateFileW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateHardLinkW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateProcessA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "CreateSymbolicLinkW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeleteFileW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "DeviceIoControl",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "EnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FlushInstructionCache",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "FormatMessageA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentProcess",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetCurrentThreadStackLimits",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetDiskFreeSpaceExW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetEnvironmentVariableA",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileInformationByHandle",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFileInformationByHandleEx",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetFullPathNameW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLastError",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetLocalTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetSystemTimeAsFileTime",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetTempPathW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "GetThreadId",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "InitializeConditionVariable",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "InitializeCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LeaveCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "LocalFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "MoveFileExW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "RemoveDirectoryW",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SetLastError",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "Sleep",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "SleepConditionVariableCS",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsGetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TlsSetValue",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "TryEnterCriticalSection",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "VirtualAlloc",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "VirtualFree",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "VirtualProtect",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WakeAllConditionVariable",
+      "kind": "direct"
+    },
+    {
+      "module": "kernel32.dll",
+      "symbol": "WakeConditionVariable",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "___mb_cur_max_func",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "__acrt_iob_func",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "__p__environ",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "__wcrt_stderr",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_close",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_dupenv_s",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_errno",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_fstat64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_get_errno",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_get_osfhandle",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_localtime64_s",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_lock_file",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_open_osfhandle",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_set_errno",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_unlock_file",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wchdir",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wchmod",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wclosedir",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wfopen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wgetcwd",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wmkdir",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wopen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wopendir",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wreaddir",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "_wutime64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "abort",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atan",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atexit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atof",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atoi",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "atol",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "btowc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "calloc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "ceil",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "cos",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "exit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "exp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fabs",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fclose",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fdopen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fflush",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fgetc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fileno",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "floor",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fopen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fopen_s",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fprintf",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fputc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fputs",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fread",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "free",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fseek",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fseeko64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fstat64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "ftell",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "ftello64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "ftruncate64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "fwrite",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "getc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "getenv",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "gettimeofday",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "getwc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "isalpha",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "isdigit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "iswctype",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "isxdigit",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "llround",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "localeconv",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "log",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "lseek64",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "malloc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "mbrtowc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memchr",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memcmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memcpy",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memmove",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "memset",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "nearbyint",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "pow",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "putc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "puts",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "putwc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "rand_s",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "read",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "realloc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "setlocale",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "setvbuf",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "sin",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "snprintf",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "sqrt",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strchr",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strcmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strcoll",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strerror",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strftime",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strlen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strncmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strnlen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strtod",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strtol",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strtold",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strtoll",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strtoul",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "strxfrm",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "tan",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "time",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "tolower",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "toupper",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "towlower",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "towupper",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "trunc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "ungetc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "ungetwc",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "vsnprintf",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcrt_errno",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcrtomb",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcscmp",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcscoll",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcsftime",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcslen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcsnlen",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wcsxfrm",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wctob",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wctype",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wmemcpy",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wmemmove",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "wmemset",
+      "kind": "direct"
+    },
+    {
+      "module": "wcrt.dll",
+      "symbol": "write",
+      "kind": "direct"
+    }
+  ],
+  "executableSha256": "11a3720cccc0a4bc0655cf8637766a30d7b4bbced9d7073f63b343a0546fbc14",
+  "release": "https://github.com/arm/gnu-toolchain-for-windows-on-arm64/releases/tag/v2026.11.28",
+  "releaseAssetSha256": "0a6b94ba6a41fa8a8d0c5dcb612959109ef9dcfb1d9c180a5190606589959959",
+  "nativeExecution": "Pending Windows ARM64 host"
+}

@@ -442,6 +442,22 @@ execution and the full WFC target graph still need coverage.
 [ARM64 link evidence](evidence/wfc-cpp/gcc-arm64-link.json)
 and [Arm GNU toolchain release](https://github.com/arm/gnu-toolchain-for-windows-on-arm64/releases/tag/v2026.11.28).
 
+[REQ-0132](req-0132-gcc-wfc-arm64-compiler.md) links the real WFC lexer,
+parser, lowering pass and ARM64 emitter, with the relevant interpreter
+and control metadata units. The PE import audit counts 128 WCRT and 42
+kernel32 entries. The runner isolates the MinGW SDK declarations for
+Win32 gthreads and keeps WCRT's conversion types active. Run the staged
+executable and its adjacent WCRT DLL on Windows ARM64 to test execution.
+[ARM64 compiler link evidence](evidence/wfc-cpp/wfc-arm64-compiler-link.json)
+
+```sh
+python3 tools/test-gcc-wfc-arm64-compiler.py \
+  --gxx /path/to/aarch64-w64-mingw32-g++ \
+  --dlltool /path/to/aarch64-w64-mingw32-dlltool \
+  --sdk-include /path/to/aarch64-w64-mingw32/include \
+  --wfc-source ../wfc --wcrt-build output/build/arm64/Release
+```
+
 An isolated x64 GCC source assessment also compiled WFC's x64 emitter,
 project loader and CLI entry translation units. The entry unit uses
 [`_dupenv_s`](req-0111-ms-dupenv-s.md), which now passes source, static and DLL
