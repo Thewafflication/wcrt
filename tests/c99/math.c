@@ -152,7 +152,10 @@ static int check_function_families(void)
     if (!nearly_equal(cbrt(27.0), 3.0, 1e-11) ||
         hypot(3.0, 4.0) != 5.0 ||
         !nearly_equal(pow(10.0, 0.5), 3.162277660168379, 1e-11) ||
-        !nearly_equal(sqrt(2.0), 1.414213562373095, 1e-11) ||
+        pow(2.0, 6.0) != 64.0 || pow(10.0, 15.0) != 1e15 ||
+        pow(2.0, 0.5) != 1.4142135623730951 ||
+        !nearly_equal(pow(2147483647.0, 1.5), 99516432313703.8, 1e-15) ||
+        sqrt(2.0) != 1.4142135623730951 ||
         fabs(-2.0) != 2.0) return 4;
     if (!nearly_equal(erf(1.0), 0.842700792949715, 1e-11) ||
         !nearly_equal(erfc(1.0), 0.157299207050285, 1e-11) ||
@@ -283,6 +286,15 @@ static int check_errors(void)
     if (expf(100.0F) != HUGE_VALF || errno != ERANGE) return 8;
     errno = 0;
     if (expf(-200.0F) != 0.0F || errno != ERANGE) return 9;
+    errno = 0;
+    if (pow(10.0, 400.0) != HUGE_VAL || errno != ERANGE) return 10;
+    errno = 0;
+    if (!isinf(__wcrt_pow_cpp(10.0, 400.0)) || errno != ERANGE ||
+        __wcrt_pow_cpp(10.0, 15.0) != 1e15) return 11;
+    errno = 0;
+    if (!isnan(__wcrt_pow_cpp(-8.0, 0.5)) || errno != EDOM) return 12;
+    errno = 0;
+    if (!isinf(__wcrt_exp_cpp(1000.0)) || errno != ERANGE) return 13;
     return 0;
 }
 

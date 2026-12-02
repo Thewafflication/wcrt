@@ -1,0 +1,20 @@
+% TC-0125 WFC exponential and power behavior.
+\def\TCID{TC-0125}
+\def\TCTitle{GNU WFC exponential and power overflow}
+\def\TCPurpose{Verify the math behavior in REQ-0125.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0125}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-gcc-wfc-cli.py}; \texttt{tests/c99/math.c}.}
+\def\TCTestTechnique{Native BASIC execution and C math regression tests.}
+\def\TCPreconditions{GCC WFC inputs and a current WCRT package.}
+\def\TCEnvironment{x86 and x64 Windows processes.}
+\def\TCAssumptions{The GNU builds use the WCRT math adapter.}
+\def\TCInputData{BASIC exponential and power expressions, and C math vectors.}
+\def\TCInitialState{Each BASIC overflow can be observed through the error object.}
+\def\TCProcedure{Run the BASIC fixture through the interpreter and native
+compiler. Verify both WCRT math imports and run TC-0007 and TC-0035.}
+\def\TCExpectedResult{Both BASIC expressions report error 6, and the C tests
+pass the classification, range and numeric precision checks.}
+\def\TCPostConditions{The runners retain their audit and exit successfully.}
+\TCTemplate

@@ -197,6 +197,7 @@ def build_wfc(args, work, output, run, evidence, gnu):
         run([gxx, *common, *flags, *c_headers, "-c", source, "-o", obj])
         return obj
 
+    math_adapter = support_object(cpp_root / "gnu-wfc-math.cpp", cpp_flags)
     import_lib = work / "libwcrt.dll.a"
     definition = package / "wcrt.def"
     tools_used = gnu.build_import_library(gxx, target, definition, import_lib, run)
@@ -239,7 +240,7 @@ def build_wfc(args, work, output, run, evidence, gnu):
         bridge = support_object(cpp_root / "gnu-wfc-startup.cpp", cpp_flags)
         link_flags = exe_flags
         artifact = output / "wfc.exe"
-    run([gxx, "-nostdlib", *link_flags, startup, bridge, *runtime_units,
+    run([gxx, "-nostdlib", *link_flags, "-Wl,--wrap,exp,--wrap,pow", startup, bridge, math_adapter, *runtime_units,
          *component_objects, *group, *control_archives, *(f"-l{name}" for name in WINDOWS_LIBRARIES),
          "-Wl,--end-group", "-o", artifact])
     inputs.update([*tools_used, dll, definition, *archives])
@@ -259,7 +260,8 @@ def exercise_wfc(artifact, runtime, loader, lifetime, launcher, work, run, evide
         raise ValueError(f"expected an {architecture} application and WCRT DLL")
     imports = application.imports()
     wcrt_rows = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
-    required = {"snprintf", "_localtime64_s", "__p__environ", "_dupenv_s", "_wfopen"}
+    required = {"snprintf", "_localtime64_s", "__p__environ", "_dupenv_s", "_wfopen",
+                "__wcrt_exp_cpp", "__wcrt_pow_cpp"}
     allowed = {f"{name}.dll" for name in WINDOWS_LIBRARIES} | {"wcrt.dll"}
     controls = set(evidence.get("sharedControls", []))
     modules = {row["module"] for row in imports}
@@ -302,6 +304,11 @@ def exercise_wfc(artifact, runtime, loader, lifetime, launcher, work, run, evide
     source = work / "sample.bas"
     source.write_text('Attribute VB_Name = "MainModule"\nPublic Sub Main()\n'
                       '    Print CStr(6 * 7)\nEnd Sub\n', encoding="ascii")
+    overflow = work / "overflow.bas"
+    overflow.write_text('Attribute VB_Name = "MainModule"\nPublic Sub Main()\n'
+                        '    On Error Resume Next\n    Dim value As Double\n'
+                        '    value = Exp(1000)\n    Print CStr(Err.Number)\n    Err.Clear\n'
+                        '    value = 10 ^ 400\n    Print CStr(Err.Number)\nEnd Sub\n', encoding="ascii")
     environment = {"WCRT_WFC_CLI_PROBE": "wcrt-env-fixture"}
     version = run([*program, "--version"]).stdout.rstrip()
     if not re.fullmatch(r"wfc \d+\.\d+\.\d+.*", version):
@@ -312,6 +319,8 @@ def exercise_wfc(artifact, runtime, loader, lifetime, launcher, work, run, evide
         (["--eval", 'Print Environ$("WCRT_WFC_CLI_PROBE")'], "wcrt-env-fixture"),
         (["run", source, "--interpret"], "42"),
         (["run", source], "42"),
+        (["run", overflow, "--interpret"], "6\n6"),
+        (["run", overflow], "6\n6"),
     ]
     for arguments, expected in cases:
         result = run([*program, *arguments], env=environment)

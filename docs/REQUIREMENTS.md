@@ -180,6 +180,8 @@ conforms to POSIX.1-2017.
 | [REQ-0119](req-0119-gcc-wfc-dynamic-package.md) | [TC-0119](tc-0119-gcc-wfc-dynamic-package.tex) | WFC launcher and packager | GCC WFC dynamic executable | Adjacent runtime discovery, preserved imports and native BASIC payload execution |
 | [REQ-0120](req-0120-gcc-wfc-components.md) | [TC-0120](tc-0120-gcc-wfc-components.tex) | Shared WFC components | GCC controls, ADODB and VB runtime | PE imports and export ordinals, COM class activation and ADODB type library |
 | [REQ-0122](req-0122-gcc-wfc-shared-distribution.md) | [TC-0122](tc-0122-gcc-wfc-shared-distribution.tex) | WFC shared-control distribution | GCC CLI and runtime DLL | Shared import closure and native package bundling |
+| [REQ-0125](req-0125-gcc-wfc-math.md) | [TC-0125](tc-0125-gcc-wfc-math.tex) | WFC exponential and power | GCC CLI and runtime DLL | BASIC overflow and numeric precision with WCRT |
+| [REQ-0126](req-0126-wfc-win2000-repin.md) | [TC-0126](tc-0126-wfc-win2000-repin.tex) | WFC Windows 2000 runtime | TinyCC x86 static executable | Relink, legacy imports, and native BASIC parity |
 
 ## Shared acceptance gates
 

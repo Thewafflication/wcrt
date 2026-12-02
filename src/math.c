@@ -565,7 +565,7 @@ long double frexpl(long double value, int *exponent)
     return (long double)frexp((double)value, exponent);
 }
 
-static double wcrt_scalbn_core(double value, long exponent)
+static double wcrt_scale_with_limit(double value, long exponent, double overflow)
 {
     double result = value;
     double factor;
@@ -575,7 +575,7 @@ static double wcrt_scalbn_core(double value, long exponent)
     if (!wcrt_is_finite(value) || value == 0.0) return value;
     if (exponent > 4096L) {
         errno = ERANGE;
-        return copysign(HUGE_VAL, value);
+        return copysign(overflow, value);
     }
     if (exponent < -4096L) {
         errno = ERANGE;
@@ -586,7 +586,7 @@ static double wcrt_scalbn_core(double value, long exponent)
         exponent -= 512L;
         if (wcrt_is_infinite(result)) {
             errno = ERANGE;
-            return copysign(HUGE_VAL, value);
+            return copysign(overflow, value);
         }
     }
     while (exponent < -512L) {
@@ -603,10 +603,15 @@ static double wcrt_scalbn_core(double value, long exponent)
     result_class = __wcrt_fpclassify(result);
     if (result_class == FP_INFINITE) {
         errno = ERANGE;
-        return copysign(HUGE_VAL, value);
+        return copysign(overflow, value);
     }
     if (result_class == FP_SUBNORMAL || result_class == FP_ZERO) errno = ERANGE;
     return result;
+}
+
+static double wcrt_scalbn_core(double value, long exponent)
+{
+    return wcrt_scale_with_limit(value, exponent, HUGE_VAL);
 }
 
 double ldexp(double value, int exponent)
@@ -770,9 +775,13 @@ double atan2(double y, double x)
 
 double sqrt(double value)
 {
-    double estimate;
+    union wcrt_double_shape normalized;
+    unsigned long long significand;
+    unsigned long long remainder = 0;
+    unsigned long long root = 0;
     int exponent;
     int index;
+    int rounding;
 
     if (wcrt_is_nan(value) || value == 0.0 || value == wcrt_infinity())
         return value;
@@ -780,12 +789,30 @@ double sqrt(double value)
         errno = EDOM;
         return 0.0;
     }
-    (void)frexp(value, &exponent);
-    estimate = wcrt_scalbn_core(1.0, (long)(exponent / 2));
-    if (estimate == 0.0) estimate = 1.0;
-    for (index = 0; index < 16; ++index)
-        estimate = 0.5 * (estimate + value / estimate);
-    return estimate;
+    normalized.value = frexp(value, &exponent);
+    significand = (normalized.bits & 0x000fffffffffffffULL) | (1ULL << 52);
+    --exponent;
+    if (exponent % 2 != 0) {
+        significand <<= 1;
+        --exponent;
+    }
+    /* Find the integer square root of significand * 2^52 using bit pairs.
+     * The partial root and remainder fit in 64 bits.
+     */
+    for (index = 52; index >= 0; --index) {
+        unsigned long long pair = index >= 26 ? (significand >> (2 * (index - 26))) & 3ULL : 0ULL;
+        unsigned long long trial = (root << 2) | 1ULL;
+        remainder = (remainder << 2) | pair;
+        root <<= 1;
+        if (remainder >= trial) {
+            remainder -= trial;
+            ++root;
+        }
+    }
+    rounding = fegetround();
+    if ((rounding == FE_UPWARD && remainder != 0) ||
+        (rounding == FE_TONEAREST && remainder > root)) ++root;
+    return wcrt_scalbn_core((double)root, exponent / 2 - 52L);
 }
 
 double asin(double value)
@@ -811,7 +838,7 @@ double acos(double value)
     return WCRT_HALF_PI - asin(value);
 }
 
-double exp(double value)
+static double wcrt_exp_with_limit(double value, double overflow)
 {
     /* The leading part has enough trailing zero bits to multiply exactly
      * by any exponent used below. The smaller part restores the remainder.
@@ -830,7 +857,7 @@ double exp(double value)
     if (value == -wcrt_infinity()) return 0.0;
     if (value > 709.782712893384) {
         errno = ERANGE;
-        return HUGE_VAL;
+        return overflow;
     }
     if (value < -745.1332191019411) {
         errno = ERANGE;
@@ -844,7 +871,18 @@ double exp(double value)
         series = (1.0 + reduced * series) / index;
     }
     /* Add the leading one after combining the small terms of the series. */
-    return wcrt_scalbn_core(1.0 + (high + (reduced * reduced * series - low)), (long)power);
+    return wcrt_scale_with_limit(1.0 + (high + (reduced * reduced * series - low)),
+        (long)power, overflow);
+}
+
+double exp(double value)
+{
+    return wcrt_exp_with_limit(value, HUGE_VAL);
+}
+
+double __wcrt_exp_cpp(double value)
+{
+    return wcrt_exp_with_limit(value, wcrt_infinity());
 }
 
 double exp2(double value)
@@ -927,11 +965,38 @@ double log1p(double value)
     return sum;
 }
 
-double pow(double base, double power)
+static double wcrt_small_half_power(double base, int twice_power, double overflow)
+{
+    int scale;
+    double factor = frexp(base, &scale);
+    double product = 1.0;
+    unsigned int magnitude = (unsigned int)(twice_power < 0 ? -twice_power : twice_power);
+    unsigned int remaining = magnitude / 2;
+    long shift = (long)scale * (long)remaining;
+    if (magnitude & 1U) {
+        int odd_scale = scale % 2 != 0;
+        product = sqrt(odd_scale ? factor * 2.0 : factor);
+        shift += (scale - odd_scale) / 2;
+    }
+    while (remaining != 0) {
+        if (remaining & 1U) product *= factor;
+        remaining >>= 1;
+        factor *= factor;
+    }
+    if (twice_power < 0) {
+        product = 1.0 / product;
+        shift = -shift;
+    }
+    return wcrt_scale_with_limit(product, shift, overflow);
+}
+
+static double wcrt_power(double base, double power, int cpp_range)
 {
     double integral;
     double result;
-    int negative_result = 0;
+    double overflow = cpp_range ? wcrt_infinity() : HUGE_VAL;
+    int integer_power;
+    int negative_result;
 
     if (power == 0.0 || base == 1.0) return 1.0;
     if (wcrt_is_nan(base) || wcrt_is_nan(power)) return base + power;
@@ -941,27 +1006,51 @@ double pow(double base, double power)
         if ((magnitude > 1.0) == (power > 0.0)) return wcrt_infinity();
         return 0.0;
     }
+    integer_power = modf(power, &integral) == 0.0;
+    negative_result = __wcrt_signbit(base) && integer_power && fmod(fabs(integral), 2.0) == 1.0;
     if (base == 0.0) {
         if (power < 0.0) {
-            errno = EDOM;
-            return copysign(HUGE_VAL,
-                __wcrt_signbit(base) && fmod(fabs(power), 2.0) == 1.0 ?
-                -1.0 : 1.0);
+            errno = cpp_range ? ERANGE : EDOM;
+            return negative_result ? -overflow : overflow;
         }
-        return copysign(0.0,
-            __wcrt_signbit(base) && fmod(fabs(power), 2.0) == 1.0 ?
-            -1.0 : 1.0);
+        return negative_result ? -0.0 : 0.0;
+    }
+    if (wcrt_is_infinite(base) && (cpp_range || base > 0.0 || integer_power)) {
+        result = power < 0.0 ? 0.0 : wcrt_infinity();
+        return negative_result ? -result : result;
     }
     if (base < 0.0) {
-        if (modf(power, &integral) != 0.0) {
+        if (!integer_power) {
             errno = EDOM;
-            return 0.0;
+            return cpp_range ? wcrt_quiet_nan() : 0.0;
         }
-        negative_result = fmod(fabs(integral), 2.0) == 1.0;
         base = -base;
     }
-    result = exp(power * log(base));
+    if (power == 0.5 || power == -0.5) {
+        result = sqrt(base);
+        if (power < 0.0) result = 1.0 / result;
+    } else if (power >= -32.0 && power <= 32.0 && modf(power * 2.0, &integral) == 0.0) {
+        result = wcrt_small_half_power(base, (int)integral, overflow);
+    } else {
+        const double exponent = power * log(base);
+        if (exponent == wcrt_infinity()) {
+            errno = ERANGE;
+            result = overflow;
+        } else {
+            result = wcrt_exp_with_limit(exponent, overflow);
+        }
+    }
     return negative_result ? -result : result;
+}
+
+double pow(double base, double power)
+{
+    return wcrt_power(base, power, 0);
+}
+
+double __wcrt_pow_cpp(double base, double power)
+{
+    return wcrt_power(base, power, 1);
 }
 
 double sinh(double value)

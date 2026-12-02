@@ -1,0 +1,102 @@
+{
+  "status": "RuntimePass",
+  "variants": {
+    "x86": {
+      "target": "cli",
+      "compiler": "i686-w64-mingw32-g++ (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+      "tests": [
+        {
+          "arguments": [
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x86-cli\\wfc.exe",
+            "run",
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x86-cli\\assessment-1l_3eans\\overflow.bas",
+            "--interpret"
+          ],
+          "cwd": "<WCRT>\\output\\gcc-wfc-modern-math\\x86-cli\\assessment-1l_3eans",
+          "exitCode": 0,
+          "stdout": "6\n6\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x86-cli\\wfc.exe",
+            "run",
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x86-cli\\assessment-1l_3eans\\overflow.bas"
+          ],
+          "cwd": "<WCRT>\\output\\gcc-wfc-modern-math\\x86-cli\\assessment-1l_3eans",
+          "exitCode": 0,
+          "stdout": "6\n6\n",
+          "stderr": ""
+        }
+      ],
+      "runtimeImports": [
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_exp_cpp",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_pow_cpp",
+          "kind": "direct"
+        }
+      ],
+      "artifactSha256": "ce7146a56cef637e2a660ef7c8089bf83c819209fffeef2d895f71d60154f657",
+      "inputWcrt": {
+        "path": "<WCRT>\\output\\wcrt-wfc-modern-math\\x86\\Release\\wcrt.dll",
+        "sha256": "bcdb6190ab5f5c19cac4ae6b1c08d7e527e1bebe2781fd31cf917acab6d5e1ed"
+      }
+    },
+    "x64": {
+      "target": "runtime",
+      "compiler": "g++.exe (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+      "tests": [
+        {
+          "arguments": [
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\wfc-dll-client.exe",
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\wfcrt.dll",
+            "run",
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\assessment-f0_rq35h\\overflow.bas",
+            "--interpret"
+          ],
+          "cwd": "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\assessment-f0_rq35h",
+          "exitCode": 0,
+          "stdout": "6\n6\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\wfc-dll-client.exe",
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\wfcrt.dll",
+            "run",
+            "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\assessment-f0_rq35h\\overflow.bas"
+          ],
+          "cwd": "<WCRT>\\output\\gcc-wfc-modern-math\\x64-runtime\\assessment-f0_rq35h",
+          "exitCode": 0,
+          "stdout": "6\n6\n",
+          "stderr": ""
+        }
+      ],
+      "runtimeImports": [
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_exp_cpp",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_pow_cpp",
+          "kind": "direct"
+        }
+      ],
+      "artifactSha256": "98e366eaffc7dc50361dc7685689764d15fe311ea51b60f22535ff3cb61761ff",
+      "inputWcrt": {
+        "path": "<WCRT>\\output\\wcrt-wfc-modern-math\\x64\\Release\\wcrt.dll",
+        "sha256": "372d186c3b219598f4c1b9694b79ae7fef22a9e6677189bdc6b15a1ec0d50ec7"
+      }
+    }
+  },
+  "sqrtComparisonsWithUcrt": 50006
+}

@@ -324,7 +324,7 @@ Reproduce the executable and import audit with the matching source roots:
 python tools/test-gcc-wfc-cli.py `
   --gxx output/toolchains/w64devkit-2.11.0/w64devkit/bin/g++.exe `
   --wfc-source ../wfc `
-  --wcrt-build output/wcrt-wfc-envvec-x64/x64/Release `
+  --wcrt-build output/build/x64/Release `
   --winpthreads-source <mingw-w64-source>/mingw-w64-libraries/winpthreads `
   --libstdcxx-source <gcc-source>/libstdc++-v3
 ```
@@ -413,6 +413,22 @@ the CLI test selection, configure the WFC test tree with
 WCRT and controls beside the configured CLI path, and run CTest with
 `-R '^TC-MP000[12]-.*cli$'`.
 
+## Numeric behavior and Windows 2000 relink
+
+[REQ-0125](req-0125-gcc-wfc-math.md) qualifies the GNU math adapter.
+The x86 CLI and x64 runtime DLL reported BASIC error 6 for exponential and
+power overflow through both execution modes. Native x86 and x64 C89 and
+C99 math tests passed. The binary64 square root matched the installed
+UCRT in 50,006 comparisons. [Math evidence](evidence/wfc-cpp/wfc-math-overflow.json)
+
+[REQ-0126](req-0126-wfc-win2000-repin.md) relinks the actual x86
+`wfcw2k.exe` with the current WCRT archive. On the current Windows host,
+34 supported legacy programs matched native WFC output, error output, and
+exit status. WFC refused 21 unsupported programs and passed the default and
+explicit target checks. The 52 imports all fit the union of the existing
+Windows 2000 WFC and WCRT policies. WFC's own list needs the 24 additions
+recorded in the evidence when it repins WCRT. [Legacy evidence](evidence/wfc-cpp/wfc-win2000-repin.json)
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -482,10 +498,7 @@ including signaling NaNs and signed zero. ARM64 passed compile and link.
   `_wchdir`, `_wgetcwd`, `_wopen`, `_wstat64`, `_wchmod`, `_wutime64`
   and the GNU wide directory enumeration functions.
   Native x86 and x64 source and packaged consumers
-  pass with Unicode fixtures. WCRT's x86 DLL import audit passes. A separate
-  link of WFC's legacy static executable against the new archive adds
-  `CreateFileW` to the prior WCRT kernel32 import set. WFC's pinned allowlist
-  already differs from that prior set, so repinning needs a WFC audit update.
+  pass with Unicode fixtures. WCRT's x86 DLL import audit passes.
   A full libstdc++ build against WCRT and confirmation across WFC translation
   units remain open.
 - Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built

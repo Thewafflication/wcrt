@@ -73,6 +73,11 @@ double fabs(double value);
 double floor(double value);
 double fmod(double numerator, double denominator);
 
+/** @brief Returns C++ exponential results with infinity on overflow. */
+double __wcrt_exp_cpp(double value);
+/** @brief Returns C++ power results with infinity on overflow. */
+double __wcrt_pow_cpp(double base, double power);
+
 /** @brief Microsoft floating-point classification and sign helpers. */
 short __cdecl _dclass(double value);
 short __cdecl _fdclass(float value);

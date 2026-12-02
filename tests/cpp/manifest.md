@@ -14,6 +14,8 @@
 | REQ-0119 | [TC-0119](../../docs/tc-0119-gcc-wfc-dynamic-package.tex) | `../../tools/test-gcc-wfc-cli.py --runtime-dll --package-with` | Actual WFC launcher, dynamic packaging, import identity and native BASIC execution |
 | REQ-0120 | [TC-0120](../../docs/tc-0120-gcc-wfc-components.tex) | `../../tools/test-gcc-wfc-components.py` | Four shared controls, ADODB and VB runtime exports, class activation, and type library |
 | REQ-0122 | [TC-0122](../../docs/tc-0122-gcc-wfc-shared-distribution.tex) | `../../tools/test-gcc-wfc-cli.py --control-directory` | Shared controls in the CLI, runtime DLL, and native dynamic package |
+| REQ-0125 | [TC-0125](../../docs/tc-0125-gcc-wfc-math.tex) | `../../tools/test-gcc-wfc-cli.py` | WFC exponential and power overflow in the interpreter and native compiler |
+| REQ-0126 | [TC-0126](../../docs/tc-0126-wfc-win2000-repin.tex) | `../../tools/test-wfc-win2000-repin.ps1` | Native legacy fixtures and the Windows 2000 import policy delta |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

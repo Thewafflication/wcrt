@@ -135,3 +135,8 @@ binary64 vectors in `tests/c99/data/fma-vectors.json`. These pass on local x86
 and x64 and compile/link on ARM64. Exact-revision native ARM64 and independent
 review remain required; older GitHub Actions run `31463268579` does not prove
 the T6 correction.
+
+The WFC qualification uses split-constant range reduction for `exp` and
+integer bit pairs for `sqrt`. The `pow` core handles small integer and
+half-integer powers before scaling the result. The GNU WFC adapter selects
+the C++ range behavior required by [REQ-0125](req-0125-gcc-wfc-math.md).

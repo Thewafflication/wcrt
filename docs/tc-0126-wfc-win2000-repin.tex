@@ -1,0 +1,21 @@
+% TC-0126 WFC Windows 2000 relink with WCRT.
+\def\TCID{TC-0126}
+\def\TCTitle{WFC legacy x86 runtime and import baseline}
+\def\TCPurpose{Verify the relink, import policy, and fixtures in REQ-0126.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0126}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-wfc-win2000-repin.ps1}.}
+\def\TCTestTechnique{PE import audit and native execution on the test host.}
+\def\TCPreconditions{An x86 TinyCC compiler, an x86 WCRT package, a GNU WFC
+CLI, and the matching WFC source checkout.}
+\def\TCEnvironment{An x86 Windows process on the current Windows test host.}
+\def\TCAssumptions{The WFC checkout supplies its pinned legacy test scripts.}
+\def\TCInputData{WFC BASIC native fixtures and the WFC and WCRT policy files.}
+\def\TCInitialState{A new staging directory holds the current WCRT and x86 driver.}
+\def\TCProcedure{Relink the legacy executable, check PE imports against both
+policies, and run the program, fallback, and refusal fixtures.}
+\def\TCExpectedResult{Every import fits the combined policy. Supported
+programs match native WFC. Fallback and explicit refusals succeed.}
+\def\TCPostConditions{The runner records the binary hash and the policy delta.}
+\TCTemplate
