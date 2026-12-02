@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <errno.h>
 #include <wcrt/restrict.h>
+#include <wcrt/ms_path.h>
 #include <wcrt/ms_types.h>
 
 #define EXIT_SUCCESS 0

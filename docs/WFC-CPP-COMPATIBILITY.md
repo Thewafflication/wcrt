@@ -398,6 +398,12 @@ by the WFC Windows UI. Native x86 and x64 source, static and DLL tests pass.
 [REQ-0115](req-0115-ms-narrow-environment.md) supplies the narrow process
 environment vector used by `Environ(n)`. Native x86 and x64 tests cover the
 vector's encoding, simultaneous first reads and separation from live lookups.
+[REQ-0121](req-0121-ms-wide-path-components.md) supplies Microsoft's bounded
+wide path construction and splitting imports from the WFC Debug inventory.
+Native x86 and x64 tests cover source, static and DLL consumers. The x64
+comparison with the installed UCRT matched the return codes and outputs of
+4,500 construction calls and 3,600 splitting calls. WCRT honors a declared
+zero capacity when rejecting an invalid split output.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

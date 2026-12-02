@@ -1,0 +1,21 @@
+% TC-0121 Bounded UTF-16 path construction and splitting.
+\def\TCID{TC-0121}
+\def\TCTitle{Microsoft bounded UTF-16 path component helpers}
+\def\TCPurpose{Verify the exported functions in REQ-0121.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0121}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/wide-path-components.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{Each supplied buffer has the stated capacity in code units.}
+\def\TCInputData{Relative paths, mixed slashes, a device prefix, UTF-16
+surrogates and small or omitted buffers.}
+\def\TCInitialState{Caller-owned buffers with sentinels at capacity boundaries.}
+\def\TCProcedure{Build and split paths and exercise invalid calls and short
+buffers. Check the components, error values and buffer boundaries.}
+\def\TCExpectedResult{Paths and components use the expected UTF-16 code units,
+and the helpers report errors without writing past the stated capacity.}
+\def\TCPostConditions{The caller exits with status zero.}
+\TCTemplate

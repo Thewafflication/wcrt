@@ -39,6 +39,7 @@
 | REQ-0078 | [TC-0078](../../docs/tc-0078-ms-integer64.tex) | `presence/integer64.c`, `integer64.c` | Microsoft 64-bit conversions, exact radix vectors, limits, boundaries, stopping pointers and errors; VC6 qualification Unknown |
 | REQ-0077 | [TC-0077](../../docs/tc-0077-ms-i64-format.tex) | `presence/i64-format.c`, `i64-format.c` | I64 integer output/input, boundaries, varargs, counts, suppression, stream retention; genuine VC6 qualification Unknown |
 | REQ-0076 | [TC-0076](../../docs/tc-0076-ms-path-components.tex) | `presence/path-components.c`, `path-components.c` | Path constants, construction, splitting, optional components, boundaries and errors; genuine VC6 qualification Unknown |
+| REQ-0121 | [TC-0121](../../docs/tc-0121-ms-wide-path-components.tex) | `wide-path-components.c` | Bounded UTF-16 components, optional outputs, and capacities |
 | REQ-0020 | [TC-0020](../../docs/tc-0020-ms-stdio-bounded-format.tex) | `presence/stdio.c`, `stdio.c` | Legacy bounds, termination, null-buffer queries, and return values |
 | REQ-0043 | [TC-0043](../../docs/tc-0043-ms-io-header.tex) | `presence/io.c` | Header presence, repeatability, isolation, and controlled surface |
 | REQ-0044 | [TC-0044](../../docs/tc-0044-ms-fileno.tex) | `presence/fileno.c`, `fileno.c`, POSIX presence/absence fixtures | Declarations, descriptor and native-handle mapping, stream-state preservation, errors, isolation, and logger compatibility |

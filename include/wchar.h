@@ -6,6 +6,8 @@
 #ifndef WCRT_WCHAR_H
 #define WCRT_WCHAR_H
 
+#include <wcrt/ms_path.h>
+
 #if !defined(WCRT_C89) && \
     ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
      (defined(__cplusplus) && __cplusplus >= 201103L))
