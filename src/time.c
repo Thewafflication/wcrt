@@ -128,6 +128,11 @@ time_t time(time_t *destination)
     return value;
 }
 
+wcrt_ms_int64 __cdecl _time64(wcrt_ms_int64 *destination)
+{
+    return time(destination);
+}
+
 struct tm *gmtime(const time_t *timer)
 {
     if (timer == NULL) {

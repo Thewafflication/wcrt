@@ -46,6 +46,8 @@ __declspec(dllimport) extern int _fmode;
 #else
 extern int _fmode;
 #endif
+/** @brief Sets the default byte translation for future opens. */
+errno_t __cdecl _set_fmode(int mode);
 
 double atof(const char *string);
 int atoi(const char *string);
@@ -87,7 +89,11 @@ void *realloc(void *memory, size_t size);
 void abort(void);
 int atexit(void (*function)(void));
 void exit(int status);
+/** @brief Terminates immediately with the supplied process status. */
+void __cdecl _exit(int status);
 char *getenv(const char *name);
+/** @brief Rotates a 32-bit value to the left. */
+unsigned int __cdecl _rotl(unsigned int value, int count);
 /** @brief Copies a process environment value into storage owned by the caller. */
 errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name);
 /** @brief Returns the address of the CRT's narrow environment vector. */

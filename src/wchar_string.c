@@ -130,6 +130,11 @@ errno_t __cdecl wcsncpy_s(wchar_t *destination, size_t capacity,
     return 0;
 }
 
+errno_t __cdecl wcscpy_s(wchar_t *destination, size_t capacity, const wchar_t *source)
+{
+    return wcsncpy_s(destination, capacity, source, capacity);
+}
+
 int wcscoll(const wchar_t *left, const wchar_t *right)
 {
     return wcscmp(left, right);

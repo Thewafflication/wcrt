@@ -10,6 +10,7 @@
 | REQ-0112 | [TC-0112](../../docs/tc-0112-ms-localtime-s.tex) | `localtime-s.c` | Caller-owned calendar fields, 32-bit and 64-bit inputs, range checks and preservation of legacy shared storage |
 | REQ-0114 | [TC-0114](../../docs/tc-0114-ms-wide-string-compat.tex) | `wide-string-compat.c` | UTF-16 comparisons, length limits, array bounds, truncation and error handling |
 | REQ-0115 | [TC-0115](../../docs/tc-0115-ms-narrow-environment.tex) | `narrow-environment.c` | Concurrent first reads, ANSI encoding, filtered enumeration, snapshot lifetime and pointer lvalue |
+| REQ-0118 | [TC-0118](../../docs/tc-0118-ms-wfc-crt-helpers.tex) | `startup-compat.c` | 64-bit time, immediate exit, rotation, file mode and bounded wide copy |
 | REQ-0103 | [TC-0103](../../docs/tc-0103-ms-sentinel-copy.tex) | `presence/sentinel-copy.c`, `sentinel-copy.c`, `sentinel-copy-main.c` | All byte values, bounded stops, converted sentinels, guards and return pointers |
 | REQ-0095 | [TC-0095](../../docs/tc-0095-vc6-calendar-time32.tex) | `presence/calendar-time32.c`, `calendar-time32.c`, `vc6-calendar-time32.c`, `calendar-clock-errors.c` | Narrow calendar source ABI, guards/bounds, normalization/static storage and deterministic epoch/current-time providers |
 | REQ-0096 | [TC-0096](../../docs/tc-0096-vc6-find32.tex) | `presence/find32.c`, `find32.c`, `find32-errors.c`, `vc6-find32.c` | Narrow records/source selection, native searches, overflow, guards and handle cleanup |

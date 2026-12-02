@@ -1,0 +1,21 @@
+% TC-0118 Microsoft CRT helper entry points used by WFC.
+\def\TCID{TC-0118}
+\def\TCTitle{WFC CRT helper ABI and behavior}
+\def\TCPurpose{Verify the Microsoft helper imports in REQ-0118.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0118}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/startup-compat.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{The process owns its default file mode and exit callbacks.}
+\def\TCInputData{Rotations at the word boundary, a bounded wide string, and
+valid and invalid translation modes.}
+\def\TCInitialState{A guarded destination and a controlled errno value.}
+\def\TCProcedure{Check the clock, rotate, set modes, copy a wide string, and
+register an exit callback before terminating immediately.}
+\def\TCExpectedResult{The helper operations return the expected data and
+errors. Immediate termination skips the callback and reports success.}
+\def\TCPostConditions{The caller exits with status zero.}
+\TCTemplate

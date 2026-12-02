@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0118', 'REQ-0118', 'Microsoft compatibility', 'WFC CRT startup and utility helpers',
+        'tests\mscompat\run-tc-0118.ps1'),
     @('TC-0115', 'REQ-0115', 'Microsoft compatibility', 'Narrow process environment vector',
         'tests\mscompat\run-tc-0115.ps1'),
     @('TC-0114', 'REQ-0114', 'Microsoft compatibility', 'Bounded wide-string operations',

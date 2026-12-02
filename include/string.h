@@ -39,6 +39,8 @@ size_t __cdecl wcsnlen(const wchar_t *source, size_t capacity);
 /** @brief Copies a bounded UTF-16 prefix and appends a terminator. */
 errno_t __cdecl wcsncpy_s(wchar_t *destination, size_t capacity,
     const wchar_t *source, size_t count);
+/** @brief Copies a complete UTF-16 string into a bounded destination. */
+errno_t __cdecl wcscpy_s(wchar_t *destination, size_t capacity, const wchar_t *source);
 
 void *memcpy(void *WCRT_RESTRICT destination,
     const void *WCRT_RESTRICT source, size_t count);
@@ -110,6 +112,12 @@ errno_t strcat_s(char *destination, rsize_t destination_size,
 }
 
 extern "C++" {
+template <size_t Capacity>
+inline errno_t wcscpy_s(wchar_t (&destination)[Capacity], const wchar_t *source)
+{
+    return wcscpy_s(destination, Capacity, source);
+}
+
 template <size_t Capacity>
 inline errno_t wcsncpy_s(wchar_t (&destination)[Capacity], const wchar_t *source,
     size_t count)

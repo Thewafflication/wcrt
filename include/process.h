@@ -23,6 +23,9 @@ typedef unsigned int (__stdcall *wcrt_thread_entry_t)(void *argument);
 extern "C" {
 #endif
 
+/** @brief Terminates immediately with the supplied process status. */
+void __cdecl _exit(int status);
+
 #if defined(WCRT_DLL)
 __declspec(dllimport)
 #endif

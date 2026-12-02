@@ -783,6 +783,17 @@ void abort(void)
     __wcrt_process_exit(3);
 }
 
+void __cdecl _exit(int status)
+{
+    __wcrt_process_exit((unsigned int)status);
+}
+
+unsigned int __cdecl _rotl(unsigned int value, int count)
+{
+    unsigned int distance = (unsigned int)count & 31U;
+    return (value << distance) | (value >> ((0U - distance) & 31U));
+}
+
 char *getenv(const char *name)
 {
     return __wcrt_process_getenv(name);
