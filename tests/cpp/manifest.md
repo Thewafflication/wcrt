@@ -9,7 +9,7 @@
 | REQ-0108 | [TC-0108](../../docs/tc-0108-gcc-cpp-thread-probe.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --winpthreads-source` | x64 GNU threads with source-built Winpthreads, mutex and condition variable, TLS, join and pthread exit |
 | REQ-0110 | [TC-0110](../../docs/tc-0110-gcc-cpp-file-streams.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --libstdcxx-source` | x64 GNU C++ regex, console and binary file streams with a supplementary Unicode path |
 | REQ-0113 | [TC-0113](../../docs/tc-0113-gcc-wfc-frontend.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --wfc-source` | Actual WFC lexer and parser use the calendar and exact decimal formatter in WCRT |
-| REQ-0116 | [TC-0116](../../docs/tc-0116-gcc-wfc-cli.tex) | `../../tools/test-gcc-wfc-cli.py` | x64 WFC CLI and static dependencies, WCRT import audit, startup, interpreter and native runtime |
+| REQ-0116 | [TC-0116](../../docs/tc-0116-gcc-wfc-cli.tex) | `../../tools/test-gcc-wfc-cli.py` | x86 and x64 WFC CLI and static dependencies, WCRT import audit, startup, interpreter and native runtime |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

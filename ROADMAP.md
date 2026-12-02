@@ -26,7 +26,7 @@ require completion of MS0--MS6 or advance the ISO C11 milestone.
 The [WFC compatibility work plan](docs/WFC-CPP-COMPATIBILITY.md) records the
 initial binary import matrix, toolchain findings, and implementation order.
 The controlled inventory spans x86, x64, and ARM64 Debug and Release builds.
-The x64 GCC WFC command-line executable builds and runs with WCRT. The full
+The x86 and x64 GCC WFC command-line executables build and run with WCRT. The full
 distribution and compatibility gates remain open.
 
 - [ ] Inventory every import required by WFC and its C++ library dependencies,

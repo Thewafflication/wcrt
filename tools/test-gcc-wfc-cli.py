@@ -1,4 +1,4 @@
-"""Build and exercise the x64 WFC command-line target with GCC and WCRT."""
+"""Build and exercise the WFC command-line target with GCC and WCRT."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -56,8 +56,12 @@ def cli_sources(entries, plan, run):
 def build_cli(args, work, output, run, evidence, gnu):
     gxx = args.gxx
     package = args.wcrt_build
-    if run([gxx, "-dumpmachine"]).stdout.strip() != "x86_64-w64-mingw32":
-        raise ValueError("the CLI assessment requires x86_64-w64-mingw32 GCC")
+    target = run([gxx, "-dumpmachine"]).stdout.strip()
+    if target not in gnu.ARCHITECTURES:
+        raise ValueError("the CLI assessment requires x86 or x64 Windows GCC")
+    architecture = gnu.ARCHITECTURES[target]
+    evidence["scope"] = f"{architecture} GNU WFC CLI with WCRT"
+    evidence["architecture"] = architecture
     builtins = Path(run([gxx, "-print-file-name=include"]).stdout.strip()).resolve(strict=True)
     cpp = builtins / "c++"
     sdk = gxx.parent.parent / "include"
@@ -67,9 +71,12 @@ def build_cli(args, work, output, run, evidence, gnu):
     evidence["wfcRevision"] = run(["git", "-C", args.wfc_source, "rev-parse", "HEAD"]).stdout.strip()
     evidence["wfcSubmodules"] = run(["git", "-C", args.wfc_source, "submodule", "status"]).stdout.splitlines()
     plan = work / "cmake"
+    gcc = gnu.target_tool(gxx, target, "gcc")
+    windres = gnu.target_tool(gxx, target, "windres")
     run(["cmake", "-S", args.wfc_source, "-B", plan, "-G", "Ninja",
          "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
-         "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF", f"-DCMAKE_CXX_COMPILER={gxx}",
+         "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF", f"-DCMAKE_CXX_COMPILER={gxx.as_posix()}",
+         f"-DCMAKE_C_COMPILER={gcc.as_posix()}", f"-DCMAKE_RC_COMPILER={windres.as_posix()}",
          "-DWFC_BUILD_TESTS=OFF", "-DWFC_OCX_SHARED=OFF"])
     database = plan / "compile_commands.json"
     database_bytes = database.read_text(encoding="utf-8")
@@ -78,12 +85,12 @@ def build_cli(args, work, output, run, evidence, gnu):
     support = work / "support"
     support.mkdir()
     thread_archive, thread_headers = gnu.build_winpthreads(
-        args.winpthreads_source, include, support, gxx, run, evidence)
+        args.winpthreads_source, include, support, gxx, target, run, evidence)
     common = ["-mlong-double-64", "-fno-builtin", "-DWCRT_DLL=1", "-DWCRT_GNU_CPP=1",
               "-DWCRT_POSIX=1", "-D_MODE_T_=1", "-nostdinc"]
     c_headers = ["-isystem", include, "-isystem", builtins]
     cpp_headers = []
-    for directory in (cpp, cpp / "x86_64-w64-mingw32", cpp / "backward", thread_headers):
+    for directory in (cpp, gnu.cpp_target_headers(cpp, target), cpp / "backward", thread_headers):
         cpp_headers += ["-isystem", directory]
     cpp_flags = ["-std=c++20", "-nostdinc++", *cpp_headers, *gnu.file_abi_flags()]
     runtime_units = gnu.build_file_support(args.libstdcxx_source, support,
@@ -94,7 +101,7 @@ def build_cli(args, work, output, run, evidence, gnu):
         obj = work / Path(entry["output"]).relative_to(plan)
         obj.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix == ".rc":
-            run([gxx.with_name("windres.exe"), "--input", source, "--output", obj, "--output-format=coff"],
+            run([windres, "--input", source, "--output", obj, "--output-format=coff"],
                 cwd=plan)
             return obj, set()
         base, separator, suffix = entry["command"].rpartition(" -o ")
@@ -102,6 +109,9 @@ def build_cli(args, work, output, run, evidence, gnu):
             raise ValueError(f"unrecognized CMake compilation command for {source}")
         flags = ["-O0", "-ffunction-sections", "-fdata-sections", "-D_WINT_T=1",
                  "-idirafter", sdk, "-include", "stdint.h", "-H", "-Wno-error"]
+        if architecture == "x86":
+            # The x86 compiler defaults to XP, but WFC uses Windows 10 DPI APIs.
+            flags.append("-D_WIN32_WINNT=0x0a00")
         if source.suffix == ".cpp":
             flags += [*cpp_flags, "-include", "wchar.h"]
             if source.name == "com_automation.cpp":
@@ -133,19 +143,19 @@ def build_cli(args, work, output, run, evidence, gnu):
          "-c", startup_c, "-o", startup])
     run([gxx, *common, *cpp_flags, *c_headers, "-c", startup_cpp, "-o", bridge])
     import_lib = work / "libwcrt.dll.a"
-    dlltool = gxx.with_name("dlltool.exe")
     dll = package / "wcrt.dll"
     definition = package / "wcrt.def"
-    run([dlltool, "-m", "i386:x86-64", "-d", definition, "-D", "wcrt.dll", "-l", import_lib])
+    tools_used = gnu.build_import_library(gxx, target, definition, import_lib, run)
     archives = [Path(run([gxx, f"-print-file-name={name}"]).stdout.strip()).resolve(strict=True)
                 for name in ("libstdc++.a", "libsupc++.a", "libgcc.a", "libmingw32.a",
                              "libmingwex.a", "libssp.a", "libssp_nonshared.a")]
     exe = output / "wfc.exe"
-    run([gxx, "-nostdlib", "-Wl,--entry,_start,--subsystem,console,--gc-sections", startup, bridge,
+    entry = "__start" if architecture == "x86" else "_start"
+    run([gxx, "-nostdlib", f"-Wl,--entry,{entry},--subsystem,console,--gc-sections", startup, bridge,
          *runtime_units, *(obj for obj, _ in compiled), "-Wl,--start-group", *archives[:4],
          thread_archive, import_lib, *archives[4:], *(f"-l{name}" for name in WINDOWS_LIBRARIES),
          "-Wl,--end-group", "-o", exe])
-    inputs = {gxx, dlltool, dll, definition, database, startup_c, startup_cpp, *archives,
+    inputs = {gxx, windres, *tools_used, dll, definition, database, startup_c, startup_cpp, *archives,
               Path(__file__).resolve(), Path(gnu.__file__).resolve(), TOOLS / "inventory-wfc-imports.py"}
     inputs.update(Path(entry["file"]) for entry in sources)
     inputs.update(header for _, headers in compiled for header in headers)
@@ -158,8 +168,9 @@ def exercise_cli(exe, runtime, work, run, evidence, gnu):
     pe = load_tool("inventory-wfc-imports")
     application = pe.PeImage(exe)
     dll = pe.PeImage(runtime)
-    if application.architecture != "x64" or dll.architecture != "x64":
-        raise ValueError("expected an x64 application and WCRT DLL")
+    architecture = evidence["architecture"]
+    if application.architecture != architecture or dll.architecture != architecture:
+        raise ValueError(f"expected an {architecture} application and WCRT DLL")
     imports = application.imports()
     wcrt_rows = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
     required = {"snprintf", "_localtime64_s", "__p__environ", "_dupenv_s", "_wfopen"}
@@ -209,7 +220,7 @@ def main():
         parser.error("--output must differ from the WFC checkout and WCRT package")
     output.mkdir(parents=True, exist_ok=True)
     base_env = {**os.environ, "PATH": str(args.gxx.parent) + os.pathsep + os.environ["PATH"]}
-    evidence = {"scope": "x64 GNU WFC CLI with WCRT", "status": "Fail", "inputs": [], "commands": []}
+    evidence = {"scope": "GNU WFC CLI with WCRT", "status": "Fail", "inputs": [], "commands": []}
     gnu = load_tool("test-gcc-stdlib-headers")
     try:
         with tempfile.TemporaryDirectory(prefix="assessment-", dir=output) as folder:

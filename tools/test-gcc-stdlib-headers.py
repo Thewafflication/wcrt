@@ -1,7 +1,4 @@
-"""Compile the isolated C++20 header probe or exercise the bounded GNU runtime.
-
-The runtime mode uses the supplied x64 WCRT DLL and w64devkit archives.
-"""
+"""Compile the isolated C++20 header probe or exercise the bounded GNU runtime."""
 
 import argparse
 import hashlib
@@ -14,6 +11,7 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+ARCHITECTURES = {"i686-w64-mingw32": "x86", "x86_64-w64-mingw32": "x64"}
 
 FILE_ABI_TYPES = ("__codecvt_utf8_base", "__codecvt_utf16_base", "__codecvt_utf8_utf16_base",
                   "basic_filebuf", "basic_ifstream", "basic_ofstream", "basic_fstream")
@@ -21,6 +19,31 @@ FILE_ABI_TYPES = ("__codecvt_utf8_base", "__codecvt_utf16_base", "__codecvt_utf8
 
 def file_abi_flags():
     return [f"-D{name}=__wcrt_{name.lstrip('_')}" for name in FILE_ABI_TYPES]
+
+
+def target_tool(gxx, target, name):
+    prefix = f"{target}-" if ARCHITECTURES[target] == "x86" else ""
+    return gxx.with_name(f"{prefix}{name}.exe")
+
+
+def cpp_target_headers(cpp, target):
+    directory = cpp / target
+    if target == "i686-w64-mingw32" and not directory.is_dir():
+        directory = cpp / "x86_64-w64-mingw32/32"
+    return directory
+
+
+def build_import_library(gxx, target, definition, destination, run):
+    dlltool = target_tool(gxx, target, "dlltool")
+    tools_used = [dlltool]
+    if ARCHITECTURES[target] == "x86":
+        assembler = target_tool(gxx, target, "as")
+        tools_used.append(assembler)
+        flags = ["-m", "i386", "-S", assembler]
+    else:
+        flags = ["-m", "i386:x86-64"]
+    run([dlltool, *flags, "-d", definition, "-D", "wcrt.dll", "-l", destination])
+    return tools_used
 
 
 def sha256(path):
@@ -32,7 +55,7 @@ def main():
     parser.add_argument("--gxx", required=True, type=Path)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--wcrt-include", type=Path)
-    inputs.add_argument("--wcrt-build", type=Path, help="run the runtime probe with a packaged x64 WCRT build")
+    inputs.add_argument("--wcrt-build", type=Path, help="run the runtime probe with a matching packaged WCRT build")
     parser.add_argument("--winpthreads-source", type=Path,
                         help="build and exercise the matching Winpthreads source with WCRT setjmp")
     parser.add_argument("--libstdcxx-source", type=Path,
@@ -78,14 +101,19 @@ def main():
 
     try:
         target = run([gxx, "-dumpmachine"]).stdout.strip()
-        if target != "x86_64-w64-mingw32":
-            raise ValueError("this assessment requires x86_64-w64-mingw32 GCC")
+        if target not in ARCHITECTURES:
+            raise ValueError("this assessment requires x86 or x64 Windows GCC")
+        architecture = ARCHITECTURES[target]
+        record["scope"] = scope.replace("x64", architecture)
+        if build and architecture == "x86" and not args.winpthreads_source:
+            raise ValueError("the x86 runtime requires --winpthreads-source")
         builtins = Path(run([gxx, "-print-file-name=include"]).stdout.strip()).resolve(strict=True)
         cpp = builtins / "c++"
-        for header in (include / "stdlib.h", cpp / "string", cpp / target / "bits/c++config.h"):
+        target_headers = cpp_target_headers(cpp, target)
+        for header in (include / "stdlib.h", cpp / "string", target_headers / "bits/c++config.h"):
             if not header.is_file():
                 raise ValueError(f"required header is unavailable: {header}")
-        nm = gxx.parent / "nm.exe"
+        nm = target_tool(gxx, target, "nm")
         source = ROOT / "tests/cpp" / ("standard-library-runtime.cpp" if build else "standard-library-probe.cpp")
         record["compiler"] = {"path": str(gxx), "sha256": sha256(gxx), "target": target,
                               "version": run([gxx, "--version"]).stdout.strip()}
@@ -100,12 +128,12 @@ def main():
         thread_headers = []
         if args.winpthreads_source:
             thread_archive, header_directory = build_winpthreads(
-                args.winpthreads_source.resolve(strict=True), include, output, gxx, run, record)
+                args.winpthreads_source.resolve(strict=True), include, output, gxx, target, run, record)
             thread_headers.append(header_directory)
             command += ["-DWCRT_GNU_THREADS=1", "-DWCRT_POSIX=1", "-D_MODE_T_=1"]
         # libstdc++ uses include_next: its wrappers must precede WCRT's C
         # headers. No MinGW C runtime headers belong in this search path.
-        for directory in (cpp, cpp / target, cpp / "backward", *thread_headers, include, builtins):
+        for directory in (cpp, target_headers, cpp / "backward", *thread_headers, include, builtins):
             command += ["-isystem", directory]
         file_objects = []
         if args.libstdcxx_source:
@@ -134,7 +162,8 @@ def main():
         record["objectSha256"] = sha256(obj)
         record["undefinedSymbols"] = run([nm, "--undefined-only", "--format=posix", obj]).stdout.splitlines()
         if build:
-            audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects, wfc_objects)
+            audit_and_run_runtime(build, output, gxx, target, obj, run, record,
+                                  thread_archive, file_objects, wfc_objects)
         else:
             record["status"] = "HeaderCompilePass"
     except Exception as error:
@@ -158,9 +187,9 @@ def compile_with_header_audit(command, source, obj, roots, run):
     return dependencies
 
 
-def build_winpthreads(source, include, output, gxx, run, record):
-    gcc = gxx.parent / "gcc.exe"
-    ar = gxx.parent / "ar.exe"
+def build_winpthreads(source, include, output, gxx, target, run, record):
+    gcc = target_tool(gxx, target, "gcc")
+    ar = target_tool(gxx, target, "ar")
     overrides = output / "winpthreads-wcrt-headers"
     overrides.mkdir(exist_ok=True)
     shutil.copyfile(include / "setjmp.h", overrides / "setjmp.h")
@@ -205,12 +234,11 @@ def build_file_support(source, output, command, run, record):
     return objects
 
 
-def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects, wfc_objects):
+def audit_and_run_runtime(build, output, gxx, target, obj, run, record, thread_archive, file_objects, wfc_objects):
     pe_path = ROOT / "tools/inventory-wfc-imports.py"
     spec = importlib.util.spec_from_file_location("wfc_imports", pe_path)
     pe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pe)
-    dlltool = gxx.parent / "dlltool.exe"
     import_library = output / "libwcrt.dll.a"
     runtime = build / "wcrt.dll"
     definition = build / "wcrt.def"
@@ -228,12 +256,13 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, 
     extensions = [archives.pop()] if file_objects else []
     if thread_archive:
         archives.append(thread_archive)
-    record["inputs"].extend({"path": str(path), "sha256": sha256(path)}
-                            for path in [pe_path, dlltool, runtime, definition, *archives, *extensions])
+    architecture = ARCHITECTURES[target]
     runtime_image = pe.PeImage(runtime)
-    if runtime_image.architecture != "x64":
-        raise ValueError("WCRT DLL must target x64")
-    run([dlltool, "-m", "i386:x86-64", "-d", definition, "-D", "wcrt.dll", "-l", import_library])
+    if runtime_image.architecture != architecture:
+        raise ValueError(f"WCRT DLL must target {architecture}")
+    tools_used = build_import_library(gxx, target, definition, import_library, run)
+    record["inputs"].extend({"path": str(path), "sha256": sha256(path)}
+                            for path in [pe_path, *tools_used, runtime, definition, *archives, *extensions])
     exe = output / "standard-library-runtime.exe"
     pthread_provider = archives[-1].name
     providers = {"_tls_index": "libmingw32.a", **dict.fromkeys(
@@ -241,8 +270,10 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, 
     if thread_archive:
         providers.update(dict.fromkeys(("pthread_create", "pthread_exit", "pthread_join"), pthread_provider))
         providers.update(dict.fromkeys(("__wcrt_setjmp", "longjmp"), import_library.name))
+    prefix = "_" if architecture == "x86" else ""
+    providers = {prefix + symbol: archive for symbol, archive in providers.items()}
     trace_flags = [f"-Wl,--trace-symbol,{symbol}" for symbol in providers]
-    link = run([gxx, "-nostdlib", "-Wl,--entry,wcrt_cpp_entry,--subsystem,console", *trace_flags, obj,
+    link = run([gxx, "-nostdlib", f"-Wl,--entry,{prefix}wcrt_cpp_entry,--subsystem,console", *trace_flags, obj,
                 *file_objects, *wfc_objects, "-Wl,--start-group", *archives, import_library, *extensions,
                 "-Wl,--end-group", "-lkernel32", "-o", exe])
     for symbol, archive in providers.items():
@@ -251,8 +282,9 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, 
             raise ValueError(f"{symbol} did not resolve to {archive}")
 
     executable = pe.PeImage(exe)
-    if executable.architecture != "x64" or len(executable.directories) <= 9 or not all(executable.directories[9]):
-        raise ValueError("expected an x64 executable with a native PE TLS directory")
+    if (executable.architecture != architecture or len(executable.directories) <= 9 or
+            not all(executable.directories[9])):
+        raise ValueError(f"expected an {architecture} executable with a native PE TLS directory")
     imports = executable.imports()
     runtime_imports = runtime_image.imports()
     if {row["module"] for row in imports} != {"wcrt.dll", "kernel32.dll"}:

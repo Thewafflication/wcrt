@@ -1,6 +1,6 @@
 # WFC C++ compatibility work plan
 
-Status: the x64 GCC WFC command-line target runs against the WCRT DLL.
+Status: the x86 and x64 GCC WFC command-line targets run against the WCRT DLL.
 Full WFC compatibility remains in progress, 2026-12-01.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
@@ -294,7 +294,7 @@ The [Debug evidence](evidence/wfc-cpp/wfc-frontend-x64-debug.json) and
 [Release evidence](evidence/wfc-cpp/wfc-frontend-x64-release.json) include the
 GNU file-stream checks and identify the WFC source inputs and revision.
 
-## Verified x64 GCC WFC command-line executable
+## Verified x86 and x64 GCC WFC command-line executables
 
 [REQ-0116](req-0116-gcc-wfc-cli.md) builds the actual `wfc.exe`, its static
 control libraries, and SQLite from the WFC checkout. The runner derives
@@ -308,12 +308,14 @@ declaration.
 
 The [Debug evidence](evidence/wfc-cpp/wfc-cli-x64-debug.json) and
 [Release evidence](evidence/wfc-cpp/wfc-cli-x64-release.json) record 515 imports
-each. The executable imports WCRT and Windows DLLs. WCRT supplies `snprintf`,
+each on x64. The [x86 Debug evidence](evidence/wfc-cpp/wfc-cli-x86-debug.json)
+and [x86 Release evidence](evidence/wfc-cpp/wfc-cli-x86-release.json) record
+508 each. The executable imports WCRT and Windows DLLs. WCRT supplies `snprintf`,
 `_localtime64_s`, `__p__environ`, `_dupenv_s`, and `_wfopen`, and imports only
 kernel32. The executable reports its version, evaluates BASIC expressions,
 formats a date, reads the environment, and runs an on-disk program through
 the interpreter and native compiler. The 149 WFC CTest cases selected by
-`^TC-MP000[12]-.*cli$` also pass with both packaged WCRT configurations.
+`^TC-MP000[12]-.*cli$` also pass for each architecture and WCRT configuration.
 
 Reproduce the executable and import audit with the matching source roots:
 
@@ -325,6 +327,13 @@ python tools/test-gcc-wfc-cli.py `
   --winpthreads-source <mingw-w64-source>/mingw-w64-libraries/winpthreads `
   --libstdcxx-source <gcc-source>/libstdc++-v3
 ```
+
+For x86, pass the kit's `i686-w64-mingw32-g++.exe` and a matching x86 WCRT
+package. The runner supplies a Windows 10 SDK target for WFC's DPI APIs. The
+standalone Windows 2000 C import gate still applies to the WCRT DLL.
+The `--wfc-source` runtime probe also passes with x86 [Debug](evidence/wfc-cpp/wfc-frontend-x86-debug.json)
+and [Release](evidence/wfc-cpp/wfc-frontend-x86-release.json) WCRT. It exercises
+the source-built Winpthreads archive, Unicode streams, and the WFC parser.
 
 ## Remaining compiler integration gaps
 
