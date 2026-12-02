@@ -478,6 +478,11 @@ x86 and x64. ARM64 linked and the x86 Windows 2000 import gate passed.
 and installed-handler calls used by the MSVC WFC distribution. Native
 x86 and x64 source, static and DLL consumers passed with the C89 and
 C99 utility regressions. ARM64 passed compile and link.
+[REQ-0129](req-0129-ms-stream-locks.md) supplies `_lock_file` and
+`_unlock_file`, which the ARM64 GCC formatting library uses. The locks
+serialize WCRT stream I/O with explicit acquisitions. Native x86 and x64
+source, static and DLL consumers passed the recursive locking test.
+ARM64 compile and link checks and the Windows 2000 x86 import gate passed.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

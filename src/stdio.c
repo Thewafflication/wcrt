@@ -9,7 +9,9 @@
 #include <fcntl.h>
 #include <io.h>
 #include <share.h>
+#include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -45,6 +47,9 @@ static FILE wcrt_streams[FOPEN_MAX];
 static unsigned char wcrt_stream_used[FOPEN_MAX];
 /** @brief Serializes claims and releases of the dynamic stream table. */
 static struct wcrt_lock wcrt_stream_lock;
+/* The locks outlive each use of a slot. Reopening a file resets its stream
+ * state without replacing the critical section or changing the FILE layout. */
+static struct wcrt_lock wcrt_file_locks[FOPEN_MAX + 3];
 /** @brief Storage returned when tmpnam receives a null pointer. */
 static char wcrt_temporary_name[L_tmpnam];
 
@@ -98,10 +103,51 @@ int __wcrt_require_orientation(FILE *stream, int orientation)
  */
 static int wcrt_stream_index(FILE *stream)
 {
-    if (stream < &wcrt_streams[0] || stream > &wcrt_streams[FOPEN_MAX - 1]) {
+    uintptr_t offset = (uintptr_t)stream - (uintptr_t)wcrt_streams;
+    if (offset >= sizeof(wcrt_streams) || offset % sizeof(FILE) != 0) {
         return -1;
     }
-    return (int)(stream - wcrt_streams);
+    return (int)(offset / sizeof(FILE));
+}
+
+static struct wcrt_lock *wcrt_file_lock(FILE *stream)
+{
+    int index;
+    if (stream == stdin) return &wcrt_file_locks[0];
+    if (stream == stdout) return &wcrt_file_locks[1];
+    if (stream == stderr) return &wcrt_file_locks[2];
+    index = wcrt_stream_index(stream);
+    return index < 0 ? NULL : &wcrt_file_locks[index + 3];
+}
+
+int __wcrt_lock_stream(FILE *stream)
+{
+    struct wcrt_lock *lock = wcrt_file_lock(stream);
+    if (lock == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+    if (__wcrt_lock_acquire(lock) != 0) {
+        errno = ENOMEM;
+        return -1;
+    }
+    return 0;
+}
+
+void __wcrt_unlock_stream(FILE *stream)
+{
+    __wcrt_lock_release(wcrt_file_lock(stream));
+}
+
+void __cdecl _lock_file(FILE *stream)
+{
+    /* The void API cannot report a failure to acquire a valid stream. */
+    if (__wcrt_lock_stream(stream) != 0) abort();
+}
+
+void __cdecl _unlock_file(FILE *stream)
+{
+    __wcrt_unlock_stream(stream);
 }
 
 /**
@@ -308,7 +354,7 @@ errno_t fopen_s(FILE **stream, const char *path, const char *mode)
     return 0;
 }
 
-FILE *freopen(const char *path, const char *mode, FILE *stream)
+static FILE *wcrt_freopen_unlocked(const char *path, const char *mode, FILE *stream)
 {
     int descriptor;
     if (stream == NULL) {
@@ -318,26 +364,34 @@ FILE *freopen(const char *path, const char *mode, FILE *stream)
     descriptor = stream->descriptor;
     __wcrt_file_close(stream);
     if (__wcrt_file_open(stream, path, mode) != 0) {
-        wcrt_release_stream(stream);
         return NULL;
     }
     stream->descriptor = descriptor;
     return stream;
 }
 
+FILE *freopen(const char *path, const char *mode, FILE *stream)
+{
+    FILE *result;
+    if (__wcrt_lock_stream(stream) != 0) return NULL;
+    result = wcrt_freopen_unlocked(path, mode, stream);
+    __wcrt_unlock_stream(stream);
+    if (result == NULL) wcrt_release_stream(stream);
+    return result;
+}
+
 int fclose(FILE *stream)
 {
     int result;
-    if (stream == NULL) {
-        return EOF;
-    }
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
     __wcrt_prepare_stream(stream);
     result = __wcrt_file_close(stream);
+    __wcrt_unlock_stream(stream);
     wcrt_release_stream(stream);
     return result == 0 ? 0 : EOF;
 }
 
-int _fileno(FILE *stream)
+static int wcrt_fileno_unlocked(FILE *stream)
 {
     if (stream == NULL) {
         errno = EINVAL;
@@ -350,6 +404,15 @@ int _fileno(FILE *stream)
         return -2;
     }
     return stream->descriptor;
+}
+
+int _fileno(FILE *stream)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_fileno_unlocked(stream);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 int fileno(FILE *stream)
@@ -797,19 +860,22 @@ int pipe(int descriptors[2])
 
 int fflush(FILE *stream)
 {
-    (void)stream;
+    /* Stream writes currently go directly to the backend. */
+    if (stream != NULL) {
+        if (__wcrt_lock_stream(stream) != 0) return EOF;
+        __wcrt_unlock_stream(stream);
+    }
     return 0;
 }
 
 int setvbuf(FILE *stream, char *buffer, int mode, size_t size)
 {
-    if (stream == NULL || (mode != _IOFBF && mode != _IOLBF &&
-        mode != _IONBF)) {
-        return -1;
-    }
+    if (mode != _IOFBF && mode != _IOLBF && mode != _IONBF) return -1;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
     stream->buffer = buffer;
     stream->buffer_size = size;
     stream->buffering = mode;
+    __wcrt_unlock_stream(stream);
     return 0;
 }
 
@@ -818,7 +884,9 @@ void setbuf(FILE *stream, char *buffer)
     setvbuf(stream, buffer, buffer == NULL ? _IONBF : _IOFBF, BUFSIZ);
 }
 
-int fgetc(FILE *stream)
+static int wcrt_ungetc_unlocked(int character, FILE *stream);
+
+static int wcrt_fgetc_unlocked(FILE *stream)
 {
     unsigned char character;
     size_t transferred;
@@ -847,15 +915,24 @@ int fgetc(FILE *stream)
         return EOF;
     }
     if (!(stream->flags & WCRT_FILE_BINARY) && character == '\r') {
-        int next = fgetc(stream);
+        int next = wcrt_fgetc_unlocked(stream);
         if (next == '\n') {
             return '\n';
         }
         if (next != EOF) {
-            ungetc(next, stream);
+            wcrt_ungetc_unlocked(next, stream);
         }
     }
     return character;
+}
+
+int fgetc(FILE *stream)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    result = wcrt_fgetc_unlocked(stream);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 int getc(FILE *stream)
@@ -868,7 +945,7 @@ int getchar(void)
     return fgetc(stdin);
 }
 
-int ungetc(int character, FILE *stream)
+static int wcrt_ungetc_unlocked(int character, FILE *stream)
 {
     if (stream == NULL || character == EOF || stream->pushback != EOF) {
         return EOF;
@@ -881,14 +958,23 @@ int ungetc(int character, FILE *stream)
     return stream->pushback;
 }
 
-char *fgets(char *destination, int count, FILE *stream)
+int ungetc(int character, FILE *stream)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    result = wcrt_ungetc_unlocked(character, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static char *wcrt_fgets_unlocked(char *destination, int count, FILE *stream)
 {
     int length = 0;
-    int character;
+    int character = 0;
     if (destination == NULL || count <= 0) {
         return NULL;
     }
-    while (length + 1 < count && (character = fgetc(stream)) != EOF) {
+    while (length + 1 < count && (character = wcrt_fgetc_unlocked(stream)) != EOF) {
         destination[length++] = (char)character;
         if (character == '\n') {
             break;
@@ -901,14 +987,23 @@ char *fgets(char *destination, int count, FILE *stream)
     return destination;
 }
 
-char *gets(char *destination)
+char *fgets(char *destination, int count, FILE *stream)
+{
+    char *result;
+    if (__wcrt_lock_stream(stream) != 0) return NULL;
+    result = wcrt_fgets_unlocked(destination, count, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static char *wcrt_gets_unlocked(char *destination)
 {
     int character;
     char *cursor = destination;
     if (destination == NULL) {
         return NULL;
     }
-    while ((character = getchar()) != EOF && character != '\n') {
+    while ((character = wcrt_fgetc_unlocked(stdin)) != EOF && character != '\n') {
         *cursor++ = (char)character;
     }
     if (cursor == destination && character == EOF) {
@@ -918,7 +1013,16 @@ char *gets(char *destination)
     return destination;
 }
 
-int fputc(int character, FILE *stream)
+char *gets(char *destination)
+{
+    char *result;
+    if (__wcrt_lock_stream(stdin) != 0) return NULL;
+    result = wcrt_gets_unlocked(destination);
+    __wcrt_unlock_stream(stdin);
+    return result;
+}
+
+static int wcrt_fputc_unlocked(int character, FILE *stream)
 {
     unsigned char byte = (unsigned char)character;
     size_t transferred;
@@ -949,6 +1053,15 @@ int fputc(int character, FILE *stream)
     return byte;
 }
 
+int fputc(int character, FILE *stream)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    result = wcrt_fputc_unlocked(character, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
 int putc(int character, FILE *stream)
 {
     return fputc(character, stream);
@@ -959,23 +1072,36 @@ int putchar(int character)
     return fputc(character, stdout);
 }
 
-int fputs(const char *string, FILE *stream)
+static int wcrt_fputs_unlocked(const char *string, FILE *stream)
 {
     while (*string != '\0') {
-        if (fputc((unsigned char)*string++, stream) == EOF) {
+        if (wcrt_fputc_unlocked((unsigned char)*string++, stream) == EOF) {
             return EOF;
         }
     }
     return 0;
 }
 
-int puts(const char *string)
+int fputs(const char *string, FILE *stream)
 {
-    return fputs(string, stdout) == EOF || fputc('\n', stdout) == EOF ?
-        EOF : 0;
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    result = wcrt_fputs_unlocked(string, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
-size_t fread(void *destination, size_t size, size_t count, FILE *stream)
+int puts(const char *string)
+{
+    int result;
+    if (__wcrt_lock_stream(stdout) != 0) return EOF;
+    result = wcrt_fputs_unlocked(string, stdout) == EOF ||
+        wcrt_fputc_unlocked('\n', stdout) == EOF ? EOF : 0;
+    __wcrt_unlock_stream(stdout);
+    return result;
+}
+
+static size_t wcrt_fread_unlocked(void *destination, size_t size, size_t count, FILE *stream)
 {
     unsigned char *output = (unsigned char *)destination;
     size_t total;
@@ -1019,7 +1145,7 @@ size_t fread(void *destination, size_t size, size_t count, FILE *stream)
         return index / size;
     }
     for (index = 0; index < total; ++index) {
-        int character = fgetc(stream);
+        int character = wcrt_fgetc_unlocked(stream);
         if (character == EOF) {
             break;
         }
@@ -1028,7 +1154,16 @@ size_t fread(void *destination, size_t size, size_t count, FILE *stream)
     return size == 0 ? 0 : index / size;
 }
 
-size_t fwrite(const void *source, size_t size, size_t count, FILE *stream)
+size_t fread(void *destination, size_t size, size_t count, FILE *stream)
+{
+    size_t result;
+    if (__wcrt_lock_stream(stream) != 0) return 0;
+    result = wcrt_fread_unlocked(destination, size, count, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static size_t wcrt_fwrite_unlocked(const void *source, size_t size, size_t count, FILE *stream)
 {
     const unsigned char *input = (const unsigned char *)source;
     size_t total;
@@ -1061,14 +1196,23 @@ size_t fwrite(const void *source, size_t size, size_t count, FILE *stream)
         return index / size;
     }
     for (index = 0; index < total; ++index) {
-        if (fputc(input[index], stream) == EOF) {
+        if (wcrt_fputc_unlocked(input[index], stream) == EOF) {
             break;
         }
     }
     return index / size;
 }
 
-int fgetpos(FILE *stream, fpos_t *position)
+size_t fwrite(const void *source, size_t size, size_t count, FILE *stream)
+{
+    size_t result;
+    if (__wcrt_lock_stream(stream) != 0) return 0;
+    result = wcrt_fwrite_unlocked(source, size, count, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static int wcrt_fgetpos_unlocked(FILE *stream, fpos_t *position)
 {
     long long current;
     __wcrt_prepare_stream(stream);
@@ -1081,7 +1225,17 @@ int fgetpos(FILE *stream, fpos_t *position)
     return 0;
 }
 
-static int wcrt_seek_stream(FILE *stream, wcrt_ms_int64 offset, int origin)
+int fgetpos(FILE *stream, fpos_t *position)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_fgetpos_unlocked(stream, position);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static int wcrt_seek_stream_unlocked(FILE *stream, wcrt_ms_int64 offset,
+    int origin)
 {
     __wcrt_prepare_stream(stream);
     if (__wcrt_file_seek(stream, offset, origin, NULL) != 0) {
@@ -1092,6 +1246,15 @@ static int wcrt_seek_stream(FILE *stream, wcrt_ms_int64 offset, int origin)
     stream->pushback = EOF;
     __wcrt_reset_stream_conversion(stream);
     return 0;
+}
+
+static int wcrt_seek_stream(FILE *stream, wcrt_ms_int64 offset, int origin)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_seek_stream_unlocked(stream, offset, origin);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 int fseek(FILE *stream, long offset, int origin)
@@ -1128,7 +1291,7 @@ wcrt_ms_int64 _ftelli64(FILE *stream)
     return ftello64(stream);
 }
 
-int fsetpos(FILE *stream, const fpos_t *position)
+static int wcrt_fsetpos_unlocked(FILE *stream, const fpos_t *position)
 {
     __wcrt_prepare_stream(stream);
     if (position == NULL || __wcrt_file_seek(stream, *position, SEEK_SET,
@@ -1139,6 +1302,15 @@ int fsetpos(FILE *stream, const fpos_t *position)
     stream->pushback = EOF;
     __wcrt_reset_stream_conversion(stream);
     return 0;
+}
+
+int fsetpos(FILE *stream, const fpos_t *position)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_fsetpos_unlocked(stream, position);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 long ftell(FILE *stream)
@@ -1153,32 +1325,47 @@ long ftell(FILE *stream)
 
 void rewind(FILE *stream)
 {
-    clearerr(stream);
-    fseek(stream, 0, SEEK_SET);
+    if (__wcrt_lock_stream(stream) != 0) return;
+    stream->error = 0;
+    stream->end_of_file = 0;
+    wcrt_seek_stream_unlocked(stream, 0, SEEK_SET);
+    __wcrt_unlock_stream(stream);
 }
 
 void clearerr(FILE *stream)
 {
+    if (__wcrt_lock_stream(stream) != 0) return;
     stream->error = 0;
     stream->end_of_file = 0;
+    __wcrt_unlock_stream(stream);
 }
 
 int feof(FILE *stream)
 {
-    return stream->end_of_file;
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return 0;
+    result = stream->end_of_file;
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 int ferror(FILE *stream)
 {
-    return stream->error;
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return 0;
+    result = stream->error;
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 void perror(const char *prefix)
 {
+    if (__wcrt_lock_stream(stderr) != 0) return;
     if (prefix != NULL && *prefix != '\0') {
-        fputs(prefix, stderr);
-        fputs(": ", stderr);
+        wcrt_fputs_unlocked(prefix, stderr);
+        wcrt_fputs_unlocked(": ", stderr);
     }
-    fputs(strerror(errno), stderr);
-    fputc('\n', stderr);
+    wcrt_fputs_unlocked(strerror(errno), stderr);
+    wcrt_fputc_unlocked('\n', stderr);
+    __wcrt_unlock_stream(stderr);
 }

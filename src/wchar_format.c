@@ -400,7 +400,7 @@ static int wcrt_wformat(struct wcrt_woutput *output, const wchar_t *format,
     return output->failed || output->overflow ? -1 : (int)output->count;
 }
 
-int vfwprintf(FILE *stream, const wchar_t *format, va_list arguments)
+static int wcrt_vfwprintf_unlocked(FILE *stream, const wchar_t *format, va_list arguments)
 {
     struct wcrt_woutput output;
     if (stream == (FILE *)0 || format == (const wchar_t *)0) return -1;
@@ -414,6 +414,15 @@ int vfwprintf(FILE *stream, const wchar_t *format, va_list arguments)
     output.failed = 0;
     output.overflow = 0;
     return wcrt_wformat(&output, format, arguments);
+}
+
+int vfwprintf(FILE *stream, const wchar_t *format, va_list arguments)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_vfwprintf_unlocked(stream, format, arguments);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 int vwprintf(const wchar_t *format, va_list arguments)

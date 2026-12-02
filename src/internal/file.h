@@ -69,6 +69,8 @@ int __wcrt_file_temporary(char *path);
 void __wcrt_file_initialize_standard(FILE *stream, int selector,
     int descriptor, unsigned int flags);
 void __wcrt_prepare_stream(FILE *stream);
+int __wcrt_lock_stream(FILE *stream);
+void __wcrt_unlock_stream(FILE *stream);
 int __wcrt_orient_stream(FILE *stream, int mode);
 int __wcrt_require_orientation(FILE *stream, int orientation);
 void __wcrt_reset_stream_conversion(FILE *stream);

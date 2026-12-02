@@ -51,6 +51,10 @@ FILE *tmpfile(void);
 char *tmpnam(char *name);
 int fclose(FILE *stream);
 int fflush(FILE *stream);
+/** @brief Recursively locks a stream for the calling thread. */
+void __cdecl _lock_file(FILE *stream);
+/** @brief Releases one lock held by the calling thread on the stream. */
+void __cdecl _unlock_file(FILE *stream);
 FILE *fopen(const char *WCRT_RESTRICT path,
     const char *WCRT_RESTRICT mode);
 /** @brief Opens a stream at a native UTF-16 Windows path. */

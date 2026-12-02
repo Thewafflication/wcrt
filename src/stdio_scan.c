@@ -693,8 +693,11 @@ int sscanf_s(const char *source, const char *format, ...)
 int vfscanf(FILE *stream, const char *format, va_list arguments)
 {
     struct wcrt_input input = {NULL, 0, stream, 0, 0, 0, 0, 0};
-    int result = wcrt_scan(&input, format, arguments, 0);
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    result = wcrt_scan(&input, format, arguments, 0);
     wcrt_input_finish(&input);
+    __wcrt_unlock_stream(stream);
     return result;
 }
 

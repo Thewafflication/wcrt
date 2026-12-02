@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "internal/file.h"
+
 /** @brief Parsed length modifiers used by the formatting engine. */
 enum wcrt_format_length {
     WCRT_LENGTH_NONE,
@@ -696,7 +698,11 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
 int vfprintf(FILE *stream, const char *format, va_list arguments)
 {
     struct wcrt_output output = {stream, NULL, 0, 0, 0, 0};
-    return wcrt_format(&output, format, arguments);
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_format(&output, format, arguments);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 int vprintf(const char *format, va_list arguments)

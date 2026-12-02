@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0129', 'REQ-0129', 'Microsoft compatibility', 'Recursive stream locks',
+        'tests\mscompat\run-tc-0129.ps1'),
     @('TC-0128', 'REQ-0128', 'Microsoft compatibility', 'Allocation failure handler',
         'tests\mscompat\run-tc-0128.ps1'),
     @('TC-0127', 'REQ-0127', 'Microsoft compatibility', 'Allocation size query',

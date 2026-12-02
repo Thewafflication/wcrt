@@ -488,7 +488,7 @@ int vswscanf(const wchar_t *source, const wchar_t *format, va_list arguments)
     return wcrt_wstring_scan(source, format, arguments);
 }
 
-int vfwscanf(FILE *stream, const wchar_t *format, va_list arguments)
+static int wcrt_vfwscanf_unlocked(FILE *stream, const wchar_t *format, va_list arguments)
 {
     char *narrow_format;
     int result;
@@ -501,6 +501,15 @@ int vfwscanf(FILE *stream, const wchar_t *format, va_list arguments)
     if (wcrt_wscan_format(format, &narrow_format) != 0) return EOF;
     result = __wcrt_vfwscanf_c_locale(stream, narrow_format, arguments);
     free(narrow_format);
+    return result;
+}
+
+int vfwscanf(FILE *stream, const wchar_t *format, va_list arguments)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return EOF;
+    result = wcrt_vfwscanf_unlocked(stream, format, arguments);
+    __wcrt_unlock_stream(stream);
     return result;
 }
 

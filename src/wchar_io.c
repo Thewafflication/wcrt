@@ -10,7 +10,11 @@
 
 int fwide(FILE *stream, int mode)
 {
-    return __wcrt_orient_stream(stream, mode);
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return 0;
+    result = __wcrt_orient_stream(stream, mode);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
 
 static wint_t wcrt_read_wide_byte(FILE *stream)
@@ -29,7 +33,7 @@ static wint_t wcrt_read_wide_byte(FILE *stream)
     return (wint_t)byte;
 }
 
-wint_t fgetwc(FILE *stream)
+static wint_t wcrt_fgetwc_unlocked(FILE *stream)
 {
     wint_t character;
 
@@ -62,6 +66,15 @@ wint_t fgetwc(FILE *stream)
     return character;
 }
 
+wint_t fgetwc(FILE *stream)
+{
+    wint_t result;
+    if (__wcrt_lock_stream(stream) != 0) return WEOF;
+    result = wcrt_fgetwc_unlocked(stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
 wint_t getwc(FILE *stream)
 {
     return fgetwc(stream);
@@ -72,7 +85,7 @@ wint_t getwchar(void)
     return fgetwc(stdin);
 }
 
-wint_t fputwc(wchar_t character, FILE *stream)
+static wint_t wcrt_fputwc_unlocked(wchar_t character, FILE *stream)
 {
     unsigned char byte;
     size_t transferred;
@@ -108,6 +121,15 @@ wint_t fputwc(wchar_t character, FILE *stream)
     return (wint_t)character;
 }
 
+wint_t fputwc(wchar_t character, FILE *stream)
+{
+    wint_t result;
+    if (__wcrt_lock_stream(stream) != 0) return WEOF;
+    result = wcrt_fputwc_unlocked(character, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
 wint_t putwc(wchar_t character, FILE *stream)
 {
     return fputwc(character, stream);
@@ -118,7 +140,7 @@ wint_t putwchar(wchar_t character)
     return fputwc(character, stdout);
 }
 
-wchar_t *fgetws(wchar_t *destination, int capacity, FILE *stream)
+static wchar_t *wcrt_fgetws_unlocked(wchar_t *destination, int capacity, FILE *stream)
 {
     int length = 0;
     wint_t character = WEOF;
@@ -127,7 +149,7 @@ wchar_t *fgetws(wchar_t *destination, int capacity, FILE *stream)
         return (wchar_t *)0;
     }
     while (length + 1 < capacity) {
-        character = fgetwc(stream);
+        character = wcrt_fgetwc_unlocked(stream);
         if (character == WEOF) break;
         destination[length++] = (wchar_t)character;
         if (character == (wint_t)'\n') break;
@@ -139,15 +161,33 @@ wchar_t *fgetws(wchar_t *destination, int capacity, FILE *stream)
     return destination;
 }
 
-int fputws(const wchar_t *string, FILE *stream)
+wchar_t *fgetws(wchar_t *destination, int capacity, FILE *stream)
+{
+    wchar_t *result;
+    if (__wcrt_lock_stream(stream) != 0) return NULL;
+    result = wcrt_fgetws_unlocked(destination, capacity, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static int wcrt_fputws_unlocked(const wchar_t *string, FILE *stream)
 {
     while (*string != 0) {
-        if (fputwc(*string++, stream) == WEOF) return -1;
+        if (wcrt_fputwc_unlocked(*string++, stream) == WEOF) return -1;
     }
     return 0;
 }
 
-wint_t ungetwc(wint_t character, FILE *stream)
+int fputws(const wchar_t *string, FILE *stream)
+{
+    int result;
+    if (__wcrt_lock_stream(stream) != 0) return -1;
+    result = wcrt_fputws_unlocked(string, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
+}
+
+static wint_t wcrt_ungetwc_unlocked(wint_t character, FILE *stream)
 {
     if (stream == (FILE *)0 || character == WEOF) return WEOF;
     if (__wcrt_require_orientation(stream, WCRT_ORIENTATION_WIDE) != 0) {
@@ -163,4 +203,13 @@ wint_t ungetwc(wint_t character, FILE *stream)
     stream->has_wide_pushback = 1;
     stream->end_of_file = 0;
     return character;
+}
+
+wint_t ungetwc(wint_t character, FILE *stream)
+{
+    wint_t result;
+    if (__wcrt_lock_stream(stream) != 0) return WEOF;
+    result = wcrt_ungetwc_unlocked(character, stream);
+    __wcrt_unlock_stream(stream);
+    return result;
 }
