@@ -518,6 +518,11 @@ selector and Microsoft invalid parameter dispatch. Native x86 and x64
 source, static and DLL tests passed. An additional load and unload test
 ran 1200 cycles on each architecture with both TLS slots allocated.
 ARM64 compiled and linked.
+[REQ-0138](req-0138-ms-stdio.md) supplies the four `__stdio_common_*`
+formatting imports in the controlled WFC matrix. Native x86 and x64
+source, static and DLL tests passed. On x64, 102 comparison results
+matched the installed UCRT across buffer, validation and format options.
+ARM64 compiled and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

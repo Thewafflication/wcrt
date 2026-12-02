@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0138', 'REQ-0138', 'Microsoft compatibility', 'Microsoft formatted output',
+        'tests\\mscompat\\run-tc-0138.ps1'),
     @('TC-0137', 'REQ-0137', 'Microsoft compatibility', 'Thread locale and invalid parameter handlers',
         'tests\\mscompat\\run-tc-0137.ps1'),
     @('TC-0136', 'REQ-0136', 'Microsoft compatibility', 'Runtime failure entry points',

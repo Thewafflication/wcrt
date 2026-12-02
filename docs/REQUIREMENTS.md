@@ -171,6 +171,7 @@ conforms to POSIX.1-2017.
 | [REQ-0132](req-0132-gcc-wfc-arm64-compiler.md) | [TC-0132](tc-0132-gcc-wfc-arm64-compiler.tex) | WFC lexer, parser, lowering and ARM64 emitter | GCC C++ consumer | Real WFC compiler units linked with an ARM64 WCRT import library |
 | [REQ-0136](req-0136-ms-runtime-failure.md) | [TC-0136](tc-0136-ms-runtime-failure.tex) | `<process.h>`, `<stdlib.h>` | Microsoft compatibility | WFC DLL fault disposition and fatal invalid arguments |
 | [REQ-0137](req-0137-ms-thread-settings.md) | [TC-0137](tc-0137-ms-thread-settings.tex) | `<locale.h>`, `<stdlib.h>` | Microsoft compatibility | WFC thread locale and invalid parameter handler settings |
+| [REQ-0138](req-0138-ms-stdio.md) | [TC-0138](tc-0138-ms-stdio.tex) | `<wcrt/ms_stdio.h>` | Microsoft compatibility | WFC narrow and wide formatted output ABI |
 
 ## C++ consumer foundation
 

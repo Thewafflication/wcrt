@@ -1,0 +1,20 @@
+% TC-0138 Microsoft formatted output.
+\def\TCID{TC-0138}
+\def\TCTitle{WFC Microsoft formatted output entry points}
+\def\TCPurpose{Verify the WFC formatting imports in REQ-0138.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0138}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-stdio.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{The runner can create a temporary stream.}
+\def\TCInputData{Narrow and wide buffers, format options, and a variadic stream call.}
+\def\TCInitialState{Microsoft percent-n is disabled and the callback is clear.}
+\def\TCProcedure{Apply truncation modes, validate secure calls, and check
+string width and floating formatting. Format into a WCRT stream and read it back.}
+\def\TCExpectedResult{Outputs, sentinels, counts and return codes match
+the selected options. Secure validation calls the installed handler.}
+\def\TCPostConditions{The stream is closed and the handler and rounding are restored.}
+\TCTemplate

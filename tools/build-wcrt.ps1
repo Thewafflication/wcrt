@@ -113,7 +113,7 @@ $sources = @(
     'src/math.c', 'src/ms_creat.c', 'src/ms_eof.c', 'src/ms_find32.c',
     'src/ms_handle.c', 'src/ms_fmode.c',
     'src/ms_locking.c', 'src/ms_path.c', 'src/ms_umask.c',
-    'src/ms_stat32.c', 'src/ms_startup.c',
+    'src/ms_stat32.c', 'src/ms_startup.c', 'src/ms_stdio.c',
     'src/popen.c',
     'src/setjmp.c',
     'src/signal.c', 'src/stdio.c',
