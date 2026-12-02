@@ -171,6 +171,7 @@ conforms to POSIX.1-2017.
 | [REQ-0108](req-0108-gcc-cpp-thread-probe.md) | [TC-0108](tc-0108-gcc-cpp-thread-probe.tex) | `<setjmp.h>`, source-built Winpthreads | Bounded x64 GNU C++ threads | Native threads, condition variables, TLS isolation and pthread nonlocal exit |
 | [REQ-0110](req-0110-gcc-cpp-file-streams.md) | [TC-0110](tc-0110-gcc-cpp-file-streams.tex) | `<fstream>`, `<filesystem>`, `<regex>` | Bounded x64 GNU C++ file streams | Regex, console and binary stream round trip with a supplementary Unicode filename |
 | [REQ-0113](req-0113-gcc-wfc-frontend.md) | [TC-0113](tc-0113-gcc-wfc-frontend.tex) | WFC lexer and parser | Bounded x64 GCC WFC consumer | Exact date tokenization and parsing using WCRT calendar and formatting exports |
+| [REQ-0116](req-0116-gcc-wfc-cli.md) | [TC-0116](tc-0116-gcc-wfc-cli.tex) | WFC command-line target | x64 GCC WFC executable | Import audit, startup, BASIC arithmetic, dates, environment and interpreted and native execution |
 
 ## Shared acceptance gates
 

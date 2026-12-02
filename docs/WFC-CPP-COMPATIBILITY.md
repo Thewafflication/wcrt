@@ -1,7 +1,6 @@
 # WFC C++ compatibility work plan
 
-Status: the bounded x64 GNU C++ runtime, thread, and Unicode file stream probes
-pass against the WCRT DLL.
+Status: the x64 GCC WFC command-line target runs against the WCRT DLL.
 Full WFC compatibility remains in progress, 2026-12-01.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
@@ -295,6 +294,38 @@ The [Debug evidence](evidence/wfc-cpp/wfc-frontend-x64-debug.json) and
 [Release evidence](evidence/wfc-cpp/wfc-frontend-x64-release.json) include the
 GNU file-stream checks and identify the WFC source inputs and revision.
 
+## Verified x64 GCC WFC command-line executable
+
+[REQ-0116](req-0116-gcc-wfc-cli.md) builds the actual `wfc.exe`, its static
+control libraries, and SQLite from the WFC checkout. The runner derives
+the required sources from the CMake/Ninja target graph. It links with WCRT
+console startup, the GNU constructor bridge, and the previously qualified
+threading and stream units. The matching Windows SDK headers are available
+after WCRT headers. The runner rejects an SDK C header that supplants a
+packaged WCRT header. It retains warnings and applies `-fpermissive` to the
+COM automation translation unit for the selected MinGW SDK's DECIMAL
+declaration.
+
+The [Debug evidence](evidence/wfc-cpp/wfc-cli-x64-debug.json) and
+[Release evidence](evidence/wfc-cpp/wfc-cli-x64-release.json) record 515 imports
+each. The executable imports WCRT and Windows DLLs. WCRT supplies `snprintf`,
+`_localtime64_s`, `__p__environ`, `_dupenv_s`, and `_wfopen`, and imports only
+kernel32. The executable reports its version, evaluates BASIC expressions,
+formats a date, reads the environment, and runs an on-disk program through
+the interpreter and native compiler. The 149 WFC CTest cases selected by
+`^TC-MP000[12]-.*cli$` also pass with both packaged WCRT configurations.
+
+Reproduce the executable and import audit with the matching source roots:
+
+```powershell
+python tools/test-gcc-wfc-cli.py `
+  --gxx output/toolchains/w64devkit-2.11.0/w64devkit/bin/g++.exe `
+  --wfc-source ../wfc `
+  --wcrt-build output/wcrt-wfc-envvec-x64/x64/Release `
+  --winpthreads-source <mingw-w64-source>/mingw-w64-libraries/winpthreads `
+  --libstdcxx-source <gcc-source>/libstdc++-v3
+```
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -339,9 +370,10 @@ vector's encoding, simultaneous first reads and separation from live lookups.
   is now checked by the wide C++ header contract. Other extended headers and the
   C++ runtime still need qualification under the same contract before adoption;
   passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
-- WFC's full GCC build still needs broader C++ header coverage, concurrent
-  runtime and DLL lifecycle qualification, and a stable build configuration.
-  Existing MSVC C++ binaries have a separate ABI backlog.
+- The GCC CLI build uses the static component libraries. The separately
+  distributed GNU-built runtime and control DLLs still need startup, loader
+  lifecycle, concurrency and ABI qualification. Existing MSVC C++ binaries
+  have a separate ABI backlog.
 - The file/regex link assessment identified the native wide filesystem family
   and MinGW numeric/stdio helpers. WCRT supplies the errno getter and setter,
   locale width, 64-bit stream and descriptor positioning, and bounded string lengths.

@@ -1,0 +1,21 @@
+% TC-0116 WFC command-line target against WCRT.
+\def\TCID{TC-0116}
+\def\TCTitle{GCC WFC command-line build and execution with WCRT}
+\def\TCPurpose{Verify REQ-0116 against the actual WFC source and libraries.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0116}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-gcc-wfc-cli.py}.}
+\def\TCTestTechnique{Controlled build, PE import audit and native execution.}
+\def\TCPreconditions{Native x64 Windows, GCC 16.2, matching GCC and Winpthreads
+sources, CMake, Ninja, WFC source and a packaged x64 WCRT DLL.}
+\def\TCEnvironment{Native x64 Windows with Debug and Release WCRT.}
+\def\TCAssumptions{The selected WFC checkout provides the command-line target.}
+\def\TCInputData{BASIC expressions, environment value and a local program.}
+\def\TCInitialState{Fresh controlled build workspace.}
+\def\TCProcedure{Build the CLI and dependencies, audit imports and exercise
+version reporting, expressions and BASIC file execution.}
+\def\TCExpectedResult{The CLI reports the expected results, and its C runtime
+imports resolve to WCRT.}
+\def\TCPostConditions{The executable and its input and result record are retained.}
+\TCTemplate

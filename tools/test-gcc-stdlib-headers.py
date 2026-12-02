@@ -15,6 +15,13 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
+FILE_ABI_TYPES = ("__codecvt_utf8_base", "__codecvt_utf16_base", "__codecvt_utf8_utf16_base",
+                  "basic_filebuf", "basic_ifstream", "basic_ofstream", "basic_fstream")
+
+
+def file_abi_flags():
+    return [f"-D{name}=__wcrt_{name.lstrip('_')}" for name in FILE_ABI_TYPES]
+
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -103,10 +110,7 @@ def main():
         file_objects = []
         if args.libstdcxx_source:
             # Keep WCRT's mbstate_t-dependent types distinct from the prebuilt GNU archive.
-            types = ("__codecvt_utf8_base", "__codecvt_utf16_base", "__codecvt_utf8_utf16_base",
-                     "basic_filebuf", "basic_ifstream", "basic_ofstream", "basic_fstream")
-            command += ["-DWCRT_GNU_FILE_STREAMS=1",
-                        *(f"-D{name}=__wcrt_{name.lstrip('_')}" for name in types)]
+            command += ["-DWCRT_GNU_FILE_STREAMS=1", *file_abi_flags()]
             file_objects = build_file_support(args.libstdcxx_source.resolve(strict=True),
                                               output, command, run, record)
         roots = [include, builtins, *thread_headers]
