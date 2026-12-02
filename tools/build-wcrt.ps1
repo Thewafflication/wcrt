@@ -131,6 +131,7 @@ $sources = @(
     'src/platform/windows/file.c', 'src/platform/windows/heap.c',
     'src/platform/windows/lock.c',
     'src/platform/windows/mman.c',
+    'src/platform/windows/ms_failure.c',
     'src/platform/windows/popen.c', 'src/platform/windows/posix_files.c',
     'src/platform/windows/process.c', 'src/platform/windows/pthread.c',
     'src/platform/windows/rand_s.c',

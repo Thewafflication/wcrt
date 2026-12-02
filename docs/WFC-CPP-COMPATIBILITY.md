@@ -493,6 +493,10 @@ for argument configuration and access. The WCRT console entry uses the
 same vector it exposes to the application. Native x86 and x64 source,
 static and DLL consumers passed. On x64, 924 command-line and mode
 comparisons matched the installed UCRT. ARM64 compiled and linked.
+[REQ-0136](req-0136-ms-runtime-failure.md) supplies the WFC DLL filter and
+fatal invalid-argument imports. Native x86 and x64 source, static and DLL
+tests passed. The filter dispositions and fast-failure status matched
+the installed UCRT on x64. ARM64 compiled and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

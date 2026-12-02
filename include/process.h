@@ -51,6 +51,9 @@ void __cdecl _cexit(void);
 void __cdecl _c_exit(void);
 /** @brief Configures the process's narrow argument count and vector. */
 errno_t __cdecl _configure_narrow_argv(_crt_argv_mode mode);
+struct _EXCEPTION_POINTERS;
+/** @brief Returns the C runtime's DLL startup exception disposition. */
+int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exception);
 /** @brief Registers a callback for normal process termination. */
 int __cdecl _crt_atexit(_PVFV function);
 /** @brief Registers a callback for quick process termination. */

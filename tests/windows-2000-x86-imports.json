@@ -92,6 +92,7 @@
       "Sleep",
       "SystemTimeToFileTime",
       "SystemTimeToTzSpecificLocalTime",
+      "TerminateProcess",
       "TryEnterCriticalSection",
       "TlsAlloc",
       "TlsFree",

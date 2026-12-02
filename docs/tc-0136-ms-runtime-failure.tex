@@ -1,0 +1,21 @@
+% TC-0136 Microsoft runtime failure entry points.
+\def\TCID{TC-0136}
+\def\TCTitle{DLL exception disposition and invalid argument termination}
+\def\TCPurpose{Verify the WFC startup imports in REQ-0136.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0136}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-failure.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{The runner can obtain a child process status.}
+\def\TCInputData{Native fault codes, an MSVC C++ code and a fatal argument call.}
+\def\TCInitialState{A fresh process for the exception filter and fatal call.}
+\def\TCProcedure{Install C signal handlers and call the DLL exception filter.
+In a separate process register an exit callback and invoke the fatal entry.}
+\def\TCExpectedResult{The filter continues the search without signal dispatch.
+The fatal call terminates with the expected Windows status before the exit
+callback can run.}
+\def\TCPostConditions{Both test processes have exited.}
+\TCTemplate

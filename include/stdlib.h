@@ -90,6 +90,9 @@ void *realloc(void *memory, size_t size);
 /** @brief Reports the size of a live allocation from WCRT's heap. */
 size_t __cdecl _msize(void *memory);
 void abort(void);
+/** @brief Terminates the process for an invalid Microsoft CRT argument. */
+void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
+    const wchar_t *file, unsigned int line, size_t reserved);
 int atexit(void (*function)(void));
 void exit(int status);
 /** @brief Returns the address of the configured narrow argument count. */
