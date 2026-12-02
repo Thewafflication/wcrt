@@ -899,15 +899,12 @@ int vsnprintf(char *destination, size_t size, const char *format,
 int _vsnprintf(char *destination, size_t size, const char *format,
     va_list arguments)
 {
-    struct wcrt_output output;
+    struct wcrt_output output = {0};
     int result;
     if (destination != NULL && size == 0) return -1;
-    output.stream = NULL;
     output.string = destination;
-    output.count = 0;
     output.limit = size;
     output.bounded = 1;
-    output.failed = 0;
     result = wcrt_format(&output, format, arguments);
     if (destination == NULL && size == 0) return result;
     if (result >= 0 && (size_t)result < size) destination[result] = '\0';
