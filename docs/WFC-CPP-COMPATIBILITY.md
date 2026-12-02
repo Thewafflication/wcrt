@@ -434,6 +434,14 @@ recorded in the evidence when it repins WCRT. [Legacy evidence](evidence/wfc-cpp
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
 the actual static-link and standard-library compile commands and diagnostics.
 
+The experimental GCC 17 snapshot for `aarch64-w64-mingw32` compiled and
+linked the language, wide, and narrow C++20 consumers against ARM64 WCRT.
+A static GNU throw/catch probe also linked using the compiler's SJLJ ABI.
+The four executables import WCRT and kernel32. Native Windows ARM64
+execution and the full WFC target graph still need coverage.
+[ARM64 link evidence](evidence/wfc-cpp/gcc-arm64-link.json)
+and [Arm GNU toolchain release](https://github.com/arm/gnu-toolchain-for-windows-on-arm64/releases/tag/v2026.11.28).
+
 An isolated x64 GCC source assessment also compiled WFC's x64 emitter,
 project loader and CLI entry translation units. The entry unit uses
 [`_dupenv_s`](req-0111-ms-dupenv-s.md), which now passes source, static and DLL

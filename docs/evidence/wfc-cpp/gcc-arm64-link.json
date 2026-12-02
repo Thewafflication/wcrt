@@ -1,0 +1,3671 @@
+{
+  "status": "LinkPass",
+  "architecture": "arm64",
+  "release": "https://github.com/arm/gnu-toolchain-for-windows-on-arm64/releases/tag/v2026.11.28",
+  "releaseAssetSha256": "0a6b94ba6a41fa8a8d0c5dcb612959109ef9dcfb1d9c180a5190606589959959",
+  "compilerBinarySha256": "1b29862ecfcd862964351e25bc90e24dc651bce1d66bdc6466d3abfa36dd6407",
+  "hostExecution": "Debian on x64 WSL, emulated AArch64 Linux GNU tools through QEMU user mode",
+  "profiles": {
+    "language": {
+      "test": "TC-0093",
+      "profile": "language",
+      "status": "LinkPass",
+      "scope": "C++20 language/WCRT DLL ABI only",
+      "excluded": [
+        "C++ startup",
+        "static WCRT archive",
+        "exceptions",
+        "RTTI",
+        "TLS",
+        "libstdc++"
+      ],
+      "commands": [
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "--version"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-dumpmachine"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "aarch64-w64-mingw32\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/integer-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-DWCRT_C89=1",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/integer-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/integer-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-DWCRT_C89=1",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/integer-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+            "-m",
+            "arm64",
+            "-d",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.def",
+            "-D",
+            "wcrt.dll",
+            "-l",
+            "<WCRT>/output/wfc-arm-gnu-probe/language-qualified/libwcrt.dll.a"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-fno-builtin",
+            "-Wno-error=attributes",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-DWCRT_DLL=1",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-c",
+            "<WCRT>/tests/cpp/language-consumer.cpp",
+            "-o",
+            "<WCRT>/output/wfc-arm-gnu-probe/language-qualified/language-consumer.o"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12,\n                 from <WCRT>/tests/cpp/language-consumer.cpp:12:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-nostdlib",
+            "-Wl,--entry,wcrt_cpp_entry",
+            "-Wl,--subsystem,console",
+            "<WCRT>/output/wfc-arm-gnu-probe/language-qualified/language-consumer.o",
+            "<WCRT>/output/wfc-arm-gnu-probe/language-qualified/libwcrt.dll.a",
+            "-lkernel32",
+            "-o",
+            "<WCRT>/output/wfc-arm-gnu-probe/language-qualified/language-consumer.exe"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "compiler": {
+        "path": "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "sha256": "f17c81b04956a0b59f4ca7d660f21090dd1cfab4b637d7c7a5081e99125c6d9c",
+        "version": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "target": "aarch64-w64-mingw32"
+      },
+      "architecture": "arm64",
+      "imports": [
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_stdout",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "atexit",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "exit",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fclose",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fflush",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fputs",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fread",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "free",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "malloc",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "rewind",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strcmp",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strcpy",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strlen",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "tmpfile",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcrt_errno",
+          "kind": "direct"
+        }
+      ],
+      "runtimeImports": [
+        {
+          "module": "kernel32.dll",
+          "symbol": "CloseHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateEventA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileMappingA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateMutexA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreatePipe",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateProcessA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateSemaphoreA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DeleteCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DeleteFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DuplicateHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "EnterCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FileTimeToLocalFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FileTimeToSystemTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindClose",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindFirstFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindFirstFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindNextFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindNextFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FlushFileBuffers",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FreeEnvironmentStringsW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FreeLibrary",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetConsoleMode",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentProcessId",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetEnvironmentStringsW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetEnvironmentVariableA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetExitCodeProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesExA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesExW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileInformationByHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileType",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFullPathNameA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetLastError",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetLogicalDrives",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetModuleHandleA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcAddress",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessAffinityMask",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessHeap",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessTimes",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetStdHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemInfo",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemTimeAsFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTempFileNameA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTempPathA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTimeZoneInformation",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapFree",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapReAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "InitializeCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "IsProcessorFeaturePresent",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LeaveCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LoadLibraryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LocalFileTimeToFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LockFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "MapViewOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "MoveFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReadFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReleaseMutex",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReleaseSemaphore",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "RemoveDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetEndOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetEvent",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileAttributesA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileAttributesW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFilePointer",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetHandleInformation",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetLastError",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "Sleep",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SystemTimeToFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SystemTimeToTzSpecificLocalTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsFree",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsGetValue",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsSetValue",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TryEnterCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "UnlockFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "UnmapViewOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WaitForSingleObject",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WideCharToMultiByte",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WriteFile",
+          "kind": "direct"
+        }
+      ],
+      "executableSha256": "f2d456d0653bc3f9cbaeea893ad1c8857dec2d1fa2b9ddf8230583073bda9fca",
+      "inputs": [
+        {
+          "path": "<WCRT>/tests/cpp/language-consumer.cpp",
+          "sha256": "a27732afefd9e3cc790bd61c576497b048afe0d53a7ba7c0aad3498a559b4533"
+        },
+        {
+          "path": "<WCRT>/tools/test-gcc-cpp-consumer.py",
+          "sha256": "75ce06f95922ea5103cd683076941d3606d2b0ccd5ed6c093cd6c48c569163bf"
+        },
+        {
+          "path": "<WCRT>/tools/inventory-wfc-imports.py",
+          "sha256": "bd5389e8e1ffb1cb355eb23ddbcfd9188c31e950a77f42a32d36151defc539d1"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.dll",
+          "sha256": "faae14b172390e0367e9e5876c3dcbbe76c76124d53bd8e963d2605057eb391a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.def",
+          "sha256": "97be7e8f79c8f66d9323204d110311d45d7297edc1833f02366777c2e00fffcd"
+        },
+        {
+          "path": "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+          "sha256": "60531913bef848a075447c5aab58a66a7cc9eb44bad36d9642a3cdac87fc8437"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/assert.h",
+          "sha256": "18eec6bccebb1b91439a9a6b7a08a270380747c9d3c4de10e218eadb9dad22f1"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/complex.h",
+          "sha256": "399c8464316e14ad643d36fc8f499ea364011b382739c6e002b9bceb6ef291d7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/ctype.h",
+          "sha256": "15908e85792cb357f410df1c3adebe64a6f203fe7fecb90d3e610c0d075183bc"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/direct.h",
+          "sha256": "8e3b11a75c1d81489d281dce848a9360ce58e19b50f1a7548d8ee9cdd95495c8"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/dirent.h",
+          "sha256": "accb42936246d746968928b43ebc19214862458ffb1080c6515370ea8e47c7a7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/errno.h",
+          "sha256": "1d3cc44665b07b16cb99a514ad730b3995e9f08cc7fed626b2efd041b4f3da6f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fcntl.h",
+          "sha256": "17b206e684b2d18fc2af7537bac8070be81de1b889394132fb9e85d74dda48c0"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fenv.h",
+          "sha256": "d8d0342bdf55fdf1230b4f09b944acd0cf521c2b22cf3cad2cc369aef59a1365"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/float.h",
+          "sha256": "bf3916f92c0b7284165915306e9d66e54ec6df2727da80cd55adb8e08b3bacb2"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fnmatch.h",
+          "sha256": "e64a964333b7977dc57577450f80c1a46415cce364d3c0c59ba2650f47864487"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/getopt.h",
+          "sha256": "2895d9629bc057832d52afa71aa478d09b9ff7653deff7a9baf7642831dd23bd"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/inttypes.h",
+          "sha256": "78b3498434d42260fecf3b0b24f85185a639dec69ebf7160b182002d15ea7c1d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/io.h",
+          "sha256": "b2da725d070cc3e4f5fd895f96a7c5bd757a97be226f90157f35ad046ecb3b3d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/iso646.h",
+          "sha256": "8e34b068ba30dc83e5024f51697edc683dcf0e8faa4cb14ad755332f7db0973c"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/limits.h",
+          "sha256": "c9a8f8a08832b0728cbfb7b7a12e5ac7c5cabda6a4f049af51d40f88bd734677"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/locale.h",
+          "sha256": "4957c899ef1f6103c0615d77287f39c00af7e3b9ea1f7ebc7b31273ec5e2d204"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/math.h",
+          "sha256": "697ed25f8afb2b51f25ef4ce85e9b28b60e30dfecad10546f1c738ea710c1d6e"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/memory.h",
+          "sha256": "8bdc1f15d75fd231a38df30138ea74c412860fed851756f6940260e8f2570946"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/process.h",
+          "sha256": "e1aa2c035af1d986f09c5ad138be40ba0900d532902b7883dc49c8c47b1bfa1b"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/pthread.h",
+          "sha256": "459f67b5401a6043bc0cc7b67f1ece37ad58494f6a8e089f9f88f00f45f75d5f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/setjmp.h",
+          "sha256": "2feb16571280ad3e74bd8cdbe9697834377b07f56f27e1d2a0f56c6fd0056d62"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/share.h",
+          "sha256": "49cee5b36c2f9a575ead7625d44ce6633c09ac9f7e127826a8e16e5b1a302f85"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/signal.h",
+          "sha256": "5fd0597c12fc50a6bce952a7438303bd6b5e451e15a42c3e05bd3822f4b60648"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdarg.h",
+          "sha256": "28c0c3b5fbb5573a452ff9a681c3059e784d2b06fae9002342f6af9824d076f9"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdbool.h",
+          "sha256": "ccddc23d2f9ebdcfe6d78e72c308b1cd48702c54b059566a48ebb8503ac70541"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stddef.h",
+          "sha256": "d4eab87106b49a298758f4eab0ecca1a9d1c768d0d10883c6faf930c6758685d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdint.h",
+          "sha256": "ed43e25aa1bd856a7e7903a8f9158106cc08e1bc5bd906427c959423b9cc25c7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdio.h",
+          "sha256": "4118aa18b61e0c6d1697919872f6bd175b9947610dc542cee23dc7e16797b472"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h",
+          "sha256": "1a0882178492ac092d1fb61851b80f55cf82a562abd136f7be547216f7a74b07"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h",
+          "sha256": "38be8a6dfe5b4dacf50332ee0f2fe56194b21e59a0ce8bbd5cd48ef750119c40"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/strings.h",
+          "sha256": "5312748b0e57b3babc86d41ad99111f81fdcda0e44f77d44cbf640986329adbf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/locking.h",
+          "sha256": "801a3c80ab99110131830a62baec834f92ef4c42088947a8cb35b18fe44ab496"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/mman.h",
+          "sha256": "8b389aded43dbf0997f3afe27be713b6029d7aa54158f3c010bf82fafebbb434"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/param.h",
+          "sha256": "4708052f3899b5b31042ce2abb21bed6487a81e9f69f0eab7289831de5d04e7a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/stat.h",
+          "sha256": "7f831bed86738275bad57b158585eda5facb7dd3bf890a5401f6677c3f0e5019"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/time.h",
+          "sha256": "f3cd686c2f6c159e2f5680939abbff2ff5b1245c1af6a91eed51e890b9d42aaf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/types.h",
+          "sha256": "3433affc13bfd3d9ecbed55c20e89a5fb21a38675a018747b81157781129d740"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/utime.h",
+          "sha256": "532279eb6c594039ded8a8fce414d72c65ea1a8727c05e3de263b391d68e0c38"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/tgmath.h",
+          "sha256": "97734c7bffa0db03f232dd72461fdad9e5022d5d0ff247a8c4d154dc568a0f4f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/time.h",
+          "sha256": "48897ce009ca0b1a2d817c17a701622c620c313bdc29c9245578741d50a1e77a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/unistd.h",
+          "sha256": "bb053e70d65343194337d798e2a2e5aca824bc408644c3306aa7ecf38262c60e"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/utime.h",
+          "sha256": "4e542b9358ad6796bdf5eaf92128a55bc5eee06fc228b51cfd5b8b34f05bf7ba"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h",
+          "sha256": "f846751ae318fbe1837ba961f02f80d485fe92cc84eaca228e958f0f0f422c07"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/cpp_abi.h",
+          "sha256": "bea4eefb989d8f481256a4e062e433c02a8906230553c52b8b0663f1b7eee3fc"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/cpu.h",
+          "sha256": "4650109ea435b3e189f479ca2e9c37cd0762e27e7e6bed514579b69779e74037"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/gnu_crt.h",
+          "sha256": "72911e812e41dd1589d61c53e560a221cdf3dacb3219c8555ae9d93f613c76a4"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h",
+          "sha256": "edbe0c4646f3a38daca1d8ea08b044c1c72bf2db1b3cf533fba26ff3049673bf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_types.h",
+          "sha256": "563eef7f365ac6bbee65ab1cd2b531592552b5840fe2c5df7a157499eadadf0a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/restrict.h",
+          "sha256": "9d64e673479129f949e5e6a41bacfb03d54fcbd3535a5fe7a927374d9ee3c80f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/thread_pool.h",
+          "sha256": "03104c2ff2f41c98ef748126230cfcbb5c16a47f04697934bfa9cf9c4e761534"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h",
+          "sha256": "f14424e208a52128385256b3b6f7f9b6100fef4e71fc90d30712a97e76c0f74c"
+        },
+        {
+          "path": "<WCRT>/tests/cpp/integer-headers.cpp",
+          "sha256": "9c63144fcf021815bb59de5d9a105356880e4722479b00bcd9d239ec98b77a00"
+        }
+      ]
+    },
+    "wide": {
+      "test": "TC-0094",
+      "profile": "wide",
+      "status": "LinkPass",
+      "scope": "C++20 wide/WCRT DLL ABI only",
+      "excluded": [
+        "C++ startup",
+        "static WCRT archive",
+        "exceptions",
+        "RTTI",
+        "TLS",
+        "libstdc++"
+      ],
+      "commands": [
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "--version"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-dumpmachine"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "aarch64-w64-mingw32\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/wide-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/tests/cpp/wide-headers.cpp:2:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-DWCRT_C89=1",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/wide-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/tests/cpp/wide-headers.cpp:2:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:36:78: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h:13:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/wide-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/tests/cpp/wide-headers.cpp:2:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-DWCRT_C89=1",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/wide-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/tests/cpp/wide-headers.cpp:2:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:36:78: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h:13:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+            "-m",
+            "arm64",
+            "-d",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.def",
+            "-D",
+            "wcrt.dll",
+            "-l",
+            "<WCRT>/output/wfc-arm-gnu-probe/wide-qualified/libwcrt.dll.a"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-fno-builtin",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-DWCRT_DLL=1",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-c",
+            "<WCRT>/tests/cpp/wide-consumer.cpp",
+            "-o",
+            "<WCRT>/output/wfc-arm-gnu-probe/wide-qualified/wide-consumer.o"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:9,\n                 from <WCRT>/tests/cpp/wide-consumer.cpp:2:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\nIn file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h:19:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h:34:63: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   34 | int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);\n      |                                                               ^"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-nostdlib",
+            "-Wl,--entry,wcrt_cpp_entry",
+            "-Wl,--subsystem,console",
+            "<WCRT>/output/wfc-arm-gnu-probe/wide-qualified/wide-consumer.o",
+            "<WCRT>/output/wfc-arm-gnu-probe/wide-qualified/libwcrt.dll.a",
+            "-lkernel32",
+            "-o",
+            "<WCRT>/output/wfc-arm-gnu-probe/wide-qualified/wide-consumer.exe"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "compiler": {
+        "path": "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "sha256": "f17c81b04956a0b59f4ca7d660f21090dd1cfab4b637d7c7a5081e99125c6d9c",
+        "version": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "target": "aarch64-w64-mingw32"
+      },
+      "architecture": "arm64",
+      "imports": [
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_stdout",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "btowc",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "exit",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fclose",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fflush",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fgetws",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fputs",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fputws",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "iswalpha",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "iswctype",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "mbrtowc",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "mbsinit",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "rewind",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "swprintf",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "swscanf",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "tmpfile",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "towctrans",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "towlower",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "towupper",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcrt_errno",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcrtomb",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcscmp",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcscpy",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcslen",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcstold",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcstoll",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcstoull",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wctob",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wctrans",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wctype",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wmemcmp",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wmemmove",
+          "kind": "direct"
+        }
+      ],
+      "runtimeImports": [
+        {
+          "module": "kernel32.dll",
+          "symbol": "CloseHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateEventA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileMappingA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateMutexA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreatePipe",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateProcessA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateSemaphoreA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DeleteCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DeleteFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DuplicateHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "EnterCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FileTimeToLocalFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FileTimeToSystemTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindClose",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindFirstFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindFirstFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindNextFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindNextFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FlushFileBuffers",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FreeEnvironmentStringsW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FreeLibrary",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetConsoleMode",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentProcessId",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetEnvironmentStringsW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetEnvironmentVariableA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetExitCodeProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesExA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesExW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileInformationByHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileType",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFullPathNameA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetLastError",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetLogicalDrives",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetModuleHandleA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcAddress",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessAffinityMask",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessHeap",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessTimes",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetStdHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemInfo",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemTimeAsFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTempFileNameA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTempPathA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTimeZoneInformation",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapFree",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapReAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "InitializeCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "IsProcessorFeaturePresent",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LeaveCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LoadLibraryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LocalFileTimeToFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LockFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "MapViewOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "MoveFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReadFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReleaseMutex",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReleaseSemaphore",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "RemoveDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetEndOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetEvent",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileAttributesA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileAttributesW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFilePointer",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetHandleInformation",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetLastError",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "Sleep",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SystemTimeToFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SystemTimeToTzSpecificLocalTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsFree",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsGetValue",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsSetValue",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TryEnterCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "UnlockFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "UnmapViewOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WaitForSingleObject",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WideCharToMultiByte",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WriteFile",
+          "kind": "direct"
+        }
+      ],
+      "executableSha256": "4abf216f77397860b252ef0ed191f569ff25dc698b6014ef4ea244191dc01f8e",
+      "inputs": [
+        {
+          "path": "<WCRT>/tests/cpp/wide-consumer.cpp",
+          "sha256": "401278306554759e2feaa8db8f1f2e01616de6eae4ed295f691d96629c64918f"
+        },
+        {
+          "path": "<WCRT>/tools/test-gcc-cpp-consumer.py",
+          "sha256": "c174bfbbecb5caf0c8e55d9f8c481e0100f9e8a7aa22c9d2d8c130807ae78cf4"
+        },
+        {
+          "path": "<WCRT>/tools/inventory-wfc-imports.py",
+          "sha256": "bd5389e8e1ffb1cb355eb23ddbcfd9188c31e950a77f42a32d36151defc539d1"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.dll",
+          "sha256": "faae14b172390e0367e9e5876c3dcbbe76c76124d53bd8e963d2605057eb391a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.def",
+          "sha256": "97be7e8f79c8f66d9323204d110311d45d7297edc1833f02366777c2e00fffcd"
+        },
+        {
+          "path": "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+          "sha256": "60531913bef848a075447c5aab58a66a7cc9eb44bad36d9642a3cdac87fc8437"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/assert.h",
+          "sha256": "18eec6bccebb1b91439a9a6b7a08a270380747c9d3c4de10e218eadb9dad22f1"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/complex.h",
+          "sha256": "399c8464316e14ad643d36fc8f499ea364011b382739c6e002b9bceb6ef291d7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/ctype.h",
+          "sha256": "15908e85792cb357f410df1c3adebe64a6f203fe7fecb90d3e610c0d075183bc"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/direct.h",
+          "sha256": "8e3b11a75c1d81489d281dce848a9360ce58e19b50f1a7548d8ee9cdd95495c8"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/dirent.h",
+          "sha256": "accb42936246d746968928b43ebc19214862458ffb1080c6515370ea8e47c7a7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/errno.h",
+          "sha256": "1d3cc44665b07b16cb99a514ad730b3995e9f08cc7fed626b2efd041b4f3da6f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fcntl.h",
+          "sha256": "17b206e684b2d18fc2af7537bac8070be81de1b889394132fb9e85d74dda48c0"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fenv.h",
+          "sha256": "d8d0342bdf55fdf1230b4f09b944acd0cf521c2b22cf3cad2cc369aef59a1365"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/float.h",
+          "sha256": "bf3916f92c0b7284165915306e9d66e54ec6df2727da80cd55adb8e08b3bacb2"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fnmatch.h",
+          "sha256": "e64a964333b7977dc57577450f80c1a46415cce364d3c0c59ba2650f47864487"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/getopt.h",
+          "sha256": "2895d9629bc057832d52afa71aa478d09b9ff7653deff7a9baf7642831dd23bd"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/inttypes.h",
+          "sha256": "78b3498434d42260fecf3b0b24f85185a639dec69ebf7160b182002d15ea7c1d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/io.h",
+          "sha256": "b2da725d070cc3e4f5fd895f96a7c5bd757a97be226f90157f35ad046ecb3b3d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/iso646.h",
+          "sha256": "8e34b068ba30dc83e5024f51697edc683dcf0e8faa4cb14ad755332f7db0973c"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/limits.h",
+          "sha256": "c9a8f8a08832b0728cbfb7b7a12e5ac7c5cabda6a4f049af51d40f88bd734677"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/locale.h",
+          "sha256": "4957c899ef1f6103c0615d77287f39c00af7e3b9ea1f7ebc7b31273ec5e2d204"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/math.h",
+          "sha256": "697ed25f8afb2b51f25ef4ce85e9b28b60e30dfecad10546f1c738ea710c1d6e"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/memory.h",
+          "sha256": "8bdc1f15d75fd231a38df30138ea74c412860fed851756f6940260e8f2570946"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/process.h",
+          "sha256": "e1aa2c035af1d986f09c5ad138be40ba0900d532902b7883dc49c8c47b1bfa1b"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/pthread.h",
+          "sha256": "459f67b5401a6043bc0cc7b67f1ece37ad58494f6a8e089f9f88f00f45f75d5f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/setjmp.h",
+          "sha256": "2feb16571280ad3e74bd8cdbe9697834377b07f56f27e1d2a0f56c6fd0056d62"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/share.h",
+          "sha256": "49cee5b36c2f9a575ead7625d44ce6633c09ac9f7e127826a8e16e5b1a302f85"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/signal.h",
+          "sha256": "5fd0597c12fc50a6bce952a7438303bd6b5e451e15a42c3e05bd3822f4b60648"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdarg.h",
+          "sha256": "28c0c3b5fbb5573a452ff9a681c3059e784d2b06fae9002342f6af9824d076f9"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdbool.h",
+          "sha256": "ccddc23d2f9ebdcfe6d78e72c308b1cd48702c54b059566a48ebb8503ac70541"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stddef.h",
+          "sha256": "d4eab87106b49a298758f4eab0ecca1a9d1c768d0d10883c6faf930c6758685d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdint.h",
+          "sha256": "ed43e25aa1bd856a7e7903a8f9158106cc08e1bc5bd906427c959423b9cc25c7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdio.h",
+          "sha256": "4118aa18b61e0c6d1697919872f6bd175b9947610dc542cee23dc7e16797b472"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h",
+          "sha256": "1a0882178492ac092d1fb61851b80f55cf82a562abd136f7be547216f7a74b07"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h",
+          "sha256": "38be8a6dfe5b4dacf50332ee0f2fe56194b21e59a0ce8bbd5cd48ef750119c40"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/strings.h",
+          "sha256": "5312748b0e57b3babc86d41ad99111f81fdcda0e44f77d44cbf640986329adbf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/locking.h",
+          "sha256": "801a3c80ab99110131830a62baec834f92ef4c42088947a8cb35b18fe44ab496"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/mman.h",
+          "sha256": "8b389aded43dbf0997f3afe27be713b6029d7aa54158f3c010bf82fafebbb434"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/param.h",
+          "sha256": "4708052f3899b5b31042ce2abb21bed6487a81e9f69f0eab7289831de5d04e7a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/stat.h",
+          "sha256": "7f831bed86738275bad57b158585eda5facb7dd3bf890a5401f6677c3f0e5019"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/time.h",
+          "sha256": "f3cd686c2f6c159e2f5680939abbff2ff5b1245c1af6a91eed51e890b9d42aaf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/types.h",
+          "sha256": "3433affc13bfd3d9ecbed55c20e89a5fb21a38675a018747b81157781129d740"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/utime.h",
+          "sha256": "532279eb6c594039ded8a8fce414d72c65ea1a8727c05e3de263b391d68e0c38"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/tgmath.h",
+          "sha256": "97734c7bffa0db03f232dd72461fdad9e5022d5d0ff247a8c4d154dc568a0f4f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/time.h",
+          "sha256": "48897ce009ca0b1a2d817c17a701622c620c313bdc29c9245578741d50a1e77a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/unistd.h",
+          "sha256": "bb053e70d65343194337d798e2a2e5aca824bc408644c3306aa7ecf38262c60e"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/utime.h",
+          "sha256": "4e542b9358ad6796bdf5eaf92128a55bc5eee06fc228b51cfd5b8b34f05bf7ba"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h",
+          "sha256": "f846751ae318fbe1837ba961f02f80d485fe92cc84eaca228e958f0f0f422c07"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/cpp_abi.h",
+          "sha256": "bea4eefb989d8f481256a4e062e433c02a8906230553c52b8b0663f1b7eee3fc"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/cpu.h",
+          "sha256": "4650109ea435b3e189f479ca2e9c37cd0762e27e7e6bed514579b69779e74037"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/gnu_crt.h",
+          "sha256": "72911e812e41dd1589d61c53e560a221cdf3dacb3219c8555ae9d93f613c76a4"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h",
+          "sha256": "edbe0c4646f3a38daca1d8ea08b044c1c72bf2db1b3cf533fba26ff3049673bf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_types.h",
+          "sha256": "563eef7f365ac6bbee65ab1cd2b531592552b5840fe2c5df7a157499eadadf0a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/restrict.h",
+          "sha256": "9d64e673479129f949e5e6a41bacfb03d54fcbd3535a5fe7a927374d9ee3c80f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/thread_pool.h",
+          "sha256": "03104c2ff2f41c98ef748126230cfcbb5c16a47f04697934bfa9cf9c4e761534"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h",
+          "sha256": "f14424e208a52128385256b3b6f7f9b6100fef4e71fc90d30712a97e76c0f74c"
+        },
+        {
+          "path": "<WCRT>/tests/cpp/wide-headers.cpp",
+          "sha256": "0358b3baf51b734e7afe1462f0f724573c9e6ea08cf00cd8f1f0a4b67afbb127"
+        }
+      ]
+    },
+    "narrow": {
+      "test": "TC-0095",
+      "profile": "narrow",
+      "status": "LinkPass",
+      "scope": "C++20 narrow/WCRT DLL ABI only",
+      "excluded": [
+        "C++ startup",
+        "static WCRT archive",
+        "exceptions",
+        "RTTI",
+        "TLS",
+        "libstdc++"
+      ],
+      "commands": [
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "--version"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-dumpmachine"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "aarch64-w64-mingw32\n",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/narrow-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12,\n                 from <WCRT>/tests/cpp/narrow-headers.cpp:6:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-DWCRT_C89=1",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/narrow-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12,\n                 from <WCRT>/tests/cpp/narrow-headers.cpp:6:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/ctype.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/limits.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdarg.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdio.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++11",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   85 | void __cdecl _swab(char *source, char *destination, int count);"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/narrow-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12,\n                 from <WCRT>/tests/cpp/narrow-headers.cpp:6:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-DWCRT_C89=1",
+            "-fsyntax-only",
+            "<WCRT>/tests/cpp/narrow-headers.cpp"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12,\n                 from <WCRT>/tests/cpp/narrow-headers.cpp:6:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/ctype.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/limits.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdarg.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdio.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-fno-builtin",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic-errors",
+            "-nostdinc",
+            "-nostdinc++",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   85 | void __cdecl _swab(char *source, char *destination, int count);"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+            "-m",
+            "arm64",
+            "-d",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.def",
+            "-D",
+            "wcrt.dll",
+            "-l",
+            "<WCRT>/output/wfc-arm-gnu-probe/narrow-qualified/libwcrt.dll.a"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-std=c++20",
+            "-Wno-error=attributes",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-fno-builtin",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fno-exceptions",
+            "-fno-rtti",
+            "-DWCRT_DLL=1",
+            "-I",
+            "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include",
+            "-c",
+            "<WCRT>/tests/cpp/narrow-consumer.cpp",
+            "-o",
+            "<WCRT>/output/wfc-arm-gnu-probe/narrow-qualified/narrow-consumer.o"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": "In file included from <WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:12,\n                 from <WCRT>/tests/cpp/narrow-consumer.cpp:8:\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:14:80: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   14 |     const wchar_t *directory, const wchar_t *filename, const wchar_t *extension);\n      |                                                                                ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h:17:50: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   17 |     wchar_t *extension, size_t extension_capacity);\n      |                                                  ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:51:36: warning: 'cdecl' attribute directive ignored [-Wattributes]\n   51 | errno_t __cdecl _set_fmode(int mode);\n      |                                    ^\n<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h:85:62: warning: 'cdecl' attribute directive ignored [-Wattributes]"
+        },
+        {
+          "arguments": [
+            "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+            "-nostdlib",
+            "-Wl,--entry,wcrt_cpp_entry",
+            "-Wl,--subsystem,console",
+            "<WCRT>/output/wfc-arm-gnu-probe/narrow-qualified/narrow-consumer.o",
+            "<WCRT>/output/wfc-arm-gnu-probe/narrow-qualified/libwcrt.dll.a",
+            "-lkernel32",
+            "-o",
+            "<WCRT>/output/wfc-arm-gnu-probe/narrow-qualified/narrow-consumer.exe"
+          ],
+          "exitCode": 0,
+          "expectedFailure": false,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "compiler": {
+        "path": "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-g++",
+        "sha256": "f17c81b04956a0b59f4ca7d660f21090dd1cfab4b637d7c7a5081e99125c6d9c",
+        "version": "aarch64-w64-mingw32-g++ (GCC) 17.0.0 20261128 (experimental)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "target": "aarch64-w64-mingw32"
+      },
+      "architecture": "arm64",
+      "imports": [
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "__wcrt_stdout",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "atoll",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "exit",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fclose",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fflush",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "fputs",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "free",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "isblank",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "llabs",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "lldiv",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "malloc",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "rewind",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "snprintf",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strcmp",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strtof",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strtold",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strtoll",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "strtoull",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "tmpfile",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "vfscanf",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "vsnprintf",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "vsscanf",
+          "kind": "direct"
+        },
+        {
+          "module": "wcrt.dll",
+          "symbol": "wcrt_errno",
+          "kind": "direct"
+        }
+      ],
+      "runtimeImports": [
+        {
+          "module": "kernel32.dll",
+          "symbol": "CloseHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateEventA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileMappingA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateMutexA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreatePipe",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateProcessA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateSemaphoreA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "CreateThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DeleteCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DeleteFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "DuplicateHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "EnterCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ExitThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FileTimeToLocalFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FileTimeToSystemTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindClose",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindFirstFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindFirstFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindNextFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FindNextFileW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FlushFileBuffers",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FreeEnvironmentStringsW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "FreeLibrary",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetConsoleMode",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentProcessId",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetCurrentThread",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetEnvironmentStringsW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetEnvironmentVariableA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetExitCodeProcess",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesExA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesExW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileAttributesW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileInformationByHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFileType",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetFullPathNameA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetLastError",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetLogicalDrives",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetModuleHandleA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcAddress",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessAffinityMask",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessHeap",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetProcessTimes",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetStdHandle",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemInfo",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetSystemTimeAsFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTempFileNameA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTempPathA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "GetTimeZoneInformation",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapFree",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "HeapReAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "InitializeCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "IsProcessorFeaturePresent",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LeaveCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LoadLibraryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LocalFileTimeToFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "LockFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "MapViewOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "MoveFileA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReadFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReleaseMutex",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "ReleaseSemaphore",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "RemoveDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetEndOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetEvent",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileAttributesA",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileAttributesW",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFilePointer",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetHandleInformation",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SetLastError",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "Sleep",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SystemTimeToFileTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "SystemTimeToTzSpecificLocalTime",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsAlloc",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsFree",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsGetValue",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TlsSetValue",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "TryEnterCriticalSection",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "UnlockFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "UnmapViewOfFile",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WaitForSingleObject",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WideCharToMultiByte",
+          "kind": "direct"
+        },
+        {
+          "module": "kernel32.dll",
+          "symbol": "WriteFile",
+          "kind": "direct"
+        }
+      ],
+      "executableSha256": "6c6d1270e8ad78ddd243db4a997b5731baa448d6ad266badd49939a78e652eb6",
+      "inputs": [
+        {
+          "path": "<WCRT>/tests/cpp/narrow-consumer.cpp",
+          "sha256": "23ebbf7ce9b308b0bae3b27d631f7362a6765412308c57000e9c243c1fd29b6e"
+        },
+        {
+          "path": "<WCRT>/tools/test-gcc-cpp-consumer.py",
+          "sha256": "c174bfbbecb5caf0c8e55d9f8c481e0100f9e8a7aa22c9d2d8c130807ae78cf4"
+        },
+        {
+          "path": "<WCRT>/tools/inventory-wfc-imports.py",
+          "sha256": "bd5389e8e1ffb1cb355eb23ddbcfd9188c31e950a77f42a32d36151defc539d1"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.dll",
+          "sha256": "faae14b172390e0367e9e5876c3dcbbe76c76124d53bd8e963d2605057eb391a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/wcrt.def",
+          "sha256": "97be7e8f79c8f66d9323204d110311d45d7297edc1833f02366777c2e00fffcd"
+        },
+        {
+          "path": "<WCRT>/output/wfc-arm-gnu-probe/wrappers/arm-dlltool",
+          "sha256": "60531913bef848a075447c5aab58a66a7cc9eb44bad36d9642a3cdac87fc8437"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/assert.h",
+          "sha256": "18eec6bccebb1b91439a9a6b7a08a270380747c9d3c4de10e218eadb9dad22f1"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/complex.h",
+          "sha256": "399c8464316e14ad643d36fc8f499ea364011b382739c6e002b9bceb6ef291d7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/ctype.h",
+          "sha256": "15908e85792cb357f410df1c3adebe64a6f203fe7fecb90d3e610c0d075183bc"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/direct.h",
+          "sha256": "8e3b11a75c1d81489d281dce848a9360ce58e19b50f1a7548d8ee9cdd95495c8"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/dirent.h",
+          "sha256": "accb42936246d746968928b43ebc19214862458ffb1080c6515370ea8e47c7a7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/errno.h",
+          "sha256": "1d3cc44665b07b16cb99a514ad730b3995e9f08cc7fed626b2efd041b4f3da6f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fcntl.h",
+          "sha256": "17b206e684b2d18fc2af7537bac8070be81de1b889394132fb9e85d74dda48c0"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fenv.h",
+          "sha256": "d8d0342bdf55fdf1230b4f09b944acd0cf521c2b22cf3cad2cc369aef59a1365"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/float.h",
+          "sha256": "bf3916f92c0b7284165915306e9d66e54ec6df2727da80cd55adb8e08b3bacb2"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/fnmatch.h",
+          "sha256": "e64a964333b7977dc57577450f80c1a46415cce364d3c0c59ba2650f47864487"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/getopt.h",
+          "sha256": "2895d9629bc057832d52afa71aa478d09b9ff7653deff7a9baf7642831dd23bd"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/inttypes.h",
+          "sha256": "78b3498434d42260fecf3b0b24f85185a639dec69ebf7160b182002d15ea7c1d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/io.h",
+          "sha256": "b2da725d070cc3e4f5fd895f96a7c5bd757a97be226f90157f35ad046ecb3b3d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/iso646.h",
+          "sha256": "8e34b068ba30dc83e5024f51697edc683dcf0e8faa4cb14ad755332f7db0973c"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/limits.h",
+          "sha256": "c9a8f8a08832b0728cbfb7b7a12e5ac7c5cabda6a4f049af51d40f88bd734677"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/locale.h",
+          "sha256": "4957c899ef1f6103c0615d77287f39c00af7e3b9ea1f7ebc7b31273ec5e2d204"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/math.h",
+          "sha256": "697ed25f8afb2b51f25ef4ce85e9b28b60e30dfecad10546f1c738ea710c1d6e"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/memory.h",
+          "sha256": "8bdc1f15d75fd231a38df30138ea74c412860fed851756f6940260e8f2570946"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/process.h",
+          "sha256": "e1aa2c035af1d986f09c5ad138be40ba0900d532902b7883dc49c8c47b1bfa1b"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/pthread.h",
+          "sha256": "459f67b5401a6043bc0cc7b67f1ece37ad58494f6a8e089f9f88f00f45f75d5f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/setjmp.h",
+          "sha256": "2feb16571280ad3e74bd8cdbe9697834377b07f56f27e1d2a0f56c6fd0056d62"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/share.h",
+          "sha256": "49cee5b36c2f9a575ead7625d44ce6633c09ac9f7e127826a8e16e5b1a302f85"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/signal.h",
+          "sha256": "5fd0597c12fc50a6bce952a7438303bd6b5e451e15a42c3e05bd3822f4b60648"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdarg.h",
+          "sha256": "28c0c3b5fbb5573a452ff9a681c3059e784d2b06fae9002342f6af9824d076f9"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdbool.h",
+          "sha256": "ccddc23d2f9ebdcfe6d78e72c308b1cd48702c54b059566a48ebb8503ac70541"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stddef.h",
+          "sha256": "d4eab87106b49a298758f4eab0ecca1a9d1c768d0d10883c6faf930c6758685d"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdint.h",
+          "sha256": "ed43e25aa1bd856a7e7903a8f9158106cc08e1bc5bd906427c959423b9cc25c7"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdio.h",
+          "sha256": "4118aa18b61e0c6d1697919872f6bd175b9947610dc542cee23dc7e16797b472"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/stdlib.h",
+          "sha256": "1a0882178492ac092d1fb61851b80f55cf82a562abd136f7be547216f7a74b07"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/string.h",
+          "sha256": "38be8a6dfe5b4dacf50332ee0f2fe56194b21e59a0ce8bbd5cd48ef750119c40"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/strings.h",
+          "sha256": "5312748b0e57b3babc86d41ad99111f81fdcda0e44f77d44cbf640986329adbf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/locking.h",
+          "sha256": "801a3c80ab99110131830a62baec834f92ef4c42088947a8cb35b18fe44ab496"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/mman.h",
+          "sha256": "8b389aded43dbf0997f3afe27be713b6029d7aa54158f3c010bf82fafebbb434"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/param.h",
+          "sha256": "4708052f3899b5b31042ce2abb21bed6487a81e9f69f0eab7289831de5d04e7a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/stat.h",
+          "sha256": "7f831bed86738275bad57b158585eda5facb7dd3bf890a5401f6677c3f0e5019"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/time.h",
+          "sha256": "f3cd686c2f6c159e2f5680939abbff2ff5b1245c1af6a91eed51e890b9d42aaf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/types.h",
+          "sha256": "3433affc13bfd3d9ecbed55c20e89a5fb21a38675a018747b81157781129d740"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/sys/utime.h",
+          "sha256": "532279eb6c594039ded8a8fce414d72c65ea1a8727c05e3de263b391d68e0c38"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/tgmath.h",
+          "sha256": "97734c7bffa0db03f232dd72461fdad9e5022d5d0ff247a8c4d154dc568a0f4f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/time.h",
+          "sha256": "48897ce009ca0b1a2d817c17a701622c620c313bdc29c9245578741d50a1e77a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/unistd.h",
+          "sha256": "bb053e70d65343194337d798e2a2e5aca824bc408644c3306aa7ecf38262c60e"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/utime.h",
+          "sha256": "4e542b9358ad6796bdf5eaf92128a55bc5eee06fc228b51cfd5b8b34f05bf7ba"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wchar.h",
+          "sha256": "f846751ae318fbe1837ba961f02f80d485fe92cc84eaca228e958f0f0f422c07"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/cpp_abi.h",
+          "sha256": "bea4eefb989d8f481256a4e062e433c02a8906230553c52b8b0663f1b7eee3fc"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/cpu.h",
+          "sha256": "4650109ea435b3e189f479ca2e9c37cd0762e27e7e6bed514579b69779e74037"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/gnu_crt.h",
+          "sha256": "72911e812e41dd1589d61c53e560a221cdf3dacb3219c8555ae9d93f613c76a4"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_path.h",
+          "sha256": "edbe0c4646f3a38daca1d8ea08b044c1c72bf2db1b3cf533fba26ff3049673bf"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/ms_types.h",
+          "sha256": "563eef7f365ac6bbee65ab1cd2b531592552b5840fe2c5df7a157499eadadf0a"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/restrict.h",
+          "sha256": "9d64e673479129f949e5e6a41bacfb03d54fcbd3535a5fe7a927374d9ee3c80f"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wcrt/thread_pool.h",
+          "sha256": "03104c2ff2f41c98ef748126230cfcbb5c16a47f04697934bfa9cf9c4e761534"
+        },
+        {
+          "path": "<WCRT>/output/wcrt-wfc-pe-debug-repaired/arm64/Debug/include/wctype.h",
+          "sha256": "f14424e208a52128385256b3b6f7f9b6100fef4e71fc90d30712a97e76c0f74c"
+        },
+        {
+          "path": "<WCRT>/tests/cpp/narrow-headers.cpp",
+          "sha256": "53d557a33f3686db016f9de47fbc0f6e7679ab8e0500aaf975733926384504b9"
+        }
+      ]
+    }
+  },
+  "staticExceptionLink": {
+    "status": "LinkPass",
+    "unwindAbi": "SJLJ",
+    "executableSha256": "eb1d73645902c152db95c62311bb336bcbf0706b21ae6c1e3ff2d716e224c1ce",
+    "imports": [
+      {
+        "module": "kernel32.dll",
+        "symbol": "CloseHandle",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "DeleteCriticalSection",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "EnterCriticalSection",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "GetLastError",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "GetThreadId",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "InitializeCriticalSection",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "LeaveCriticalSection",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "SetLastError",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "Sleep",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "TlsAlloc",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "TlsFree",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "TlsGetValue",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "TlsSetValue",
+        "kind": "direct"
+      },
+      {
+        "module": "kernel32.dll",
+        "symbol": "TryEnterCriticalSection",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "__acrt_iob_func",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "_errno",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "abort",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "atexit",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "calloc",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "exit",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "fputc",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "fputs",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "free",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "fwrite",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "getenv",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "localeconv",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "malloc",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "mbrtowc",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "memcmp",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "memcpy",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "memset",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "puts",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "realloc",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strchr",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strcmp",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strerror",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strlen",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strncmp",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strnlen",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "strtoul",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "wcrtomb",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "wcslen",
+        "kind": "direct"
+      },
+      {
+        "module": "wcrt.dll",
+        "symbol": "wcsnlen",
+        "kind": "direct"
+      }
+    ],
+    "compilerInvocation": "aarch64-w64-mingw32-g++ -std=c++20 -c exceptions.cpp -o exceptions.o",
+    "linkerInvocation": "aarch64-w64-mingw32-g++ -nostdlib -static -Wl,--entry,wcrt_cpp_entry,--subsystem,console exception-entry.o exceptions.o -Wl,--start-group -lstdc++ -lsupc++ -lgcc libwcrt.dll.a -lmingw32 -lmingwex -lkernel32 -Wl,--end-group -o wcrt-exceptions-static.exe",
+    "sources": {
+      "exceptions.cpp": "int probe(int n) { try { if (n) throw n; } catch (int value) { return value; } return 0; }\n",
+      "exception-entry.cpp": "#include <stdio.h>\n#include <stdlib.h>\nint probe(int value);\nextern \"C\" void wcrt_cpp_entry()\n{\n    if (probe(42) != 42) exit(1);\n    if (puts(\"WCRT ARM64 GCC exception probe passed\") < 0) exit(2);\n    exit(0);\n}\n"
+    }
+  }
+}

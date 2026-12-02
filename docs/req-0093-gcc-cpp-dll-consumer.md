@@ -1,8 +1,8 @@
 # REQ-0093: Bounded GCC C++ DLL consumer foundation
 
 WCRT shall support a bounded x64 GCC C++20 language consumer through its C DLL
-ABI, with no host C or C++ runtime dependency in either the consumer or WCRT.
-This foundation does not establish WFC's complete C++ compatibility profile.
+ABI and an ARM64 consumer through the compile and link stage. The two images
+use WCRT and Windows providers for their imports.
 
 `<stddef.h>` shall preserve the compiler's built-in C++ `wchar_t` without a
 typedef redeclaration. Its C type declarations and the VC6 x86 C branch shall
@@ -13,12 +13,12 @@ selection behavior shall remain unchanged. Independent header checks cover
 C++11 and C++20, repeated inclusion, constant expressions, widths and signedness.
 
 The DLL consumer shall compile using only packaged WCRT headers, generate a
-GNU x64 import library from the matching WCRT definition, and link with
+GNU target import library from the matching WCRT definition, and link with
 `-nostdlib` and an explicit entry point. It shall verify C++20 language features,
 automatic-object destruction, WCRT allocation/free, temporary stream round-trip,
 shared errno storage, and execution of a WCRT `atexit` callback on normal exit.
-With the REQ-0095 C++ `<stdlib.h>` extension, this consumer uses
-`-mlong-double-64` to satisfy WCRT's explicit binary64 scalar ABI contract.
+With the REQ-0095 C++ `<stdlib.h>` extension, x64 uses `-mlong-double-64`
+and the ARM64 compiler uses its default binary64 long-double mode.
 The consumer shall import its tested runtime interfaces from `wcrt.dll` and
 Windows process termination from `kernel32.dll`. Both images' import tables
 shall be inspected before execution; any host CRT or C++ runtime dependency
@@ -31,7 +31,7 @@ An absent compiler or runtime is unavailable evidence, not a passing cell.
 The test entry point deliberately bypasses GNU startup and uses no dynamic
 static initialization, C++ allocation operators, exceptions, RTTI, TLS or
 libstdc++. It compiles with exceptions and RTTI disabled. None of those features,
-the existing TinyCC static archive, other architectures, or a Windows 2000
+the existing TinyCC static archive, native ARM64 behavior, or Windows 2000
 execution claim is included in this requirement. Each needs separate retained
 qualification before WFC adoption. The public library, startup and compiler
 runtime packaging remain unchanged by this foundation.

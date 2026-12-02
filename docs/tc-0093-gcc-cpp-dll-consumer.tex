@@ -9,15 +9,16 @@
 \texttt{tests/cpp/language-consumer.cpp};
 \texttt{tools/test-gcc-cpp-consumer.py}.}
 \def\TCTestTechnique{Header compilation, import inspection and runtime consumer.}
-\def\TCPreconditions{Python 3, x64 MinGW GCC/G++ and dlltool; fresh WCRT DLL build.}
-\def\TCEnvironment{Native Windows x64; C++11/20 integer headers and C++20 consumer.}
+\def\TCPreconditions{Python 3, target GCC/G++ and dlltool, and a fresh WCRT DLL build.}
+\def\TCEnvironment{Native Windows x64 and ARM64 Windows cross-link.}
 \def\TCAssumptions{Explicit entry point; exceptions/RTTI disabled; no libstdc++.}
 \def\TCInputData{Integer types/limits, repeated headers, C89 selector;
 allocation/string/stream operations, errno and exit callback.}
 \def\TCInitialState{Matching DLL, definition and packaged headers.}
 \def\TCProcedure{Compile header modes; generate GNU import library; compile with
 no host header search; link without default libraries; reject host CRT imports
-in consumer/runtime; execute and require exit callback output.}
+in consumer/runtime. On a matching native host, execute and require exit
+callback output. Use \texttt{--link-only} for the ARM64 cross-build.}
 \def\TCExpectedResult{Header checks and behavior pass; only WCRT/kernel32
 consumer dependencies and kernel32 runtime dependencies.}
 \def\TCPostConditions{JSON retains identities, hashes, commands, imports,
