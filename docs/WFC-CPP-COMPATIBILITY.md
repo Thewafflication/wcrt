@@ -523,6 +523,11 @@ formatting imports in the controlled WFC matrix. Native x86 and x64
 source, static and DLL tests passed. On x64, 102 comparison results
 matched the installed UCRT across buffer, validation and format options.
 ARM64 compiled and linked.
+[REQ-0139](req-0139-ms-termination.md) supplies the application type,
+executable TLS callback and termination imports. Native x86 and x64
+source, static, DLL and GUI startup tests passed. Returning cleanup order
+and default fast-failure status matched the installed UCRT. ARM64 compiled
+and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

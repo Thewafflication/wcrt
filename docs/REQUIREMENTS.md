@@ -172,6 +172,7 @@ conforms to POSIX.1-2017.
 | [REQ-0136](req-0136-ms-runtime-failure.md) | [TC-0136](tc-0136-ms-runtime-failure.tex) | `<process.h>`, `<stdlib.h>` | Microsoft compatibility | WFC DLL fault disposition and fatal invalid arguments |
 | [REQ-0137](req-0137-ms-thread-settings.md) | [TC-0137](tc-0137-ms-thread-settings.tex) | `<locale.h>`, `<stdlib.h>` | Microsoft compatibility | WFC thread locale and invalid parameter handler settings |
 | [REQ-0138](req-0138-ms-stdio.md) | [TC-0138](tc-0138-ms-stdio.tex) | `<wcrt/ms_stdio.h>` | Microsoft compatibility | WFC narrow and wide formatted output ABI |
+| [REQ-0139](req-0139-ms-termination.md) | [TC-0139](tc-0139-ms-termination.tex) | `<process.h>`, `<wcrt/ms_terminate.h>` | Microsoft compatibility | WFC application type, executable TLS cleanup, and termination |
 
 ## C++ consumer foundation
 

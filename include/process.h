@@ -16,6 +16,11 @@ typedef enum _crt_argv_mode {
     _crt_argv_unexpanded_arguments = 1,
     _crt_argv_expanded_arguments = 2
 } _crt_argv_mode;
+typedef enum _crt_app_type {
+    _crt_unknown_app,
+    _crt_console_app,
+    _crt_gui_app
+} _crt_app_type;
 typedef struct _onexit_table_t {
     _PVFV *_first;
     _PVFV *_last;
@@ -39,6 +44,17 @@ typedef unsigned int (__attribute__((stdcall)) *wcrt_thread_entry_t)(
 typedef unsigned int (__stdcall *wcrt_thread_entry_t)(void *argument);
 #endif
 
+#if defined(_WIN64)
+typedef void (*_tls_callback_type)(
+    void *module, unsigned long reason, void *reserved);
+#elif defined(__TINYC__) || defined(__GNUC__)
+typedef void (__attribute__((stdcall)) *_tls_callback_type)(
+    void *module, unsigned long reason, void *reserved);
+#else
+typedef void (__stdcall *_tls_callback_type)(
+    void *module, unsigned long reason, void *reserved);
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -51,6 +67,9 @@ void __cdecl _cexit(void);
 void __cdecl _c_exit(void);
 /** @brief Configures the process's narrow argument count and vector. */
 errno_t __cdecl _configure_narrow_argv(_crt_argv_mode mode);
+void __cdecl _set_app_type(_crt_app_type type);
+_crt_app_type __cdecl _query_app_type(void);
+void __cdecl _register_thread_local_exe_atexit_callback(_tls_callback_type callback);
 struct _EXCEPTION_POINTERS;
 /** @brief Returns the C runtime's DLL startup exception disposition. */
 int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exception);

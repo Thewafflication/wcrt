@@ -1,0 +1,21 @@
+% TC-0139 Microsoft startup and termination entry points.
+\def\TCID{TC-0139}
+\def\TCTitle{Application type, executable TLS cleanup and termination}
+\def\TCPurpose{Verify the WFC startup imports in REQ-0139.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0139}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-termination.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{The runner can create a thread and verify process status.}
+\def\TCInputData{Application types, a TLS callback, and separate termination modes.}
+\def\TCInitialState{No registered executable TLS callback or termination handler.}
+\def\TCProcedure{Exercise application type and thread-local handler state.
+Register the TLS callback and exercise returning cleanup. Test default
+termination, a custom handler, duplicate registration and quick exit.}
+\def\TCExpectedResult{These modes produce the expected order and status codes.
+TC-0018 also checks the GUI application type at startup.}
+\def\TCPostConditions{Each child process has terminated.}
+\TCTemplate

@@ -3,6 +3,7 @@
  * @brief Implements the optional Windows ANSI GUI process startup.
  */
 
+#include <process.h>
 #include <stdlib.h>
 #include <wcrt/cpu.h>
 
@@ -65,6 +66,7 @@ void _start(void)
     int status;
 
     if (wcrt_cpu_get_info() == NULL) exit(127);
+    _set_app_type(_crt_gui_app);
     GetStartupInfoA(&startup);
     show_command = (startup.flags & WCRT_STARTF_USESHOWWINDOW) != 0
         ? (int)startup.show_window : WCRT_SW_SHOWDEFAULT;

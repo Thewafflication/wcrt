@@ -3,6 +3,7 @@
  * @brief Verifies the optional WCRT ANSI GUI startup contract.
  */
 
+#include <process.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -35,7 +36,7 @@ int WCRT_WINAPI WinMain(void *instance, void *previous_instance,
     char *command_line, int show_command)
 {
     if (instance == NULL || previous_instance != NULL || command_line == NULL ||
-        show_command < 0) {
+        show_command < 0 || _query_app_type() != _crt_gui_app) {
         return 111;
     }
     if (strcmp(command_line, "--return") == 0) {

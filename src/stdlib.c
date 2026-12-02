@@ -28,6 +28,9 @@ static struct wcrt_exit_block wcrt_initial_quick_exit_block;
 static struct wcrt_exit_block *wcrt_exit_callbacks = &wcrt_initial_exit_block;
 static struct wcrt_exit_block *wcrt_quick_exit_callbacks = &wcrt_initial_quick_exit_block;
 static struct wcrt_lock wcrt_exit_lock;
+static _tls_callback_type wcrt_exe_tls_callback;
+static int wcrt_exe_tls_callback_active;
+static _crt_app_type wcrt_application_type;
 /** @brief Pseudo-random sequence state. */
 static unsigned long wcrt_random_state = 1;
 
@@ -799,10 +802,48 @@ static int wcrt_register_exit_callback(struct wcrt_exit_block **table, _PVFV fun
     return 0;
 }
 
+int __wcrt_register_exe_tls_callback(_tls_callback_type callback)
+{
+    int result = -1;
+    if (__wcrt_lock_acquire(&wcrt_exit_lock) == 0) {
+        if (wcrt_exe_tls_callback == NULL) {
+            wcrt_exe_tls_callback = callback;
+            result = 0;
+        }
+        __wcrt_lock_release(&wcrt_exit_lock);
+    }
+    return result;
+}
+
+void __cdecl _set_app_type(_crt_app_type type)
+{
+    if (__wcrt_lock_acquire(&wcrt_exit_lock) == 0) {
+        wcrt_application_type = type;
+        __wcrt_lock_release(&wcrt_exit_lock);
+    }
+}
+
+_crt_app_type __cdecl _query_app_type(void)
+{
+    _crt_app_type type = _crt_unknown_app;
+    if (__wcrt_lock_acquire(&wcrt_exit_lock) == 0) {
+        type = wcrt_application_type;
+        __wcrt_lock_release(&wcrt_exit_lock);
+    }
+    return type;
+}
+
 /* A null table selects minimal cleanup. The caller retains control. */
 static void wcrt_process_cleanup(struct wcrt_exit_block **table)
 {
     if (__wcrt_lock_acquire(&wcrt_exit_lock) != 0) return;
+    if (table == &wcrt_exit_callbacks && wcrt_exe_tls_callback != NULL &&
+        !wcrt_exe_tls_callback_active) {
+        wcrt_exe_tls_callback_active = 1;
+        /* The executable TLS thunk accepts DLL_PROCESS_DETACH. */
+        wcrt_exe_tls_callback(NULL, 0, NULL);
+        wcrt_exe_tls_callback_active = 0;
+    }
     if (table != NULL) {
         while ((*table)->count != 0) {
             struct wcrt_exit_block *block = *table;

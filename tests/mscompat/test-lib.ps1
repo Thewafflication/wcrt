@@ -1,3 +1,18 @@
+function Get-WcrtFastFailureStatus {
+    param([int]$FallbackStatus)
+
+    if (-not ('WcrtTests.FastFailPlatform' -as [type])) {
+        Add-Type -MemberDefinition @'
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        public static extern bool IsProcessorFeaturePresent(uint feature);
+'@ -Name FastFailPlatform -Namespace WcrtTests
+    }
+    if ([WcrtTests.FastFailPlatform]::IsProcessorFeaturePresent(23)) {
+        return 0xc0000409
+    }
+    $FallbackStatus
+}
+
 function Resolve-WcrtTinyCc {
     param([string]$TinyCc, [string]$RepositoryRoot)
     if ([string]::IsNullOrWhiteSpace($TinyCc)) {

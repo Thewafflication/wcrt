@@ -12,7 +12,7 @@
 #define WCRT_NO_TLS_SLOT ((DWORD)-1)
 
 static DWORD wcrt_option_slots[WCRT_THREAD_OPTION_COUNT] = {
-    WCRT_NO_TLS_SLOT, WCRT_NO_TLS_SLOT
+    WCRT_NO_TLS_SLOT, WCRT_NO_TLS_SLOT, WCRT_NO_TLS_SLOT
 };
 static struct wcrt_lock wcrt_option_lock;
 static char wcrt_private_locale;

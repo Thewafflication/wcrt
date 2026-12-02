@@ -8,6 +8,7 @@
 
 #include "../../internal/lock.h"
 #include "../../internal/ms_thread.h"
+#include "../../internal/stdlib.h"
 
 #define WCRT_PF_FASTFAIL_AVAILABLE 23U
 #define WCRT_FAST_FAIL_INVALID_ARG 5U
@@ -75,16 +76,9 @@ void __cdecl _invalid_parameter_noinfo_noreturn(void)
     _invoke_watson(NULL, NULL, NULL, 0, 0);
 }
 
-void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
-    const wchar_t *file, unsigned int line, size_t reserved)
+void __wcrt_fail_fast(unsigned long reason, unsigned int fallback_status)
 {
     typedef void (WINAPI *wcrt_raise_fast_fail)(PEXCEPTION_RECORD, PCONTEXT, DWORD);
-    (void)expression;
-    (void)function;
-    (void)file;
-    (void)line;
-    (void)reserved;
-
     if (IsProcessorFeaturePresent(WCRT_PF_FASTFAIL_AVAILABLE)) {
         HMODULE kernel = GetModuleHandleA("kernel32.dll");
         wcrt_raise_fast_fail raise_fast_fail = kernel == NULL ? NULL :
@@ -93,15 +87,26 @@ void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
             EXCEPTION_RECORD record = {0};
             record.ExceptionCode = WCRT_STATUS_FAST_FAIL;
             record.ExceptionFlags = EXCEPTION_NONCONTINUABLE;
-            record.ExceptionAddress = (void *)(uintptr_t)_invoke_watson;
+            record.ExceptionAddress = (void *)(uintptr_t)__wcrt_fail_fast;
             record.NumberParameters = 1;
-            record.ExceptionInformation[0] = WCRT_FAST_FAIL_INVALID_ARG;
+            record.ExceptionInformation[0] = reason;
             raise_fast_fail(&record, NULL, 0);
         }
     }
 
-    TerminateProcess(GetCurrentProcess(), WCRT_STATUS_INVALID_CRUNTIME_PARAMETER);
-    ExitProcess(WCRT_STATUS_INVALID_CRUNTIME_PARAMETER);
+    TerminateProcess(GetCurrentProcess(), fallback_status);
+    ExitProcess(fallback_status);
+}
+
+void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
+    const wchar_t *file, unsigned int line, size_t reserved)
+{
+    (void)expression;
+    (void)function;
+    (void)file;
+    (void)line;
+    (void)reserved;
+    __wcrt_fail_fast(WCRT_FAST_FAIL_INVALID_ARG, WCRT_STATUS_INVALID_CRUNTIME_PARAMETER);
 }
 
 int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exception)
