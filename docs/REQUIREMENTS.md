@@ -155,6 +155,7 @@ conforms to POSIX.1-2017.
 | [REQ-0106](req-0106-ms-thread-ex.md) | [TC-0106](tc-0106-ms-thread-ex.tex) | `<process.h>` | Microsoft compatibility | Native thread creation, suspended start, thread ID and exit status |
 | [REQ-0107](req-0107-gnu-crt-diagnostics.md) | [TC-0107](tc-0107-gnu-crt-diagnostics.tex) | `<wcrt/gnu_crt.h>` | GNU archive C ABI | WCRT standard streams, bounded formatting and assertion diagnostics |
 | [REQ-0109](req-0109-ms-wide-path.md) | [TC-0109](tc-0109-ms-wide-path.tex) | `<stdio.h>`, `<direct.h>` | Microsoft compatibility | UTF-16 stream open, directory creation and working directory |
+| [REQ-0111](req-0111-ms-dupenv-s.md) | [TC-0111](tc-0111-ms-dupenv-s.tex) | `<stdlib.h>` | Microsoft compatibility | Owned snapshots of process environment values |
 
 ## C++ consumer foundation
 

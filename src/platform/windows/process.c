@@ -7,6 +7,7 @@
 
 #include <errno.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "../../internal/file.h"
@@ -19,6 +20,8 @@
 #endif
 
 #define WCRT_INFINITE 0xffffffffUL
+#define WCRT_ERROR_NOT_ENOUGH_MEMORY 8UL
+#define WCRT_ERROR_OUTOFMEMORY 14UL
 #define WCRT_ERROR_ENVVAR_NOT_FOUND 203UL
 #define WCRT_STARTF_USESTDHANDLES 0x100UL
 #define WCRT_HANDLE_FLAG_INHERIT 1UL
@@ -64,6 +67,7 @@ __declspec(dllimport) void WCRT_WINAPI ExitProcess(unsigned int status);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetEnvironmentVariableA(
     const char *name, char *value, unsigned long size);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetLastError(void);
+__declspec(dllimport) void WCRT_WINAPI SetLastError(unsigned long error);
 __declspec(dllimport) unsigned long WCRT_WINAPI GetCurrentProcessId(void);
 __declspec(dllimport) int WCRT_WINAPI CreateProcessA(const char *application,
     char *command_line, void *process_attributes, void *thread_attributes,
@@ -117,6 +121,48 @@ char *__wcrt_process_getenv(const char *name)
         return NULL;
     }
     return value;
+}
+
+errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name)
+{
+    unsigned long capacity = 0;
+    unsigned long length;
+    unsigned long error;
+    char *copy = NULL;
+    char *resized;
+
+    if (count != NULL) *count = 0;
+    if (value != NULL) *value = NULL;
+    if (value == NULL || name == NULL) return errno = EINVAL;
+    if (*name == '\0' || strchr(name, '=') != NULL) return 0;
+
+    for (;;) {
+        SetLastError(0);
+        length = GetEnvironmentVariableA(name, copy, capacity);
+        if (length == 0) {
+            error = GetLastError();
+            if (error != 0) {
+                free(copy);
+                if (error == WCRT_ERROR_ENVVAR_NOT_FOUND) return 0;
+                if (error == WCRT_ERROR_NOT_ENOUGH_MEMORY || error == WCRT_ERROR_OUTOFMEMORY)
+                    return errno = ENOMEM;
+                return errno = EIO;
+            }
+        }
+        if (length < capacity) break;
+        /* A size query includes the terminator. Retry if the value grew. */
+        capacity = length == 0 ? 1 : length;
+        resized = realloc(copy, capacity);
+        if (resized == NULL) {
+            free(copy);
+            return errno = ENOMEM;
+        }
+        copy = resized;
+    }
+    copy[length] = '\0';
+    *value = copy;
+    if (count != NULL) *count = (size_t)length + 1;
+    return 0;
 }
 
 int __wcrt_process_system(const char *command)

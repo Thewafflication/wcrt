@@ -265,6 +265,14 @@ four source inputs and their hashes. See the
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
 the actual static-link and standard-library compile commands and diagnostics.
 
+An isolated x64 GCC source assessment compiled WFC's parser, x64 emitter,
+project loader and CLI entry translation units. The entry unit uses
+[`_dupenv_s`](req-0111-ms-dupenv-s.md), which now passes source, static and DLL
+tests on x86 and x64. The lexer also requires `_localtime64_s` through the
+Windows form of `localtime_s`. The MinGW Windows SDK headers declare a
+different `wint_t`; WFC units that combine those headers with WCRT's wide
+headers need a consistent type-selection rule before a full source build.
+
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot
   use directly. Adding TinyCC's helper archive does not make that link pass.

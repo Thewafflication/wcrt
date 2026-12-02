@@ -7,9 +7,7 @@
 #define WCRT_STDLIB_H
 
 #include <stddef.h>
-#if defined(_CRT_RAND_S)
 #include <errno.h>
-#endif
 #include <wcrt/restrict.h>
 #include <wcrt/ms_types.h>
 
@@ -90,6 +88,8 @@ void abort(void);
 int atexit(void (*function)(void));
 void exit(int status);
 char *getenv(const char *name);
+/** @brief Copies a process environment value into storage owned by the caller. */
+errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name);
 /** @brief Resolves a narrow path to an absolute Windows path. */
 char *_fullpath(char *absolute, const char *relative, size_t size);
 /** @brief Constructs a narrow path in a caller-sized buffer. */

@@ -1,0 +1,20 @@
+% TC-0111 Microsoft environment value duplication.
+\def\TCID{TC-0111}
+\def\TCTitle{Owned environment variable copies}
+\def\TCPurpose{Verify the WFC environment lookup used by the CLI.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0111}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/dupenv-s.c}.}
+\def\TCTestTechnique{Native source and DLL consumer.}
+\def\TCPreconditions{Native Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{The test controls environment variables in its own process.}
+\def\TCInputData{Missing, empty and 20000-byte variable values.}
+\def\TCInitialState{Output pointers and lengths contain sentinels.}
+\def\TCProcedure{Check invalid and missing inputs, then duplicate an empty
+value and a long mixed-case variable. Copy it twice, mutate the returned data
+and replace the process value. Release both buffers.}
+\def\TCExpectedResult{Status, count, errno and separate ownership satisfy REQ-0111.}
+\def\TCPostConditions{The process frees its copies and removes its test variable.}
+\TCTemplate

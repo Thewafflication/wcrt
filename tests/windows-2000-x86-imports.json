@@ -80,6 +80,7 @@
       "SetFilePointer",
       "SetFileTime",
       "SetHandleInformation",
+      "SetLastError",
       "SetEvent",
       "Sleep",
       "TryEnterCriticalSection",
