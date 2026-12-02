@@ -1,4 +1,4 @@
-# REQ-0095: GCC C++ narrow C99 DLL consumer and header foundation
+# REQ-0135: GCC C++ narrow C99 DLL consumer and header foundation
 
 WCRT shall expose the existing C99 additions in `<ctype.h>`, `<limits.h>`,
 `<stdarg.h>`, `<stdio.h>` and `<stdlib.h>` to C++11 and later unless `WCRT_C89`
@@ -10,7 +10,7 @@ unchanged. No new runtime exports or operating-system imports are required.
 The C++ `<stdlib.h>` extension includes `strtold` and shall enforce the same
 binary64 long-double contract as the wide surface through `<wcrt/cpp_abi.h>`.
 GCC x64 consumers shall use `-mlong-double-64` and `-fno-builtin`. This now also
-applies to the TC-0093 language consumer because it includes `<stdlib.h>`.
+applies to the TC-0133 language consumer because it includes `<stdlib.h>`.
 Incompatible extended-precision modes shall fail with an actionable diagnostic;
 explicit C89 selection shall not activate the modern ABI check.
 
@@ -21,7 +21,7 @@ even when binary64 long double reduces the latter field's alignment. This is a
 C++ header contract and does not imply a new C11 conformance claim. The native
 x64 DLL consumer shall check that WCRT allocation meets this alignment.
 
-TC-0095 shall compile independent/repeated C++11/20 headers, verify C89 absence,
+TC-0135 shall compile independent/repeated C++11/20 headers, verify C89 absence,
 and reject an incompatible long-double mode in both editions. Its C++20 DLL
 consumer shall verify long-long conversions and signed division, float and
 binary64 long-double conversions, errno on overflow, `isblank`, bounded output

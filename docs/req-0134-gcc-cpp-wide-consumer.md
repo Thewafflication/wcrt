@@ -1,4 +1,4 @@
-# REQ-0094: GCC C++ wide-character DLL consumer
+# REQ-0134: GCC C++ wide-character DLL consumer
 
 WCRT shall expose its existing `<wchar.h>` and `<wctype.h>` interfaces in C++11
 and later unless `WCRT_C89` is explicitly selected. The C99 visibility rules,
@@ -15,7 +15,7 @@ GCC x64 configuration uses `-mlong-double-64`. GCC MinGW built-in assumptions
 about its host runtime shall be disabled with `-fno-builtin`, preserving WCRT's
 32-bit `wint_t` rather than changing it to match MinGW's 16-bit type.
 
-TC-0094 shall compile repeated C++11/20 header inclusion, verify C89 absence,
+TC-0134 shall compile repeated C++11/20 header inclusion, verify C89 absence,
 and require rejection of an explicitly selected incompatible 80-bit long-double
 configuration. A native C++20 consumer shall exercise wide string/memory
 operations, classification/mapping and WEOF, restartable C-locale conversion,
@@ -26,7 +26,7 @@ libraries or host C headers. Import inspection shall require the tested WCRT
 interfaces and reject host CRT/C++ runtime dependencies in both images.
 
 The test shall retain the same identities, hashes, commands, import tables,
-diagnostics and runtime output as TC-0093. Negative ABI checks are expected
+diagnostics and runtime output as TC-0133. Negative ABI checks are expected
 compile failures, recorded explicitly. Both x64 Debug and Release runtime
 configurations require evidence. Existing C wide-character suites shall remain
 passing, including C89 isolation.

@@ -84,7 +84,7 @@ TinyCC remains the WCRT C build baseline.
 
 ## Verified GCC DLL foundation
 
-[REQ-0093](req-0093-gcc-cpp-dll-consumer.md) defines the first bounded consumer
+[REQ-0133](req-0133-gcc-cpp-dll-consumer.md) defines the first bounded consumer
 contract. `<stddef.h>` now preserves C++'s built-in `wchar_t`, and `<stdint.h>`
 exposes its existing integer surface to C++11 and later while preserving explicit
 `WCRT_C89` isolation. No runtime functions or Windows imports were added.
@@ -125,7 +125,7 @@ It records uncommitted source context and does not claim release qualification.
 
 ## Verified GCC wide-character foundation
 
-[REQ-0094](req-0094-gcc-cpp-wide-consumer.md) extends the existing C DLL ABI to
+[REQ-0134](req-0134-gcc-cpp-wide-consumer.md) extends the existing C DLL ABI to
 C++11/20 `<wchar.h>` and `<wctype.h>` consumers. The new `<wcrt/cpp_abi.h>`
 checks 16-bit `wchar_t` and WCRT's binary64 long-double contract. Incompatible
 GCC extended-precision modes now fail with an explicit `-mlong-double-64`
@@ -146,16 +146,16 @@ The same host-header exclusion, no-default-library link and import gate apply.
 | Independent/repeated C++11/20 wide headers and C89 isolation | Pass in both records |
 | Explicit incompatible 80-bit long-double modes | Rejected as expected in both C++ editions |
 | Existing TinyCC TC-0031, TC-0032 and TC-0033 wide suites | Presence, C89 isolation and behavior pass |
-| Previous TC-0093 Release language consumer | Pass after the runner extension |
+| Previous TC-0133 Release language consumer | Pass after the runner extension |
 | Consumer import-gate Python tests | Four cases pass, including profile-specific required imports |
 
 Use the existing qualification command with `--profile wide` and a distinct
-output directory. Historical REQ-0093 evidence remains retained unchanged;
+output directory. Historical REQ-0133 evidence remains retained unchanged;
 the wide records identify this later work set's exact source/header/tool hashes.
 
 ## Verified GCC narrow C99 and standard-library header foundation
 
-[REQ-0095](req-0095-gcc-cpp-narrow-consumer.md) exposes the existing C99
+[REQ-0135](req-0135-gcc-cpp-narrow-consumer.md) exposes the existing C99
 interfaces in `<ctype.h>`, `<limits.h>`, `<stdarg.h>`, `<stdio.h>` and `<stdlib.h>`
 to C++11 and later while preserving explicit C89 isolation and C behavior.
 The C++ `<stdlib.h>` extension enforces the binary64 ABI because it now declares
@@ -499,9 +499,9 @@ comparisons matched the installed UCRT. ARM64 compiled and linked.
   use directly. Adding TinyCC's helper archive does not make that link pass.
   A GNU-compatible object/archive build and unwind qualification are still needed.
 - The original standard-library probe failed on hidden wide-character declarations;
-  REQ-0094 resolved that gap. The historical
+  REQ-0134 resolved that gap. The historical
   [assessment after wide support](evidence/wfc-cpp/standard-library-after-wide.json)
-  identified missing narrow C99 interfaces; REQ-0095 now resolves those declarations
+  identified missing narrow C99 interfaces; REQ-0135 now resolves those declarations
   and the `max_align_t` blocker, and the isolated probe compiles successfully.
 - libstdc++ wrappers use `include_next`, so a simple `-I include` can skip WCRT
   and silently include MinGW's host C headers. The updated assessment excludes

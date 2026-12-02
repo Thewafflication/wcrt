@@ -1,4 +1,4 @@
-# REQ-0093: Bounded GCC C++ DLL consumer foundation
+# REQ-0133: Bounded GCC C++ DLL consumer foundation
 
 WCRT shall support a bounded x64 GCC C++20 language consumer through its C DLL
 ABI and an ARM64 consumer through the compile and link stage. The two images
@@ -17,14 +17,14 @@ GNU target import library from the matching WCRT definition, and link with
 `-nostdlib` and an explicit entry point. It shall verify C++20 language features,
 automatic-object destruction, WCRT allocation/free, temporary stream round-trip,
 shared errno storage, and execution of a WCRT `atexit` callback on normal exit.
-With the REQ-0095 C++ `<stdlib.h>` extension, x64 uses `-mlong-double-64`
+With the REQ-0135 C++ `<stdlib.h>` extension, x64 uses `-mlong-double-64`
 and the ARM64 compiler uses its default binary64 long-double mode.
 The consumer shall import its tested runtime interfaces from `wcrt.dll` and
 Windows process termination from `kernel32.dll`. Both images' import tables
 shall be inspected before execution; any host CRT or C++ runtime dependency
 shall fail the test.
 
-TC-0093 shall retain compiler/target identity, tool/input/header hashes, exact
+TC-0133 shall retain compiler/target identity, tool/input/header hashes, exact
 commands and diagnostics, import tables, executable hash, output and status.
 An absent compiler or runtime is unavailable evidence, not a passing cell.
 

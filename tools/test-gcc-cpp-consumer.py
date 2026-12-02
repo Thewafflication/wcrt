@@ -72,7 +72,7 @@ def main():
     if output == build:
         parser.error("output must differ from the WCRT build directory")
     output.mkdir(parents=True, exist_ok=True)
-    test_id = {"language": "TC-0093", "wide": "TC-0094", "narrow": "TC-0095"}[args.profile]
+    test_id = {"language": "TC-0133", "wide": "TC-0134", "narrow": "TC-0135"}[args.profile]
     record = {"test": test_id, "profile": args.profile, "status": "Fail",
               "scope": f"C++20 {args.profile}/WCRT DLL ABI only",
               "excluded": ["C++ startup", "static WCRT archive", "exceptions", "RTTI", "TLS", "libstdc++"],
