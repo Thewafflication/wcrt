@@ -87,6 +87,8 @@ void *calloc(size_t count, size_t size);
 void free(void *memory);
 void *malloc(size_t size);
 void *realloc(void *memory, size_t size);
+/** @brief Reports the size of a live allocation from WCRT's heap. */
+size_t __cdecl _msize(void *memory);
 void abort(void);
 int atexit(void (*function)(void));
 void exit(int status);

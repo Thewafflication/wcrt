@@ -163,6 +163,7 @@ conforms to POSIX.1-2017.
 | [REQ-0121](req-0121-ms-wide-path-components.md) | [TC-0121](tc-0121-ms-wide-path-components.tex) | `<stdlib.h>`, `<wchar.h>` | Microsoft compatibility | Bounded UTF-16 path construction and splitting for WFC |
 | [REQ-0123](req-0123-ms-module-startup.md) | [TC-0123](tc-0123-ms-module-startup.tex) | `<process.h>` | Microsoft compatibility | Checked initializer ranges and per-module exit callbacks for WFC |
 | [REQ-0124](req-0124-ms-math-classification.md) | [TC-0124](tc-0124-ms-math-classification.tex) | `<math.h>` | Microsoft compatibility | Binary32 and binary64 classification and sign helpers for WFC |
+| [REQ-0127](req-0127-ms-allocation-size.md) | [TC-0127](tc-0127-ms-allocation-size.tex) | `<stdlib.h>` | Microsoft compatibility | WFC Debug process-heap allocation size queries |
 
 ## C++ consumer foundation
 

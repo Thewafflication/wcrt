@@ -471,6 +471,9 @@ registrations from four threads. ARM64 passed the compile and link checks.
 classification and sign imports. The functions reproduce the installed
 UCRT's class codes. Native x86 and x64 source, static and DLL tests pass,
 including signaling NaNs and signed zero. ARM64 passed compile and link.
+[REQ-0127](req-0127-ms-allocation-size.md) supplies `_msize` for the
+WFC Debug import inventory. Source, static and DLL consumers passed on
+x86 and x64. ARM64 linked and the x86 Windows 2000 import gate passed.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

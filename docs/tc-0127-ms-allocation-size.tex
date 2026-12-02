@@ -1,0 +1,20 @@
+% TC-0127 Microsoft allocation size query.
+\def\TCID{TC-0127}
+\def\TCTitle{WFC Microsoft allocation size import}
+\def\TCPurpose{Verify REQ-0127 against the WCRT process heap.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0127}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/allocation-size.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 and x64 Windows processes.}
+\def\TCAssumptions{Queried non-null pointers belong to live WCRT allocations.}
+\def\TCInputData{Null, regular, zero-size, zeroed, and reallocated blocks.}
+\def\TCInitialState{The test owns all allocations and sets an errno sentinel.}
+\def\TCProcedure{Query each allocation and verify its size and errno.
+Run the x86 import gate on the packaged runtime.}
+\def\TCExpectedResult{Valid blocks report the expected size. A null pointer
+returns the failure sentinel with EINVAL.}
+\def\TCPostConditions{The allocators and query share the same heap.}
+\TCTemplate

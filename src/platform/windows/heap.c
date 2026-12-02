@@ -3,6 +3,8 @@
  * @brief Implements allocation with the Windows process heap.
  */
 
+#include <errno.h>
+#include <stdlib.h>
 #include "../../internal/stdlib.h"
 
 #if defined(__TINYC__) || defined(__GNUC__)
@@ -20,6 +22,8 @@ __declspec(dllimport) int WCRT_WINAPI HeapFree(void *heap,
     unsigned long flags, void *memory);
 __declspec(dllimport) void *WCRT_WINAPI HeapReAlloc(void *heap,
     unsigned long flags, void *memory, size_t size);
+__declspec(dllimport) void *WCRT_WINAPI GetModuleHandleA(const char *name);
+__declspec(dllimport) void *WCRT_WINAPI GetProcAddress(void *module, const char *name);
 
 void *__wcrt_heap_allocate(size_t size, int zeroed)
 {
@@ -40,4 +44,19 @@ void __wcrt_heap_free(void *memory)
     if (memory != NULL) {
         HeapFree(GetProcessHeap(), 0, memory);
     }
+}
+
+size_t __cdecl _msize(void *memory)
+{
+    typedef size_t (WCRT_WINAPI *heap_size_function)(void *, unsigned long, const void *);
+    size_t result = (size_t)-1;
+    if (memory != NULL) {
+        void *kernel = GetModuleHandleA("kernel32.dll");
+        /* Use the loaded provider so the baseline import set stays stable. */
+        heap_size_function query = kernel == NULL ? NULL :
+            (heap_size_function)GetProcAddress(kernel, "HeapSize");
+        if (query != NULL) result = query(GetProcessHeap(), 0, memory);
+    }
+    if (result == (size_t)-1) errno = EINVAL;
+    return result;
 }
