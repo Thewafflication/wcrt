@@ -15,8 +15,8 @@
  * configuration and does not depend on the selected POSIX thread surface, so
  * library code below `<pthread.h>` may use it.
  *
- * The lock is not recursive. A thread that already holds the lock shall not
- * acquire it again.
+ * The Windows implementation supports recursive acquisition by its owner.
+ * Each successful acquisition requires a matching release.
  */
 struct wcrt_lock {
     volatile long state;  /**< Nonzero once the backing section exists. */

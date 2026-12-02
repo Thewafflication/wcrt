@@ -404,6 +404,10 @@ Native x86 and x64 tests cover source, static and DLL consumers. The x64
 comparison with the installed UCRT matched the return codes and outputs of
 4,500 construction calls and 3,600 splitting calls. WCRT honors a declared
 zero capacity when rejecting an invalid split output.
+[REQ-0123](req-0123-ms-module-startup.md) covers the five initializer and
+module exit table imports. Native x86 and x64 tests exercise two independent
+tables, calls that register another callback during execution, and 128
+registrations from four threads. ARM64 passed the compile and link checks.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

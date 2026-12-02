@@ -1,0 +1,21 @@
+% TC-0123 Microsoft initializer and module exit tables.
+\def\TCID{TC-0123}
+\def\TCTitle{WFC per-module initialization and exit table imports}
+\def\TCPurpose{Verify initializer and module exit behavior in REQ-0123.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0123}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/module-startup.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{Each module starts with a zero-initialized exit table.}
+\def\TCInputData{Two exit tables, sparse initializer ranges, and concurrent registrations.}
+\def\TCInitialState{No callbacks in either test table.}
+\def\TCProcedure{Run initializer ranges and verify failure handling. Register
+and execute callbacks in two module tables, including reentrant registration.
+Register further callbacks from four threads and drain the shared table.}
+\def\TCExpectedResult{Initializer order and failure results match the ABI.
+Module callbacks execute in reverse order and all concurrent registrations run.}
+\def\TCPostConditions{Both module tables are empty and the caller exits successfully.}
+\TCTemplate

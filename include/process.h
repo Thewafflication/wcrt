@@ -1,6 +1,19 @@
-/** @file process.h @brief Selected Microsoft-compatible thread entry points. */
+/** @file process.h @brief Selected Microsoft-compatible process and startup entry points. */
 #ifndef WCRT_PROCESS_H
 #define WCRT_PROCESS_H
+
+#ifndef _CRT_ONEXIT_T_DEFINED
+#define _CRT_ONEXIT_T_DEFINED
+typedef int (__cdecl *_onexit_t)(void);
+#endif
+
+typedef void (__cdecl *_PVFV)(void);
+typedef int (__cdecl *_PIFV)(void);
+typedef struct _onexit_table_t {
+    _PVFV *_first;
+    _PVFV *_last;
+    _PVFV *_end;
+} _onexit_table_t;
 
 #if defined(_MSC_VER) && _MSC_VER <= 1200 && defined(_M_IX86)
 typedef unsigned int wcrt_thread_handle_t;
@@ -25,6 +38,18 @@ extern "C" {
 
 /** @brief Terminates immediately with the supplied process status. */
 void __cdecl _exit(int status);
+
+/** @brief Runs the non-null functions in a half-open initializer range. */
+void __cdecl _initterm(_PVFV *first, _PVFV *last);
+/** @brief Stops an initializer range at the first nonzero result. */
+int __cdecl _initterm_e(_PIFV *first, _PIFV *last);
+
+/** @brief Prepares a zero-initialized or drained module exit table. */
+int __cdecl _initialize_onexit_table(_onexit_table_t *table);
+/** @brief Appends a callback to the specified module exit table. */
+int __cdecl _register_onexit_function(_onexit_table_t *table, _onexit_t function);
+/** @brief Runs and clears the specified module exit table in reverse order. */
+int __cdecl _execute_onexit_table(_onexit_table_t *table);
 
 #if defined(WCRT_DLL)
 __declspec(dllimport)
