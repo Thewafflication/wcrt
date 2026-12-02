@@ -1,0 +1,22 @@
+% TC-0122 WFC shared-control distribution.
+\def\TCID{TC-0122}
+\def\TCTitle{GNU WFC CLI and runtime linked to the shared controls}
+\def\TCPurpose{Verify REQ-0122 with WFC's Windows shared-control graph.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0122}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-gcc-wfc-cli.py}.}
+\def\TCTestTechnique{Native CLI, launcher and packaged execution with PE auditing.}
+\def\TCPreconditions{An x86 or x64 WCRT package and a matching TC-0120
+control build and qualification record.}
+\def\TCEnvironment{x86 and x64 Windows processes.}
+\def\TCAssumptions{The WFC sources and toolchain match the control build.}
+\def\TCInputData{Qualified control binaries, import archives and a BASIC program.}
+\def\TCInitialState{The runner builds against the qualified shared controls.}
+\def\TCProcedure{Build the CLI and DLL with the shared control configuration.
+Audit the direct imports and run the WFC CLI cases, runtime DLL probes and
+native dynamic package.}
+\def\TCExpectedResult{All four control providers occur in both import tables.
+The version, BASIC evaluation, CLI cases and packaged program succeed.}
+\def\TCPostConditions{The runner retains audited binaries and build evidence.}
+\TCTemplate

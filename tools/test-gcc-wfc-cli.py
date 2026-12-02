@@ -17,6 +17,7 @@ WINDOWS_LIBRARIES = (
     "odbc32", "kernel32", "user32", "gdi32", "winspool", "shell32", "ole32", "oleaut32",
     "uuid", "comdlg32", "comctl32", "advapi32", "ws2_32", "uxtheme", "version", "dbghelp",
 )
+CONTROL_MODULES = ("comdlg32.ocx", "mscomct2.ocx", "mscomctl.ocx", "mswinsck.ocx")
 
 
 def load_tool(name):
@@ -26,7 +27,7 @@ def load_tool(name):
     return module
 
 
-def target_sources(entries, plan, target, run):
+def target_sources(entries, plan, target, run, skip_import_libraries=False):
     commands = {Path(entry["output"]).relative_to(plan).as_posix(): entry for entry in entries}
     visited = set()
     pending = [target]
@@ -46,11 +47,36 @@ def target_sources(entries, plan, target, run):
             if dependency.startswith("||"):
                 continue
             dependency = dependency.lstrip("| ").replace("\\", "/")
+            if skip_import_libraries and dependency.endswith(".dll.a"):
+                continue
             if dependency in commands or dependency.endswith((".a", ".dll", ".ocx")):
                 pending.append(dependency)
     if not selected:
         raise ValueError(f"no WFC sources found for {target}")
     return sorted(selected, key=lambda entry: entry["output"])
+
+
+def qualified_controls(directory, output, wcrt, evidence, gnu):
+    receipt_path = directory / "result.json"
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if (receipt.get("status") != "RuntimePass" or receipt.get("wcrtSha256") != gnu.sha256(wcrt) or
+            any(receipt.get(key) != evidence[key] for key in ("architecture", "compiler", "wfcRevision",
+                                                              "wfcSubmodules"))):
+        raise ValueError("shared controls require a matching WCRT component qualification")
+    archives = []
+    binaries = []
+    for name in CONTROL_MODULES:
+        record = receipt.get("components", {}).get(name, {})
+        binary = directory / name
+        archive = directory / f"lib{name}.a"
+        if (gnu.sha256(binary) != record.get("sha256") or
+                gnu.sha256(archive) != record.get("importLibrarySha256")):
+            raise ValueError(f"shared control does not match its qualified binaries: {name}")
+        binaries.append(binary)
+        archives.append(archive)
+    for binary in binaries:
+        shutil.copyfile(binary, output / binary.name)
+    return archives, {*binaries, *archives, receipt_path}
 
 
 def build_wfc(args, work, output, run, evidence, gnu):
@@ -71,6 +97,12 @@ def build_wfc(args, work, output, run, evidence, gnu):
     evidence["cmake"] = run(["cmake", "--version"]).stdout.splitlines()[0]
     evidence["wfcRevision"] = run(["git", "-C", args.wfc_source, "rev-parse", "HEAD"]).stdout.strip()
     evidence["wfcSubmodules"] = run(["git", "-C", args.wfc_source, "submodule", "status"]).stdout.splitlines()
+    dll = package / "wcrt.dll"
+    control_archives, control_inputs = [], set()
+    if args.control_directory:
+        control_archives, control_inputs = qualified_controls(args.control_directory, output, dll,
+                                                              evidence, gnu)
+        evidence["sharedControls"] = list(CONTROL_MODULES)
     plan = work / "cmake"
     gcc = gnu.target_tool(gxx, target, "gcc")
     windres = gnu.target_tool(gxx, target, "windres")
@@ -79,12 +111,12 @@ def build_wfc(args, work, output, run, evidence, gnu):
          "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
          "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF", f"-DCMAKE_CXX_COMPILER={gxx.as_posix()}",
          f"-DCMAKE_C_COMPILER={gcc.as_posix()}", f"-DCMAKE_RC_COMPILER={windres.as_posix()}",
-         "-DWFC_BUILD_TESTS=OFF", "-DWFC_OCX_SHARED=OFF"])
+         "-DWFC_BUILD_TESTS=OFF", f"-DWFC_OCX_SHARED={'ON' if control_archives else 'OFF'}"])
     database = plan / "compile_commands.json"
     database_bytes = database.read_text(encoding="utf-8")
     target_name = "wfc_runtime" if args.runtime_dll else "wfc.exe"
     entries = json.loads(database_bytes)
-    sources = target_sources(entries, plan, target_name, run)
+    sources = target_sources(entries, plan, target_name, run, skip_import_libraries=bool(control_archives))
     component_outputs = {entry["output"] for entry in sources}
     launcher_sources = [entry for entry in target_sources(entries, plan, "wfcl.exe", run)
                         if entry["output"] not in component_outputs] if args.runtime_dll else []
@@ -156,7 +188,7 @@ def build_wfc(args, work, output, run, evidence, gnu):
     launcher_objects = [obj for obj, _ in compiled[len(sources):]]
     startup_c = ROOT / "src/platform/windows/startup_console.c"
     cpp_root = ROOT / "src/cpp"
-    inputs = {gxx, windres, database, startup_c, cpp_root / "gnu-file-locale.h",
+    inputs = {gxx, windres, database, startup_c, cpp_root / "gnu-file-locale.h", *control_inputs,
               Path(__file__).resolve(), Path(gnu.__file__).resolve(), TOOLS / "inventory-wfc-imports.py"}
 
     def support_object(source, flags):
@@ -166,7 +198,6 @@ def build_wfc(args, work, output, run, evidence, gnu):
         return obj
 
     import_lib = work / "libwcrt.dll.a"
-    dll = package / "wcrt.dll"
     definition = package / "wcrt.def"
     tools_used = gnu.build_import_library(gxx, target, definition, import_lib, run)
     archives = [Path(run([gxx, f"-print-file-name={name}"]).stdout.strip()).resolve(strict=True)
@@ -209,7 +240,7 @@ def build_wfc(args, work, output, run, evidence, gnu):
         link_flags = exe_flags
         artifact = output / "wfc.exe"
     run([gxx, "-nostdlib", *link_flags, startup, bridge, *runtime_units,
-         *component_objects, *group, *(f"-l{name}" for name in WINDOWS_LIBRARIES),
+         *component_objects, *group, *control_archives, *(f"-l{name}" for name in WINDOWS_LIBRARIES),
          "-Wl,--end-group", "-o", artifact])
     inputs.update([*tools_used, dll, definition, *archives])
     inputs.update(Path(entry["file"]) for entry in [*sources, *launcher_sources])
@@ -230,7 +261,9 @@ def exercise_wfc(artifact, runtime, loader, lifetime, launcher, work, run, evide
     wcrt_rows = {row["symbol"] for row in imports if row["module"] == "wcrt.dll"}
     required = {"snprintf", "_localtime64_s", "__p__environ", "_dupenv_s", "_wfopen"}
     allowed = {f"{name}.dll" for name in WINDOWS_LIBRARIES} | {"wcrt.dll"}
-    if not required <= wcrt_rows or {row["module"] for row in imports} - allowed:
+    controls = set(evidence.get("sharedControls", []))
+    modules = {row["module"] for row in imports}
+    if not required <= wcrt_rows or not controls <= modules or modules - allowed - controls:
         raise ValueError("unexpected WFC import providers")
     if {row["module"] for row in dll.imports()} != {"kernel32.dll"}:
         raise ValueError("unexpected WCRT import providers")
@@ -294,30 +327,40 @@ def exercise_package(cli, launcher, runtime, work, run, evidence, gnu):
     pe = load_tool("inventory-wfc-imports")
     cli_image = pe.PeImage(cli)
     modules = {row["module"] for row in cli_image.imports()}
-    permitted = {f"{name}.dll" for name in WINDOWS_LIBRARIES} | {"wcrt.dll"}
+    controls = evidence.get("sharedControls", [])
+    permitted = {f"{name}.dll" for name in WINDOWS_LIBRARIES} | {"wcrt.dll", *controls}
     if (cli_image.architecture != evidence["architecture"] or "wcrt.dll" not in modules or
             modules - permitted):
         raise ValueError("the packaging test requires a matching WCRT-backed WFC CLI")
-    dist = work / "distribution"
+    distribution = work / "distribution"
+    distribution.mkdir()
+    dist = work / "package"
     dist.mkdir()
-    for path in (cli, launcher, runtime, launcher.parent / "wcrt.dll"):
-        shutil.copyfile(path, dist / ("wfc.exe" if path == cli else path.name))
+    for path in (cli, launcher, runtime, launcher.parent / "wcrt.dll",
+                 *(launcher.parent / name for name in controls)):
+        shutil.copyfile(path, distribution / ("wfc.exe" if path == cli else path.name))
+    shutil.copyfile(launcher.parent / "wcrt.dll", dist / "wcrt.dll")
     project = work / "project"
     project.mkdir()
     source = project / "sample.bas"
     shutil.copyfile(work / "sample.bas", source)
     packaged = dist / "packaged.exe"
-    run([dist / "wfc.exe", "build", source, "-o", packaged, "--target", "host",
-         "--native", "--link", "dynamic"], cwd=project)
+    run([distribution / "wfc.exe", "build", source, "-o", packaged, "--target", "host",
+         "--native", "--link", "dynamic", "--bundle"], cwd=project)
     image = pe.PeImage(packaged)
     if (image.architecture != evidence["architecture"] or
             image.imports() != evidence["launcherImports"]):
         raise ValueError("packaging changed the launcher import contract")
+    bundled = {"wfcrt.dll": gnu.sha256(runtime)}
+    bundled.update({name: gnu.sha256(launcher.parent / name) for name in controls})
+    if any(gnu.sha256(dist / name) != sha256 for name, sha256 in bundled.items()):
+        raise ValueError("the packager did not copy the qualified runtime and controls")
     result = run([packaged], cwd=project)
     if result.stdout.strip() != "42" or result.stderr:
         raise ValueError("the dynamically packaged BASIC program did not complete")
     evidence["packagingCliSha256"] = gnu.sha256(cli)
     evidence["packagedExecutableSha256"] = gnu.sha256(packaged)
+    evidence["bundledModules"] = bundled
 
 
 def main():
@@ -328,6 +371,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--runtime-dll", action="store_true", help="build and load the WFC runtime DLL")
     parser.add_argument("--package-with", type=Path, help="use a matching WFC CLI to test dynamic packaging")
+    parser.add_argument("--control-directory", type=Path, help="use the qualified shared WFC control builds")
     args = parser.parse_args()
     if not 1 <= args.jobs <= 16:
         parser.error("--jobs must be from 1 to 16")
@@ -335,12 +379,14 @@ def main():
         parser.error("--package-with requires --runtime-dll")
     if args.package_with:
         args.package_with = args.package_with.resolve(strict=True)
+    if args.control_directory:
+        args.control_directory = args.control_directory.resolve(strict=True)
     output = args.output.resolve()
     input_names = ("gxx", "wfc_source", "wcrt_build", "winpthreads_source", "libstdcxx_source")
     for name in input_names:
         setattr(args, name, getattr(args, name).resolve(strict=True))
-    if output in {args.wfc_source, args.wcrt_build}:
-        parser.error("--output must differ from the WFC checkout and WCRT package")
+    if output in {args.wfc_source, args.wcrt_build, args.control_directory}:
+        parser.error("--output must differ from the WFC checkout and input packages")
     output.mkdir(parents=True, exist_ok=True)
     base_env = {**os.environ, "PATH": str(args.gxx.parent) + os.pathsep + os.environ["PATH"]}
     evidence = {"scope": "GNU WFC CLI with WCRT", "status": "Fail", "inputs": [], "commands": []}

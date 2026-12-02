@@ -1,0 +1,1082 @@
+{
+  "architecture": "x86",
+  "status": "RuntimePass",
+  "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+  "wfcSubmodules": [
+    " ff350b165c8c8526e00d514326003ece1c1db413 lib/wfc-adodb (0.4.0)",
+    " e121a1cad0a2e7829f3c1b435dce8509b3206b44 lib/wfc-brun71 (remotes/origin/HEAD)",
+    " a340ab529724ed6b620e822841644da22a9c3e90 lib/wfc-comdlg32 (0.6.1-10-ga340ab5)",
+    " 645af3f9bdbb8f183329b4cbfd2db9c203fddc28 lib/wfc-mscomctl (0.6.1-14-g645af3f)",
+    " 0780ff7fbce07950457574fad6356a537faea2d1 lib/wfc-mscomctl2 (0.6.0-11-g0780ff7)",
+    " a2fdb56eddd41682321fb53f8fa4e68b48b0ac76 lib/wfc-mswinsck (0.6.1-11-ga2fdb56)",
+    " 8fa124b3b09c855300341cf2697998312a403427 lib/wfc-vbrun (0.7.0-14-g8fa124b)",
+    " 3631a08cd4dec35caf4db2c4aace9dc8369d8c17 tests/vb6games (remotes/origin/HEAD)",
+    " 27b42dea18d27092df26cd0baed2c8c6f6939da4 wcrt (1.1.1)",
+    " f009399dd1406219571ac978bfee85e85bbdfeac wsp (1.4.0)"
+  ],
+  "compiler": "i686-w64-mingw32-g++ (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "cmake": "cmake version 4.4.2",
+  "runnerBaseRevision": "a5fa270",
+  "sharedControls": [
+    "comdlg32.ocx",
+    "mscomct2.ocx",
+    "mscomctl.ocx",
+    "mswinsck.ocx"
+  ],
+  "cli": {
+    "commands": [
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-dumpmachine"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "i686-w64-mingw32\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-print-file-name=include"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "i686-w64-mingw32-g++ (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "cmake",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "cmake version 4.4.2\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "git",
+          "-C",
+          "<WFC>",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "git",
+          "-C",
+          "<WFC>",
+          "submodule",
+          "status"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": " ff350b165c8c8526e00d514326003ece1c1db413 lib/wfc-adodb (0.4.0)\n e121a1cad0a2e7829f3c1b435dce8509b3206b44 lib/wfc-brun71 (remotes/origin/HEAD)\n a340ab529724ed6b620e822841644da22a9c3e90 lib/wfc-comdlg32 (0.6.1-10-ga340ab5)\n 645af3f9bdbb8f183329b4cbfd2db9c203fddc28 lib/wfc-mscomctl (0.6.1-14-g645af3f)\n 0780ff7fbce07950457574fad6356a537faea2d1 lib/wfc-mscomctl2 (0.6.0-11-g0780ff7)\n a2fdb56eddd41682321fb53f8fa4e68b48b0ac76 lib/wfc-mswinsck (0.6.1-11-ga2fdb56)\n 8fa124b3b09c855300341cf2697998312a403427 lib/wfc-vbrun (0.7.0-14-g8fa124b)\n 3631a08cd4dec35caf4db2c4aace9dc8369d8c17 tests/vb6games (remotes/origin/HEAD)\n 27b42dea18d27092df26cd0baed2c8c6f6939da4 wcrt (1.1.1)\n f009399dd1406219571ac978bfee85e85bbdfeac wsp (1.4.0)\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "cmake",
+          "-S",
+          "<WFC>",
+          "-B",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\cmake",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF",
+          "-DCMAKE_CXX_COMPILER=<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-g++.exe",
+          "-DCMAKE_C_COMPILER=<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-gcc.exe",
+          "-DCMAKE_RC_COMPILER=<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-windres.exe",
+          "-DWFC_BUILD_TESTS=OFF",
+          "-DWFC_OCX_SHARED=ON"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "-- The CXX compiler identification is GNU 16.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: <WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The C compiler identification is GNU 16.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: <WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE\n-- Configuring done (20.3s)\n-- Generating done (3.5s)\n-- Build files have been written to: <WCRT>/output/gcc-wfc-shared-distribution/x86-cli/assessment-ablgk341/cmake\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-mlong-double-64",
+          "-fno-builtin",
+          "-DWCRT_DLL=1",
+          "-DWCRT_GNU_CPP=1",
+          "-DWCRT_POSIX=1",
+          "-D_MODE_T_=1",
+          "-nostdinc",
+          "-x",
+          "c",
+          "-std=c99",
+          "-Dmain=wcrt_wfc_main",
+          "-isystem",
+          "<WCRT>\\output\\wcrt-wfc-rotl\\x86\\Release\\include",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+          "-c",
+          "<WCRT>\\src\\platform\\windows\\startup_console.c",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\startup_console.o"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-mlong-double-64",
+          "-fno-builtin",
+          "-DWCRT_DLL=1",
+          "-DWCRT_GNU_CPP=1",
+          "-DWCRT_POSIX=1",
+          "-D_MODE_T_=1",
+          "-nostdinc",
+          "-std=c++20",
+          "-nostdinc++",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\32",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\backward",
+          "-isystem",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\winpthreads-public",
+          "-D__codecvt_utf8_base=__wcrt_codecvt_utf8_base",
+          "-D__codecvt_utf16_base=__wcrt_codecvt_utf16_base",
+          "-D__codecvt_utf8_utf16_base=__wcrt_codecvt_utf8_utf16_base",
+          "-Dbasic_filebuf=__wcrt_basic_filebuf",
+          "-Dbasic_ifstream=__wcrt_basic_ifstream",
+          "-Dbasic_ofstream=__wcrt_basic_ofstream",
+          "-Dbasic_fstream=__wcrt_basic_fstream",
+          "-isystem",
+          "<WCRT>\\output\\wcrt-wfc-rotl\\x86\\Release\\include",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+          "-c",
+          "<WCRT>\\src\\cpp\\gnu-wfc-startup.cpp",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\gnu-wfc-startup.o"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-nostdlib",
+          "-Wl,--entry,__start,--subsystem,console,--gc-sections",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\startup_console.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\gnu-wfc-startup.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\codecvt11.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\codecvt98.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\codecvt-members.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\fstream-inst.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\stream-positions.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc.dir\\src\\main.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc.dir\\src\\package.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc.dir\\wfc.rc.res",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\cli.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\com_server.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\arm64.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\compile.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\image_io.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\lexer.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\lower.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\native_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\parser.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\x64.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\x86.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\crash.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\evaluator.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\ado_helper.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\arithmetic.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\assignment.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\builtin_functions.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\builtin_misc.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\calls.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\com_automation.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\core.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\declarations.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\dllcall.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\expressions.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\files.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\format.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\forms.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\library_rules.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\native_engine.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\pds_screen.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\pds_statements.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\pictures.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\resources.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\select_case.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\statements.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\winapi.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\large_stack.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\module_linker.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\project.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\control_lookup.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\control_tables.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\frm_parser.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\headless_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\text_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\text_host_dialogs.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\text_host_mouse.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\win32_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-adodb\\CMakeFiles\\wfc_adodb.dir\\src\\adodb.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-adodb\\CMakeFiles\\wfc_adodb.dir\\src\\odbc.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-adodb\\CMakeFiles\\wfc_adodb_sqlite.dir\\third_party\\sqlite\\sqlite3.c.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\console.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\cp437.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\forms.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\input.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\keyboard.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\keyline.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\keytrap.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\mouse.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\screen.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\sound.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\using.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\lib\\wfc-mswinsck\\CMakeFiles\\wfc_mswinsck_io.dir\\src\\winsock_io.cpp.obj",
+          "-Wl,--start-group",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libstdc++.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libsupc++.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libgcc.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib32\\libmingw32.a",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\support\\libwinpthread-wcrt.a",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\libwcrt.dll.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib32\\libmingwex.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libssp.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libssp_nonshared.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libcomdlg32.ocx.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmscomct2.ocx.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmscomctl.ocx.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmswinsck.ocx.a",
+          "-lodbc32",
+          "-lkernel32",
+          "-luser32",
+          "-lgdi32",
+          "-lwinspool",
+          "-lshell32",
+          "-lole32",
+          "-loleaut32",
+          "-luuid",
+          "-lcomdlg32",
+          "-lcomctl32",
+          "-ladvapi32",
+          "-lws2_32",
+          "-luxtheme",
+          "-lversion",
+          "-ldbghelp",
+          "-Wl,--end-group",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "wfc 0.8.32\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+          "--eval",
+          "Print CStr(6 * 7)"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+          "--eval",
+          "Print Format$(#3/14/2024#, \"yyyy-mm-dd\")"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "2024-03-14\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+          "--eval",
+          "Print Environ$(\"WCRT_WFC_CLI_PROBE\")"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "wcrt-env-fixture\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+          "run",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\sample.bas",
+          "--interpret"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+          "run",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341\\sample.bas"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\assessment-ablgk341",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      }
+    ],
+    "commandCount": 112,
+    "executableSha256": "9c613c1907acd59fa7bd695921a1d94b5888c2a89ec46360aa42694a639598b0"
+  },
+  "runtime": {
+    "commands": [
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-dumpmachine"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "i686-w64-mingw32\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-print-file-name=include"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "i686-w64-mingw32-g++ (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "cmake",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "cmake version 4.4.2\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "git",
+          "-C",
+          "<WFC>",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "git",
+          "-C",
+          "<WFC>",
+          "submodule",
+          "status"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": " ff350b165c8c8526e00d514326003ece1c1db413 lib/wfc-adodb (0.4.0)\n e121a1cad0a2e7829f3c1b435dce8509b3206b44 lib/wfc-brun71 (remotes/origin/HEAD)\n a340ab529724ed6b620e822841644da22a9c3e90 lib/wfc-comdlg32 (0.6.1-10-ga340ab5)\n 645af3f9bdbb8f183329b4cbfd2db9c203fddc28 lib/wfc-mscomctl (0.6.1-14-g645af3f)\n 0780ff7fbce07950457574fad6356a537faea2d1 lib/wfc-mscomctl2 (0.6.0-11-g0780ff7)\n a2fdb56eddd41682321fb53f8fa4e68b48b0ac76 lib/wfc-mswinsck (0.6.1-11-ga2fdb56)\n 8fa124b3b09c855300341cf2697998312a403427 lib/wfc-vbrun (0.7.0-14-g8fa124b)\n 3631a08cd4dec35caf4db2c4aace9dc8369d8c17 tests/vb6games (remotes/origin/HEAD)\n 27b42dea18d27092df26cd0baed2c8c6f6939da4 wcrt (1.1.1)\n f009399dd1406219571ac978bfee85e85bbdfeac wsp (1.4.0)\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "cmake",
+          "-S",
+          "<WFC>",
+          "-B",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\cmake",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF",
+          "-DCMAKE_CXX_COMPILER=<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-g++.exe",
+          "-DCMAKE_C_COMPILER=<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-gcc.exe",
+          "-DCMAKE_RC_COMPILER=<WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-windres.exe",
+          "-DWFC_BUILD_TESTS=OFF",
+          "-DWFC_OCX_SHARED=ON"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "-- The CXX compiler identification is GNU 16.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: <WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The C compiler identification is GNU 16.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: <WCRT>/output/toolchains/w64devkit-2.11.0/w64devkit/bin/i686-w64-mingw32-gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE\n-- Configuring done (5.8s)\n-- Generating done (0.7s)\n-- Build files have been written to: <WCRT>/output/gcc-wfc-shared-distribution/x86-bundled/assessment-hpamzhep/cmake\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-mlong-double-64",
+          "-fno-builtin",
+          "-DWCRT_DLL=1",
+          "-DWCRT_GNU_CPP=1",
+          "-DWCRT_POSIX=1",
+          "-D_MODE_T_=1",
+          "-nostdinc",
+          "-x",
+          "c",
+          "-std=c99",
+          "-Dmain=wcrt_wfc_main",
+          "-isystem",
+          "<WCRT>\\output\\wcrt-wfc-rotl\\x86\\Release\\include",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+          "-c",
+          "<WCRT>\\src\\platform\\windows\\startup_console.c",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\startup_console.o"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-mlong-double-64",
+          "-fno-builtin",
+          "-DWCRT_DLL=1",
+          "-DWCRT_GNU_CPP=1",
+          "-DWCRT_POSIX=1",
+          "-D_MODE_T_=1",
+          "-nostdinc",
+          "-std=c++20",
+          "-nostdinc++",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\x86_64-w64-mingw32\\32",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include\\c++\\backward",
+          "-isystem",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\winpthreads-public",
+          "-D__codecvt_utf8_base=__wcrt_codecvt_utf8_base",
+          "-D__codecvt_utf16_base=__wcrt_codecvt_utf16_base",
+          "-D__codecvt_utf8_utf16_base=__wcrt_codecvt_utf8_utf16_base",
+          "-Dbasic_filebuf=__wcrt_basic_filebuf",
+          "-Dbasic_ifstream=__wcrt_basic_ifstream",
+          "-Dbasic_ofstream=__wcrt_basic_ofstream",
+          "-Dbasic_fstream=__wcrt_basic_fstream",
+          "-isystem",
+          "<WCRT>\\output\\wcrt-wfc-rotl\\x86\\Release\\include",
+          "-isystem",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+          "-c",
+          "<WCRT>\\src\\cpp\\gnu-wfc-startup.cpp",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\gnu-wfc-startup.o"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-nostdlib",
+          "-Wl,--entry,__start,--subsystem,console,--gc-sections",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\startup_console.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\gnu-wfc-startup.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\codecvt11.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\codecvt98.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\codecvt-members.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\fstream-inst.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\stream-positions.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfcl.dir\\src\\launcher.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfcl.dir\\wfcl.rc.res",
+          "-Wl,--start-group",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libstdc++.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libsupc++.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libgcc.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib32\\libmingw32.a",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\libwinpthread-wcrt.a",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\libwcrt.dll.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib32\\libmingwex.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libssp.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libssp_nonshared.a",
+          "-lkernel32",
+          "-lversion",
+          "-Wl,--end-group",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcl.exe"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\bin\\i686-w64-mingw32-g++.exe",
+          "-nostdlib",
+          "-shared",
+          "-Wl,--entry,_wcrt_cpp_dll_entry@12,--wrap,atexit",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\gnu-dll-startup.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\gnu-wfc-runtime-bridge.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\codecvt11.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\codecvt98.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\codecvt-members.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\fstream-inst.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\stream-positions.o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\cli.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\com_server.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\arm64.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\compile.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\image_io.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\lexer.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\lower.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\native_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\parser.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\x64.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\compiler\\x86.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\crash.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\evaluator.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\ado_helper.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\arithmetic.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\assignment.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\builtin_functions.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\builtin_misc.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\calls.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\com_automation.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\core.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\declarations.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\dllcall.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\expressions.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\files.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\format.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\forms.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\library_rules.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\native_engine.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\pds_screen.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\pds_statements.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\pictures.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\resources.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\select_case.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\statements.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\interpreter\\winapi.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\large_stack.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\module_linker.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\project.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\control_lookup.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\control_tables.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\frm_parser.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\headless_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\text_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\text_host_dialogs.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\text_host_mouse.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_frontend.dir\\src\\ui\\win32_host.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_runtime.dir\\src\\main.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_runtime.dir\\src\\package.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\CMakeFiles\\wfc_runtime.dir\\wfcrt.rc.res",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-adodb\\CMakeFiles\\wfc_adodb.dir\\src\\adodb.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-adodb\\CMakeFiles\\wfc_adodb.dir\\src\\odbc.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-adodb\\CMakeFiles\\wfc_adodb_sqlite.dir\\third_party\\sqlite\\sqlite3.c.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\console.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\cp437.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\forms.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\input.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\keyboard.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\keyline.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\keytrap.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\mouse.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\screen.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\sound.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-brun71\\CMakeFiles\\wfc_brun71.dir\\src\\using.cpp.obj",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\lib\\wfc-mswinsck\\CMakeFiles\\wfc_mswinsck_io.dir\\src\\winsock_io.cpp.obj",
+          "-Wl,--start-group",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libstdc++.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libsupc++.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libgcc.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib32\\libmingw32.a",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\support\\libwinpthread-wcrt.a",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\libwcrt.dll.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib32\\libmingwex.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libssp.a",
+          "<WCRT>\\output\\toolchains\\w64devkit-2.11.0\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\32\\libssp_nonshared.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libcomdlg32.ocx.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmscomct2.ocx.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmscomctl.ocx.a",
+          "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmswinsck.ocx.a",
+          "-lodbc32",
+          "-lkernel32",
+          "-luser32",
+          "-lgdi32",
+          "-lwinspool",
+          "-lshell32",
+          "-lole32",
+          "-loleaut32",
+          "-luuid",
+          "-lcomdlg32",
+          "-lcomctl32",
+          "-ladvapi32",
+          "-lws2_32",
+          "-luxtheme",
+          "-lversion",
+          "-ldbghelp",
+          "-Wl,--end-group",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "--check-lifetime",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\gnu-dll-lifetime.dll"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "WCRT GNU DLL lifecycle probe passed\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "wfc 0.8.32\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+          "--eval",
+          "Print CStr(6 * 7)"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+          "--eval",
+          "Print Format$(#3/14/2024#, \"yyyy-mm-dd\")"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "2024-03-14\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+          "--eval",
+          "Print Environ$(\"WCRT_WFC_CLI_PROBE\")"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "wcrt-env-fixture\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+          "run",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\sample.bas",
+          "--interpret"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfc-dll-client.exe",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+          "run",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\sample.bas"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcl.exe",
+          "--version"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "wfc 0.8.32\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcl.exe",
+          "--eval",
+          "Print CStr(6 * 7)"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\distribution\\wfc.exe",
+          "build",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\project\\sample.bas",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\package\\packaged.exe",
+          "--target",
+          "host",
+          "--native",
+          "--link",
+          "dynamic",
+          "--bundle"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\project",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\package\\packaged.exe"
+        ],
+        "cwd": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\assessment-hpamzhep\\project",
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      }
+    ],
+    "commandCount": 130,
+    "dllSha256": "fc9784c259dbb72a018872958686cce0dad489768589bb705229efc044ffd853",
+    "dllExports": {
+      "wfc_entry": 1,
+      "wfc_runtime_version": 2
+    },
+    "launcherSha256": "d2557b1b8886a9563b9198912b88698e9bef4fa517d195a07d28f158d1340b73",
+    "loaderSha256": "2c08b76ccc2531f677657b05207ad4d1673eeef953b9ec3d27f27340a579aa17",
+    "lifetimeProbeSha256": "1ae5ace37cbece064567e29c3147fe8b31689a5176dd548102993f1781f166bf",
+    "packagedExecutableSha256": "173c9daf87530257a135f021154116e54e3565b82388e573d791eecd1e51cb07",
+    "packagingCliSha256": "9c613c1907acd59fa7bd695921a1d94b5888c2a89ec46360aa42694a639598b0",
+    "bundledModules": {
+      "wfcrt.dll": "fc9784c259dbb72a018872958686cce0dad489768589bb705229efc044ffd853",
+      "comdlg32.ocx": "b8805263fde803457a2ca0ba7bb08043f884994e58f4330ac57a784416678071",
+      "mscomct2.ocx": "8f28ab7575409c73d07b30222b4263c6bc57b5056874fce10c34d57adc25b9e1",
+      "mscomctl.ocx": "2c94653053e9204a37650c3575928eb16b1578884b629f1f58ac2954a19718cd",
+      "mswinsck.ocx": "0e482b8e3a4816d8ba9dcd95b7f7bd7824ebdf9fbbd04ea9eb3ba937f6e11cea"
+    }
+  },
+  "ctest": {
+    "selection": "^TC-MP000[12]-.*cli$",
+    "passed": 149,
+    "logSha256": "483ec11085102e674a6396ddeea187000c611ed173c9d103f21ac947763550d5"
+  },
+  "bulkIoPackage": {
+    "seconds": 5.78,
+    "commands": [
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bulk-io-check\\distribution\\wfc.exe",
+          "build",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bulk-io-check\\project\\sample.bas",
+          "-o",
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bulk-io-check\\package\\packaged.exe",
+          "--target",
+          "host",
+          "--native",
+          "--link",
+          "dynamic",
+          "--bundle"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bulk-io-check\\package\\packaged.exe"
+        ],
+        "exitCode": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      }
+    ],
+    "wcrtSha256": "1774c79b9022ea278409af240b6a101395ea158ec246010a63c70571032e5bd6"
+  },
+  "inputControlBinaries": [
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\comdlg32.ocx",
+      "sha256": "b8805263fde803457a2ca0ba7bb08043f884994e58f4330ac57a784416678071"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libcomdlg32.ocx.a",
+      "sha256": "74c65506b0fa8518f2d046b2992091a1780452bb8ad61f0dfe9f4ada2b2f9597"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmscomct2.ocx.a",
+      "sha256": "6394ab0ac854a237f48eb6ca17265053c1e1fc1177fbb079d85c1faf98c84624"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmscomctl.ocx.a",
+      "sha256": "f63ac12fa680c30cc353f792535df9d8d401165575a7d44fee29a0bb752a27b8"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\libmswinsck.ocx.a",
+      "sha256": "2e9eae2176ecf13a3e3b54bcd114f0cb865fa40e41defe5a21fad635400349d0"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\mscomct2.ocx",
+      "sha256": "8f28ab7575409c73d07b30222b4263c6bc57b5056874fce10c34d57adc25b9e1"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\mscomctl.ocx",
+      "sha256": "2c94653053e9204a37650c3575928eb16b1578884b629f1f58ac2954a19718cd"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\mswinsck.ocx",
+      "sha256": "0e482b8e3a4816d8ba9dcd95b7f7bd7824ebdf9fbbd04ea9eb3ba937f6e11cea"
+    },
+    {
+      "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\result.json",
+      "sha256": "538e328642f39f56d3eb3174c54cd3c90bda72ac7cc0e610cb32d494491cd2d4"
+    }
+  ],
+  "peClosure": {
+    "scope": "recursive resolution through supplied modules and aliases",
+    "aliases": {
+      "api-ms-win-core-processthreads-l1-1-0.dll": "kernelbase.dll",
+      "api-ms-win-core-com-l1-1-0.dll": "combase.dll",
+      "api-ms-win-core-libraryloader-l1-1-0.dll": "kernelbase.dll",
+      "api-ms-win-core-com-private-l1-1-1.dll": "combase.dll"
+    },
+    "modules": [
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-cli\\wfc.exe",
+        "architecture": "x86",
+        "sha256": "9c613c1907acd59fa7bd695921a1d94b5888c2a89ec46360aa42694a639598b0",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcl.exe",
+        "architecture": "x86",
+        "sha256": "d2557b1b8886a9563b9198912b88698e9bef4fa517d195a07d28f158d1340b73",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wfcrt.dll",
+        "architecture": "x86",
+        "sha256": "fc9784c259dbb72a018872958686cce0dad489768589bb705229efc044ffd853",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-shared-distribution\\x86-bundled\\wcrt.dll",
+        "architecture": "x86",
+        "sha256": "037a88c3d98e0fcd64fa0eb18e5db2e27497908ad8b6baea9b16f7cf4208a084",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\mscomctl.ocx",
+        "architecture": "x86",
+        "sha256": "2c94653053e9204a37650c3575928eb16b1578884b629f1f58ac2954a19718cd",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\mscomct2.ocx",
+        "architecture": "x86",
+        "sha256": "8f28ab7575409c73d07b30222b4263c6bc57b5056874fce10c34d57adc25b9e1",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\comdlg32.ocx",
+        "architecture": "x86",
+        "sha256": "b8805263fde803457a2ca0ba7bb08043f884994e58f4330ac57a784416678071",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\mswinsck.ocx",
+        "architecture": "x86",
+        "sha256": "0e482b8e3a4816d8ba9dcd95b7f7bd7824ebdf9fbbd04ea9eb3ba937f6e11cea",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\msado15.dll",
+        "architecture": "x86",
+        "sha256": "3f7c03bd8294bbe5dd01992c88968c7e1dffb3761e76c7cc19ccd81d1c183c0d",
+        "importsTraversed": true
+      },
+      {
+        "path": "<WCRT>\\output\\gcc-wfc-components-qualified\\x86-release\\msvbvm60.dll",
+        "architecture": "x86",
+        "sha256": "0745432c03660fc0fbb306bcc1f730dcecb289655fe5cef78c12350d6f302cb6",
+        "importsTraversed": true
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\advapi32.dll",
+        "architecture": "x86",
+        "sha256": "51b8238086f003a52c93e61b49779639717312f5851c9ac72dbe556620127850",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\comctl32.dll",
+        "architecture": "x86",
+        "sha256": "edcc46516586b3a11ba583d0a1e288a081d48db00361c28dfbcb5177e5ba7b9c",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\comdlg32.dll",
+        "architecture": "x86",
+        "sha256": "05ccde0c82215917eee02b4c162ea4184ee99fae105251604d355d638b2d9bf8",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\dbghelp.dll",
+        "architecture": "x86",
+        "sha256": "3a3caa3271eddeb34b49d63afba89f115e89c3d0e8c0d1f1b0b1167c07a0dcbf",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\gdi32.dll",
+        "architecture": "x86",
+        "sha256": "7c3cb17bc41a00e5167a82aef67d0da4a09e73e6deba9addcdc8b20a90b5186c",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\kernel32.dll",
+        "architecture": "x86",
+        "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\ntdll.dll",
+        "architecture": "x86",
+        "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\KernelBase.dll",
+        "architecture": "x86",
+        "sha256": "06a189243165da33d22b67f0a1b22e48bb65b969848af145db3cbbf9c088240c",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\odbc32.dll",
+        "architecture": "x86",
+        "sha256": "8810a9bff635ccacc032b3306c69ce928d884b16f72fe98343ad9b600a4d0e8f",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\ole32.dll",
+        "architecture": "x86",
+        "sha256": "aa8dca5b2c39290c48ce98a12b200c1b214949a875960afbc0a82490c6a5fcde",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\combase.dll",
+        "architecture": "x86",
+        "sha256": "089490003daa84ea3949a6b10f6f219209bb58f3bd2395276f50d4cc664d9892",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\oleaut32.dll",
+        "architecture": "x86",
+        "sha256": "9491e87fd755280d5bf6236fd1fb1e180bdd7b859052ef94dd72606c47373fa8",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\user32.dll",
+        "architecture": "x86",
+        "sha256": "009912a61639dcaf593dcc99f97796df84adc5fb877461fa7d643d6afc9a0fb0",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\uxtheme.dll",
+        "architecture": "x86",
+        "sha256": "59f7187dd6a1086835ab57dab03b6a80979cd19bb73d23aabe322a2e598d0455",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\version.dll",
+        "architecture": "x86",
+        "sha256": "4f66b88731e84be8e1545eefc589a79e701cca426ce916e4ac9322e60ea9680b",
+        "importsTraversed": false
+      },
+      {
+        "path": "C:\\Windows\\SysWOW64\\ws2_32.dll",
+        "architecture": "x86",
+        "sha256": "fe83b7f35e77321c6a093cac2b7e0ffbd44d87af063e496c373efb5a5f58aa68",
+        "importsTraversed": false
+      }
+    ],
+    "dumpbinAgreement": 10,
+    "resolvedImports": 2352,
+    "apiSetSchemaSha256": "3835190e96389fb8307ef347b9c4a5984c4063ebb8e23d136abfdc8e54614fc5",
+    "resolvedMicrosoftRuntimeImports": 0
+  }
+}

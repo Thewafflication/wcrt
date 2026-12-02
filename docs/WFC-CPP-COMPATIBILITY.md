@@ -378,6 +378,31 @@ retains all 635 named exports and their ordinals. The source build uses GNU
 C++ names for the controls' C++ interfaces. Its test runner builds ADODB's
 type library from the WFC IDL using the Windows SDK's MIDL tool.
 
+## GNU WFC shared-control distribution
+
+[REQ-0122](req-0122-gcc-wfc-shared-distribution.md) qualifies the GCC
+`wfc.exe` and `wfcrt.dll` with all four shared control providers.
+The [x86](evidence/wfc-cpp/wfc-shared-x86-release.json) and
+[x64](evidence/wfc-cpp/wfc-shared-x64-release.json) Release cases each
+passed 149 selected WFC CLI tests. The WFC packager copied the runtime
+and controls beside the packaged executable, which printed `42`.
+The test supplies the adjacent WCRT DLL.
+
+The [GNU release matrix](evidence/wfc-imports/gnu-shared-release-matrix.csv)
+records each import from the nine GNU distribution binaries and WCRT.
+All 2,352 x86 and 2,390 x64 entries resolved against the supplied WFC
+and Windows providers. Direct and delayed imports agreed with `dumpbin`
+for all 20 binaries. The graph follows exported Windows forwarders and
+treats the Windows system modules as leaf providers.
+
+Pass the TC-0120 output to `tools/test-gcc-wfc-cli.py --control-directory`
+when building the CLI. Reuse the same directory with `--runtime-dll` and
+pass the resulting CLI to `--package-with` to test bundling. To reproduce
+the CLI test selection, configure the WFC test tree with
+`-DWFC_OCX_SHARED=ON -DWFC_BUILD_TESTS=ON`, stage the qualified CLI,
+WCRT and controls beside the configured CLI path, and run CTest with
+`-R '^TC-MP000[12]-.*cli$'`.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -436,11 +461,10 @@ including signaling NaNs and signed zero. ARM64 passed compile and link.
   is now checked by the wide C++ header contract. Other extended headers and the
   C++ runtime still need qualification under the same contract before adoption;
   passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
-- The qualified GNU CLI and `wfcrt.dll` use the static component libraries.
-  Both architectures have separately qualified shared controls and runtimes.
-  Linking the CLI and `wfcrt.dll` to the shared controls and exercising
-  component behavior across more callers remain open. Existing MSVC C++
-  binaries have a separate ABI backlog.
+- The x86 and x64 Release GNU builds cover both the static and shared
+  control configurations. Debug shared-distribution and native ARM64
+  coverage remain open, along with broader component behavior and the
+  existing MSVC C++ binary ABI.
 - The file/regex link assessment identified the native wide filesystem family
   and MinGW numeric/stdio helpers. WCRT supplies the errno getter and setter,
   locale width, 64-bit stream and descriptor positioning, and bounded string lengths.
