@@ -1,0 +1,19 @@
+% TC-0119 WFC launcher and dynamic package.
+\def\TCID{TC-0119}
+\def\TCTitle{GCC WFC native dynamic package with WCRT}
+\def\TCPurpose{Verify REQ-0119 through the actual packager and launcher.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0119}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-gcc-wfc-cli.py --runtime-dll --package-with}.}
+\def\TCTestTechnique{Build, PE import comparison and native execution.}
+\def\TCPreconditions{A matching WCRT-backed WFC CLI and GNU toolchain.}
+\def\TCEnvironment{Windows with x86 or x64 execution.}
+\def\TCAssumptions{The WFC CLI, launcher and runtime come from a matching source revision.}
+\def\TCInputData{A BASIC program in its own directory.}
+\def\TCInitialState{A private staging directory containing the launcher and runtime.}
+\def\TCProcedure{Run the launcher, package the BASIC program with native dynamic
+linkage, compare import tables and run the resulting executable.}
+\def\TCExpectedResult{The package retains the launcher's imports and prints 42.}
+\def\TCPostConditions{The qualification record retains artifact identities and results.}
+\TCTemplate

@@ -353,6 +353,16 @@ and [Release](evidence/wfc-cpp/wfc-runtime-x86-release.json) and x64
 [Debug](evidence/wfc-cpp/wfc-runtime-x64-debug.json) and
 [Release](evidence/wfc-cpp/wfc-runtime-x64-release.json).
 
+## GNU WFC launcher and native dynamic packaging
+
+[REQ-0119](req-0119-gcc-wfc-dynamic-package.md) adds the actual `wfcl.exe`
+launcher, which locates and loads the adjacent GNU `wfcrt.dll`. Add
+`--package-with` and the path to a matching WCRT-backed GCC `wfc.exe` to
+exercise the packager. The [x86](evidence/wfc-cpp/wfc-dynamic-x86-release.json)
+and [x64](evidence/wfc-cpp/wfc-dynamic-x64-release.json) Release WCRT runs
+check the launcher's version and BASIC execution, then build and run a native
+dynamic package. The package retains the launcher imports and prints `42`.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain

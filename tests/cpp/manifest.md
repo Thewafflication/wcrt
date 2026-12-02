@@ -11,6 +11,7 @@
 | REQ-0113 | [TC-0113](../../docs/tc-0113-gcc-wfc-frontend.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --wfc-source` | Actual WFC lexer and parser use the calendar and exact decimal formatter in WCRT |
 | REQ-0116 | [TC-0116](../../docs/tc-0116-gcc-wfc-cli.tex) | `../../tools/test-gcc-wfc-cli.py` | x86 and x64 WFC CLI and static dependencies, WCRT import audit, startup, interpreter and native runtime |
 | REQ-0117 | [TC-0117](../../docs/tc-0117-gcc-wfc-runtime-dll.tex) | `../../tools/test-gcc-wfc-cli.py --runtime-dll` | WFC DLL exports, module-local cleanup, repeated loading and runtime execution |
+| REQ-0119 | [TC-0119](../../docs/tc-0119-gcc-wfc-dynamic-package.tex) | `../../tools/test-gcc-wfc-cli.py --runtime-dll --package-with` | Actual WFC launcher, dynamic packaging, import identity and native BASIC execution |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

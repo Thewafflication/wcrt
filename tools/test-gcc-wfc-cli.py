@@ -48,8 +48,8 @@ def target_sources(entries, plan, target, run):
             dependency = dependency.lstrip("| ").replace("\\", "/")
             if dependency in commands or dependency.endswith((".a", ".dll")):
                 pending.append(dependency)
-    if not any(Path(entry["file"]).name == "main.cpp" for entry in selected):
-        raise ValueError("the WFC entry source is missing from the Ninja graph")
+    if not selected:
+        raise ValueError(f"no WFC sources found for {target}")
     return sorted(selected, key=lambda entry: entry["output"])
 
 
@@ -83,7 +83,11 @@ def build_wfc(args, work, output, run, evidence, gnu):
     database = plan / "compile_commands.json"
     database_bytes = database.read_text(encoding="utf-8")
     target_name = "wfc_runtime" if args.runtime_dll else "wfc.exe"
-    sources = target_sources(json.loads(database_bytes), plan, target_name, run)
+    entries = json.loads(database_bytes)
+    sources = target_sources(entries, plan, target_name, run)
+    component_outputs = {entry["output"] for entry in sources}
+    launcher_sources = [entry for entry in target_sources(entries, plan, "wfcl.exe", run)
+                        if entry["output"] not in component_outputs] if args.runtime_dll else []
 
     support = work / "support"
     support.mkdir()
@@ -129,6 +133,8 @@ def build_wfc(args, work, output, run, evidence, gnu):
                           "-Dwfc_runtime_version=wfc_runtime_source_version"]
             else:
                 flags.append("-Dmain=wfc_application_main")
+        if source == args.wfc_source / "src/launcher.cpp":
+            flags.append("-Dmain=wfc_application_main")
         command = base + " " + subprocess.list2cmdline(
             [str(arg) for arg in [*common, *flags, *c_headers, "-c", source, "-o", obj]])
         result = run(command, cwd=Path(entry["directory"]))
@@ -145,7 +151,9 @@ def build_wfc(args, work, output, run, evidence, gnu):
         return obj, headers
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        compiled = list(pool.map(compile_source, sources))
+        compiled = list(pool.map(compile_source, [*sources, *launcher_sources]))
+    component_objects = [obj for obj, _ in compiled[:len(sources)]]
+    launcher_objects = [obj for obj, _ in compiled[len(sources):]]
     startup_c = ROOT / "src/platform/windows/startup_console.c"
     cpp_root = ROOT / "src/cpp"
     inputs = {gxx, windres, database, startup_c, cpp_root / "gnu-file-locale.h",
@@ -170,6 +178,7 @@ def build_wfc(args, work, output, run, evidence, gnu):
     c_flags = ["-x", "c", "-std=c99"]
     loader = None
     lifetime = None
+    launcher = None
     if args.runtime_dll:
         inputs.add(objcopy)
         startup = support_object(cpp_root / "gnu-dll-startup.cpp", cpp_flags)
@@ -188,23 +197,29 @@ def build_wfc(args, work, output, run, evidence, gnu):
         lifetime = work / "gnu-dll-lifetime.dll"
         run([gxx, "-nostdlib", *link_flags, startup, probe, *group, "-lkernel32",
              "-Wl,--end-group", "-o", lifetime])
+        launcher_start = support_object(startup_c, [*c_flags, "-Dmain=wcrt_wfc_main"])
+        launcher_bridge = support_object(cpp_root / "gnu-wfc-startup.cpp", cpp_flags)
+        launcher = output / "wfcl.exe"
+        run([gxx, "-nostdlib", *exe_flags, launcher_start, launcher_bridge,
+             *runtime_units, *launcher_objects, *group, "-lkernel32", "-lversion",
+             "-Wl,--end-group", "-o", launcher])
     else:
         startup = support_object(startup_c, [*c_flags, "-Dmain=wcrt_wfc_main"])
         bridge = support_object(cpp_root / "gnu-wfc-startup.cpp", cpp_flags)
         link_flags = exe_flags
         artifact = output / "wfc.exe"
     run([gxx, "-nostdlib", *link_flags, startup, bridge, *runtime_units,
-         *(obj for obj, _ in compiled), *group, *(f"-l{name}" for name in WINDOWS_LIBRARIES),
+         *component_objects, *group, *(f"-l{name}" for name in WINDOWS_LIBRARIES),
          "-Wl,--end-group", "-o", artifact])
     inputs.update([*tools_used, dll, definition, *archives])
-    inputs.update(Path(entry["file"]) for entry in sources)
+    inputs.update(Path(entry["file"]) for entry in [*sources, *launcher_sources])
     inputs.update(header for _, headers in compiled for header in headers)
     evidence["inputs"].extend({"path": str(path), "sha256": gnu.sha256(path)} for path in sorted(inputs))
     shutil.copyfile(dll, output / "wcrt.dll")
-    return artifact, dll, loader, lifetime
+    return artifact, dll, loader, lifetime, launcher
 
 
-def exercise_wfc(artifact, runtime, loader, lifetime, work, run, evidence, gnu):
+def exercise_wfc(artifact, runtime, loader, lifetime, launcher, work, run, evidence, gnu):
     pe = load_tool("inventory-wfc-imports")
     application = pe.PeImage(artifact)
     dll = pe.PeImage(runtime)
@@ -238,6 +253,14 @@ def exercise_wfc(artifact, runtime, loader, lifetime, work, run, evidence, gnu):
         evidence["loaderSha256"] = gnu.sha256(loader)
         evidence["lifetimeProbeSha256"] = gnu.sha256(lifetime)
         program = [loader, artifact]
+        launcher_image = pe.PeImage(launcher)
+        launcher_imports = launcher_image.imports()
+        launcher_modules = {row["module"] for row in launcher_imports}
+        if (launcher_image.architecture != architecture or "wcrt.dll" not in launcher_modules or
+                launcher_modules - allowed):
+            raise ValueError("unexpected WFC launcher imports")
+        evidence["launcherImports"] = launcher_imports
+        evidence["launcherSha256"] = gnu.sha256(launcher)
     else:
         evidence["executableSha256"] = gnu.sha256(artifact)
     evidence["imports"] = imports
@@ -261,6 +284,40 @@ def exercise_wfc(artifact, runtime, loader, lifetime, work, run, evidence, gnu):
         result = run([*program, *arguments], env=environment)
         if result.stdout.strip() != expected or result.stderr:
             raise ValueError(f"unexpected WFC output for {arguments[0]}: {result.stdout!r}")
+    if launcher:
+        for arguments, expected in [(["--version"], version), cases[0]]:
+            if run([launcher, *arguments]).stdout.strip() != expected:
+                raise ValueError("the WFC launcher returned unexpected output")
+
+
+def exercise_package(cli, launcher, runtime, work, run, evidence, gnu):
+    pe = load_tool("inventory-wfc-imports")
+    cli_image = pe.PeImage(cli)
+    modules = {row["module"] for row in cli_image.imports()}
+    permitted = {f"{name}.dll" for name in WINDOWS_LIBRARIES} | {"wcrt.dll"}
+    if (cli_image.architecture != evidence["architecture"] or "wcrt.dll" not in modules or
+            modules - permitted):
+        raise ValueError("the packaging test requires a matching WCRT-backed WFC CLI")
+    dist = work / "distribution"
+    dist.mkdir()
+    for path in (cli, launcher, runtime, launcher.parent / "wcrt.dll"):
+        shutil.copyfile(path, dist / ("wfc.exe" if path == cli else path.name))
+    project = work / "project"
+    project.mkdir()
+    source = project / "sample.bas"
+    shutil.copyfile(work / "sample.bas", source)
+    packaged = dist / "packaged.exe"
+    run([dist / "wfc.exe", "build", source, "-o", packaged, "--target", "host",
+         "--native", "--link", "dynamic"], cwd=project)
+    image = pe.PeImage(packaged)
+    if (image.architecture != evidence["architecture"] or
+            image.imports() != evidence["launcherImports"]):
+        raise ValueError("packaging changed the launcher import contract")
+    result = run([packaged], cwd=project)
+    if result.stdout.strip() != "42" or result.stderr:
+        raise ValueError("the dynamically packaged BASIC program did not complete")
+    evidence["packagingCliSha256"] = gnu.sha256(cli)
+    evidence["packagedExecutableSha256"] = gnu.sha256(packaged)
 
 
 def main():
@@ -270,9 +327,14 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-wfc-cli")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--runtime-dll", action="store_true", help="build and load the WFC runtime DLL")
+    parser.add_argument("--package-with", type=Path, help="use a matching WFC CLI to test dynamic packaging")
     args = parser.parse_args()
     if not 1 <= args.jobs <= 16:
         parser.error("--jobs must be from 1 to 16")
+    if args.package_with and not args.runtime_dll:
+        parser.error("--package-with requires --runtime-dll")
+    if args.package_with:
+        args.package_with = args.package_with.resolve(strict=True)
     output = args.output.resolve()
     input_names = ("gxx", "wfc_source", "wcrt_build", "winpthreads_source", "libstdcxx_source")
     for name in input_names:
@@ -300,8 +362,10 @@ def main():
                     raise RuntimeError(f"command exited {result.returncode}: {arguments}\n{diagnostics[:4000]}")
                 return result
 
-            artifact, runtime, loader, lifetime = build_wfc(args, work, output, run, evidence, gnu)
-            exercise_wfc(artifact, runtime, loader, lifetime, work, run, evidence, gnu)
+            artifact, runtime, loader, lifetime, launcher = build_wfc(args, work, output, run, evidence, gnu)
+            exercise_wfc(artifact, runtime, loader, lifetime, launcher, work, run, evidence, gnu)
+            if args.package_with:
+                exercise_package(args.package_with, launcher, artifact, work, run, evidence, gnu)
             evidence["status"] = "RuntimePass"
     except Exception as error:
         evidence["error"] = str(error)
