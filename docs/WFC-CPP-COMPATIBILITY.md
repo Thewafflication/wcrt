@@ -474,6 +474,10 @@ including signaling NaNs and signed zero. ARM64 passed compile and link.
 [REQ-0127](req-0127-ms-allocation-size.md) supplies `_msize` for the
 WFC Debug import inventory. Source, static and DLL consumers passed on
 x86 and x64. ARM64 linked and the x86 Windows 2000 import gate passed.
+[REQ-0128](req-0128-ms-new-handler.md) supplies the allocation retry mode
+and installed-handler calls used by the MSVC WFC distribution. Native
+x86 and x64 source, static and DLL consumers passed with the C89 and
+C99 utility regressions. ARM64 passed compile and link.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

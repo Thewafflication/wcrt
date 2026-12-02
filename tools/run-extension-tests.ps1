@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0128', 'REQ-0128', 'Microsoft compatibility', 'Allocation failure handler',
+        'tests\mscompat\run-tc-0128.ps1'),
     @('TC-0127', 'REQ-0127', 'Microsoft compatibility', 'Allocation size query',
         'tests\mscompat\run-tc-0127.ps1'),
     @('TC-0124', 'REQ-0124', 'Microsoft compatibility', 'Floating-point classification helpers',

@@ -1,0 +1,20 @@
+% TC-0128 Microsoft allocation failure handler.
+\def\TCID{TC-0128}
+\def\TCTitle{WFC allocation failure callback and mode}
+\def\TCPurpose{Verify the WFC startup and allocation imports in REQ-0128.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0128}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/new-handler.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows processes.}
+\def\TCAssumptions{The largest test requests exceed the process address space.}
+\def\TCInputData{Handlers that allow or decline a retry and oversized requests.}
+\def\TCInitialState{Mode zero and no registered handler.}
+\def\TCProcedure{Register a handler and exercise direct dispatch. Toggle
+the retry mode and verify dispatch on failed allocations and reallocation.}
+\def\TCExpectedResult{The handler receives the expected sizes and retry counts.
+Invalid inputs report their errors and failed reallocation retains the old block.}
+\def\TCPostConditions{The original handler mode is restored.}
+\TCTemplate

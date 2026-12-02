@@ -30,6 +30,7 @@ $common = @(
     (Join-Path $repoRoot 'src\string.c'),
     (Join-Path $repoRoot 'src\stdlib.c'),
     (Join-Path $repoRoot 'src\platform\windows\heap.c'),
+    (Join-Path $repoRoot 'src\platform\windows\lock.c'),
     (Join-Path $repoRoot 'src\platform\windows\process.c')
 )
 $output = & $TinyCc @common (Join-Path $repoRoot 'tests\c89\stdlib.c') `

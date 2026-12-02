@@ -746,6 +746,7 @@ void *malloc(size_t size)
 void *calloc(size_t count, size_t size)
 {
     if (size != 0 && count > (size_t)-1 / size) {
+        errno = ENOMEM;
         return NULL;
     }
     return __wcrt_heap_allocate(count * size, 1);

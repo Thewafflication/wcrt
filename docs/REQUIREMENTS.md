@@ -164,6 +164,7 @@ conforms to POSIX.1-2017.
 | [REQ-0123](req-0123-ms-module-startup.md) | [TC-0123](tc-0123-ms-module-startup.tex) | `<process.h>` | Microsoft compatibility | Checked initializer ranges and per-module exit callbacks for WFC |
 | [REQ-0124](req-0124-ms-math-classification.md) | [TC-0124](tc-0124-ms-math-classification.tex) | `<math.h>` | Microsoft compatibility | Binary32 and binary64 classification and sign helpers for WFC |
 | [REQ-0127](req-0127-ms-allocation-size.md) | [TC-0127](tc-0127-ms-allocation-size.tex) | `<stdlib.h>` | Microsoft compatibility | WFC Debug process-heap allocation size queries |
+| [REQ-0128](req-0128-ms-new-handler.md) | [TC-0128](tc-0128-ms-new-handler.tex) | `<new.h>` | Microsoft compatibility | WFC allocation-failure callback and retry mode |
 
 ## C++ consumer foundation
 
