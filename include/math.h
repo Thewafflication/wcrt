@@ -73,6 +73,26 @@ double fabs(double value);
 double floor(double value);
 double fmod(double numerator, double denominator);
 
+#ifndef WCRT_C89
+#define _DOMAIN 1
+#define _SING 2
+#define _OVERFLOW 3
+#define _UNDERFLOW 4
+#define _TLOSS 5
+#define _PLOSS 6
+
+struct _exception {
+    int type;
+    char *name;
+    double arg1;
+    double arg2;
+    double retval;
+};
+
+/** @brief Registers or clears the Microsoft math error callback. */
+void __cdecl __setusermatherr(int (__cdecl *handler)(struct _exception *));
+#endif
+
 /** @brief Returns C++ exponential results with infinity on overflow. */
 double __wcrt_exp_cpp(double value);
 /** @brief Returns C++ power results with infinity on overflow. */

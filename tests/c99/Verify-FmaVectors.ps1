@@ -60,6 +60,7 @@ Set-Content -LiteralPath $source -Encoding ascii -Value $lines
 & $TinyCc -std=c99 -Wall -Werror -I (Join-Path $repoRoot 'include') `
     (Join-Path $repoRoot 'src/errno.c') `
     (Join-Path $repoRoot 'src/fenv.c') `
+    (Join-Path $repoRoot 'src/platform/windows/lock.c') `
     (Join-Path $repoRoot 'src/math.c') $source -o $executable
 if ($LASTEXITCODE -ne 0) {
     throw 'Controlled fma vector build failed.'

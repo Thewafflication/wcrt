@@ -12,6 +12,8 @@
 #include <math.h>
 #include <stddef.h>
 
+#include "internal/lock.h"
+
 #define WCRT_PI 3.14159265358979323846
 #define WCRT_HALF_PI 1.57079632679489661923
 #define WCRT_QUARTER_PI 0.78539816339744830962
@@ -22,6 +24,39 @@
 #define WCRT_TWO_OVER_SQRT_PI 1.12837916709551257390
 #define WCRT_FMA_BASE_EXP (-2200)
 #define WCRT_FMA_WORDS 140
+
+typedef int (__cdecl *wcrt_matherr_handler)(struct _exception *);
+static struct wcrt_lock wcrt_matherr_lock;
+static wcrt_matherr_handler wcrt_matherr;
+
+void __cdecl __setusermatherr(wcrt_matherr_handler handler)
+{
+    if (__wcrt_lock_acquire(&wcrt_matherr_lock) == 0) {
+        wcrt_matherr = handler;
+        __wcrt_lock_release(&wcrt_matherr_lock);
+    }
+}
+
+/* The registered callback sees the Microsoft default result and errno
+ * policy. With no callback, retain the historical WCRT math results.
+ */
+static double wcrt_math_error(char *name, int type, double first, double second,
+    double result, int use_replacement, double legacy_result, int legacy_error)
+{
+    struct _exception exception = { type, name, first, second, result };
+    wcrt_matherr_handler handler = NULL;
+    if (__wcrt_lock_acquire(&wcrt_matherr_lock) == 0) {
+        handler = wcrt_matherr;
+        __wcrt_lock_release(&wcrt_matherr_lock);
+    }
+    if (!handler) {
+        errno = legacy_error;
+        return legacy_result;
+    }
+    if (!handler(&exception) && type != _UNDERFLOW)
+        errno = type == _DOMAIN ? EDOM : ERANGE;
+    return use_replacement ? exception.retval : result;
+}
 
 union wcrt_double_shape {
     double value;
@@ -708,27 +743,28 @@ static double wcrt_atan_series(double value)
 double sin(double value)
 {
     if (wcrt_is_nan(value) || value == 0.0) return value;
-    if (wcrt_is_infinite(value)) {
-        errno = EDOM;
-        return wcrt_quiet_nan();
-    }
+    if (wcrt_is_infinite(value))
+        return wcrt_math_error("sin", _DOMAIN, value, 0.0,
+            wcrt_quiet_nan(), 0, wcrt_quiet_nan(), EDOM);
     return wcrt_sine_series(wcrt_reduce_angle(value));
 }
 
 double cos(double value)
 {
     if (wcrt_is_nan(value)) return value;
-    if (wcrt_is_infinite(value)) {
-        errno = EDOM;
-        return wcrt_quiet_nan();
-    }
+    if (wcrt_is_infinite(value))
+        return wcrt_math_error("cos", _DOMAIN, value, 0.0,
+            wcrt_quiet_nan(), 0, wcrt_quiet_nan(), EDOM);
     return wcrt_cosine_series(wcrt_reduce_angle(value));
 }
 
 double tan(double value)
 {
     double cosine;
-    if (value == 0.0) return value;
+    if (wcrt_is_nan(value) || value == 0.0) return value;
+    if (wcrt_is_infinite(value))
+        return wcrt_math_error("tan", _DOMAIN, value, 0.0,
+            wcrt_quiet_nan(), 0, wcrt_quiet_nan(), EDOM);
     cosine = cos(value);
     return sin(value) / cosine;
 }
@@ -785,10 +821,9 @@ double sqrt(double value)
 
     if (wcrt_is_nan(value) || value == 0.0 || value == wcrt_infinity())
         return value;
-    if (value < 0.0) {
-        errno = EDOM;
-        return 0.0;
-    }
+    if (value < 0.0)
+        return wcrt_math_error("sqrt", _DOMAIN, value, 0.0,
+            wcrt_quiet_nan(), 1, 0.0, EDOM);
     normalized.value = frexp(value, &exponent);
     significand = (normalized.bits & 0x000fffffffffffffULL) | (1ULL << 52);
     --exponent;
@@ -818,10 +853,9 @@ double sqrt(double value)
 double asin(double value)
 {
     if (wcrt_is_nan(value) || value == 0.0) return value;
-    if (fabs(value) > 1.0) {
-        errno = EDOM;
-        return 0.0;
-    }
+    if (fabs(value) > 1.0)
+        return wcrt_math_error("asin", _DOMAIN, value, 0.0,
+            wcrt_quiet_nan(), 1, 0.0, EDOM);
     if (fabs(value) == 1.0) return copysign(WCRT_HALF_PI, value);
     return atan2(value, sqrt((1.0 - value) * (1.0 + value)));
 }
@@ -829,10 +863,9 @@ double asin(double value)
 double acos(double value)
 {
     if (wcrt_is_nan(value)) return value;
-    if (fabs(value) > 1.0) {
-        errno = EDOM;
-        return 0.0;
-    }
+    if (fabs(value) > 1.0)
+        return wcrt_math_error("acos", _DOMAIN, value, 0.0,
+            wcrt_quiet_nan(), 1, 0.0, EDOM);
     if (value == 1.0) return 0.0;
     if (value == -1.0) return WCRT_PI;
     return WCRT_HALF_PI - asin(value);
@@ -877,6 +910,14 @@ static double wcrt_exp_with_limit(double value, double overflow)
 
 double exp(double value)
 {
+    if (wcrt_is_finite(value)) {
+        if (value > 709.782712893384)
+            return wcrt_math_error("exp", _OVERFLOW, value, 0.0,
+                wcrt_infinity(), 0, HUGE_VAL, ERANGE);
+        if (value < -745.1332191019411)
+            return wcrt_math_error("exp", _UNDERFLOW, value, 0.0,
+                0.0, 0, 0.0, ERANGE);
+    }
     return wcrt_exp_with_limit(value, HUGE_VAL);
 }
 
@@ -889,7 +930,7 @@ double exp2(double value)
 {
     if (wcrt_is_finite(value) && value >= -1074.0 && value <= 1023.0 &&
         trunc(value) == value) return wcrt_scalbn_core(1.0, (long)value);
-    return exp(value * WCRT_LN2);
+    return wcrt_exp_with_limit(value * WCRT_LN2, HUGE_VAL);
 }
 
 double expm1(double value)
@@ -897,7 +938,8 @@ double expm1(double value)
     double term;
     double sum;
     int index;
-    if (fabs(value) > 0.5 || !wcrt_is_finite(value)) return exp(value) - 1.0;
+    if (fabs(value) > 0.5 || !wcrt_is_finite(value))
+        return wcrt_exp_with_limit(value, HUGE_VAL) - 1.0;
     term = value;
     sum = value;
     for (index = 2; index < 32; ++index) {
@@ -907,7 +949,7 @@ double expm1(double value)
     return sum;
 }
 
-double log(double value)
+static double wcrt_log_core(double value)
 {
     double fraction;
     double ratio;
@@ -936,14 +978,29 @@ double log(double value)
     return 2.0 * sum + exponent * WCRT_LN2;
 }
 
+static double wcrt_log_error(char *name, double value, double legacy_result)
+{
+    int type = value == 0.0 ? _SING : _DOMAIN;
+    return wcrt_math_error(name, type, value, 0.0,
+        type == _SING ? -wcrt_infinity() : wcrt_quiet_nan(),
+        0, legacy_result, EDOM);
+}
+
+double log(double value)
+{
+    if (value <= 0.0) return wcrt_log_error("log", value, -HUGE_VAL);
+    return wcrt_log_core(value);
+}
+
 double log10(double value)
 {
-    return log(value) / WCRT_LN10;
+    if (value <= 0.0) return wcrt_log_error("log10", value, -HUGE_VAL / WCRT_LN10);
+    return wcrt_log_core(value) / WCRT_LN10;
 }
 
 double log2(double value)
 {
-    return log(value) / WCRT_LN2;
+    return wcrt_log_core(value) / WCRT_LN2;
 }
 
 double log1p(double value)
@@ -1061,7 +1118,10 @@ double sinh(double value)
     if (wcrt_is_nan(value) || wcrt_is_infinite(value) || value == 0.0)
         return value;
     magnitude = fabs(value);
-    positive = exp(magnitude);
+    if (magnitude > 710.4758600739439)
+        return wcrt_math_error("sinh", _OVERFLOW, value, 0.0,
+            copysign(wcrt_infinity(), value), 1, copysign(0.5 * HUGE_VAL, value), ERANGE);
+    positive = wcrt_exp_with_limit(magnitude, HUGE_VAL);
     negative = 1.0 / positive;
     return copysign(0.5 * (positive - negative), value);
 }
@@ -1073,7 +1133,10 @@ double cosh(double value)
     if (wcrt_is_nan(value)) return value;
     if (wcrt_is_infinite(value)) return wcrt_infinity();
     magnitude = fabs(value);
-    positive = exp(magnitude);
+    if (magnitude > 710.4758600739439)
+        return wcrt_math_error("cosh", _OVERFLOW, value, 0.0,
+            wcrt_infinity(), 1, 0.5 * HUGE_VAL, ERANGE);
+    positive = wcrt_exp_with_limit(magnitude, HUGE_VAL);
     return 0.5 * (positive + 1.0 / positive);
 }
 
@@ -1167,10 +1230,9 @@ double fmod(double numerator, double denominator)
     int divisor_exponent;
     if (wcrt_is_nan(numerator) || wcrt_is_nan(denominator))
         return numerator + denominator;
-    if (denominator == 0.0 || wcrt_is_infinite(numerator)) {
-        errno = EDOM;
-        return 0.0;
-    }
+    if (denominator == 0.0 || wcrt_is_infinite(numerator))
+        return wcrt_math_error("fmod", _DOMAIN, numerator, denominator,
+            wcrt_quiet_nan(), 1, 0.0, EDOM);
     if (wcrt_is_infinite(denominator)) return numerator;
     dividend.value = numerator;
     divisor.value = denominator;

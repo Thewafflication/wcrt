@@ -48,6 +48,6 @@ if (-not $capability.Supported) {
     -Name 'tgmath' -PublicHeader 'include/tgmath.h' `
     -PresenceSource 'tests/c99/presence/tgmath.c' `
     -BehaviorSource 'tests/c99/tgmath.c' -TinyCc $TinyCc `
-    -RuntimeSource @('src/errno.c', 'src/fenv.c', 'src/math.c',
+    -RuntimeSource @('src/errno.c', 'src/fenv.c', 'src/math.c', 'src/platform/windows/lock.c',
         'src/complex.c', 'tests/c99/presence/tgmath.c') `
     -CompileOnly:$CompileOnly

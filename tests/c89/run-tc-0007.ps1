@@ -27,6 +27,7 @@ $arguments = @(
     (Join-Path $repoRoot 'src\fenv.c'),
     (Join-Path $repoRoot 'src\math.c'),
     (Join-Path $repoRoot 'src\errno.c'),
+    (Join-Path $repoRoot 'src\platform\windows\lock.c'),
     (Join-Path $repoRoot 'tests\c89\math.c'),
     '-o', $executable
 )
