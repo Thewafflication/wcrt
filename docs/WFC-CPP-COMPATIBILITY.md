@@ -395,6 +395,11 @@ and Windows providers. Direct and delayed imports agreed with `dumpbin`
 for all 20 binaries. The graph follows exported Windows forwarders and
 treats the Windows system modules as leaf providers.
 
+The Windows resource step preserves the COFF symbols and the CodeView record
+that points to the Debug PDB. Rebuilt x86, x64, and ARM64 WCRT Debug DLLs
+passed `dumpbin` import parsing, CodeView identity, and PE checksum checks.
+The x86 Debug DLL passed the Windows 2000 import gate.
+
 Pass the TC-0120 output to `tools/test-gcc-wfc-cli.py --control-directory`
 when building the CLI. Reuse the same directory with `--runtime-dll` and
 pass the resulting CLI to `--package-with` to test bundling. To reproduce
