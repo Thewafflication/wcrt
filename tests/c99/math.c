@@ -140,7 +140,9 @@ static int check_function_families(void)
         !nearly_equal(sinh(1.0), 1.175201193643801, 1e-11) ||
         !nearly_equal(tanh(1.0), 0.761594155955765, 1e-11) ||
         !isfinite(acosh(DBL_MAX)) || !isfinite(asinh(DBL_MAX))) return 2;
-    if (!nearly_equal(exp(1.0), 2.718281828459045, 1e-11) ||
+    if (exp(1.0) < 2.718281828459045 || exp(1.0) > 2.7182818284590455 ||
+        fabs(exp(700.0) / 1.0142320547350045e304 - 1.0) > 2e-15 ||
+        fabs(exp(-700.0) / 9.859676543759771e-305 - 1.0) > 2e-15 ||
         exp2(10.0) != 1024.0 ||
         !nearly_equal(expm1(0.001), 0.001000500166708, 1e-12) ||
         !nearly_equal(log(2.0), 0.693147180559945, 1e-11) ||

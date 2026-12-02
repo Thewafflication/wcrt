@@ -813,9 +813,15 @@ double acos(double value)
 
 double exp(double value)
 {
+    /* The leading part has enough trailing zero bits to multiply exactly
+     * by any exponent used below. The smaller part restores the remainder.
+     */
+    const double ln2_high = 0.69314718036912381649;
+    const double ln2_low = 1.90821492927058770002e-10;
+    double high;
+    double low;
     double reduced;
-    double term = 1.0;
-    double sum = 1.0;
+    double series = 1.0 / 16.0;
     int power;
     int index;
 
@@ -831,12 +837,14 @@ double exp(double value)
         return 0.0;
     }
     power = (int)(value / WCRT_LN2 + (value >= 0.0 ? 0.5 : -0.5));
-    reduced = value - power * WCRT_LN2;
-    for (index = 1; index < 28; ++index) {
-        term *= reduced / index;
-        sum += term;
+    high = value - power * ln2_high;
+    low = power * ln2_low;
+    reduced = high - low;
+    for (index = 15; index >= 2; --index) {
+        series = (1.0 + reduced * series) / index;
     }
-    return wcrt_scalbn_core(sum, (long)power);
+    /* Add the leading one after combining the small terms of the series. */
+    return wcrt_scalbn_core(1.0 + (high + (reduced * reduced * series - low)), (long)power);
 }
 
 double exp2(double value)
