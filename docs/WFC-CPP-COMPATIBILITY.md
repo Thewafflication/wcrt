@@ -1,7 +1,8 @@
 # WFC C++ compatibility work plan
 
-Status: the x86 and x64 GCC WFC command-line targets run against the WCRT DLL.
-Full WFC compatibility remains in progress, 2026-12-01.
+Status: x86 and x64 GCC WFC command-line targets, dynamic packages, and
+shared components run against the WCRT DLL. Full WFC compatibility remains
+in progress, 2026-12-02.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
 ## Objective
@@ -363,6 +364,20 @@ and [x64](evidence/wfc-cpp/wfc-dynamic-x64-release.json) Release WCRT runs
 check the launcher's version and BASIC execution, then build and run a native
 dynamic package. The package retains the launcher imports and prints `42`.
 
+## GNU WFC shared controls, ADODB and VB runtime
+
+[REQ-0120](req-0120-gcc-wfc-components.md) exercises the WFC shared builds of
+`mscomctl.ocx`, `mscomct2.ocx`, `comdlg32.ocx`, `mswinsck.ocx`,
+`msado15.dll`, and `msvbvm60.dll`. The
+[x86](evidence/wfc-cpp/wfc-components-x86-release.json) and
+[x64](evidence/wfc-cpp/wfc-components-x64-release.json) runs use Release WCRT.
+They verify native load and unload, class factory activation and release, the
+ADODB embedded type library, and VB string reversal by name and by ordinal.
+The components retain the reference COM entry point ordinals. The VB runtime
+retains all 635 named exports and their ordinals. The source build uses GNU
+C++ names for the controls' C++ interfaces. Its test runner builds ADODB's
+type library from the WFC IDL using the Windows SDK's MIDL tool.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -408,9 +423,10 @@ vector's encoding, simultaneous first reads and separation from live lookups.
   C++ runtime still need qualification under the same contract before adoption;
   passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
 - The qualified GNU CLI and `wfcrt.dll` use the static component libraries.
-  The separately distributed control and VB runtime DLLs still need full
-  loader, concurrency and ABI qualification. Existing MSVC C++ binaries
-  have a separate ABI backlog.
+  Both architectures have separately qualified shared controls and runtimes.
+  Linking the CLI and `wfcrt.dll` to the shared controls and exercising
+  component behavior across more callers remain open. Existing MSVC C++
+  binaries have a separate ABI backlog.
 - The file/regex link assessment identified the native wide filesystem family
   and MinGW numeric/stdio helpers. WCRT supplies the errno getter and setter,
   locale width, 64-bit stream and descriptor positioning, and bounded string lengths.

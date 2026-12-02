@@ -8,6 +8,9 @@ __declspec(dllimport) void __stdcall InitializeCriticalSection(void *section);
 __declspec(dllimport) void __stdcall EnterCriticalSection(void *section);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void *section);
 __declspec(dllimport) void __stdcall DeleteCriticalSection(void *section);
+#if defined(WCRT_GNU_USER_DLLMAIN)
+int __stdcall DllMain(void *module, unsigned long reason, void *reserved);
+#endif
 }
 
 namespace {
@@ -37,12 +40,18 @@ extern "C" int __wrap_atexit(void (*function)())
     return 0;
 }
 
-extern "C" int __stdcall wcrt_cpp_dll_entry(void *, unsigned long reason, void *reserved)
+extern "C" int __stdcall wcrt_cpp_dll_entry(void *module, unsigned long reason, void *reserved)
 {
     if (reason == process_attach) {
         InitializeCriticalSection(guard);
         __main();
     }
+#if defined(WCRT_GNU_USER_DLLMAIN)
+    const int status = DllMain(module, reason, reserved);
+#else
+    (void)module;
+    const int status = 1;
+#endif
     if (reason == process_detach && reserved == nullptr) {
         // Explicit unload requires the caller to finish all calls into the DLL.
         while (pending != nullptr) {
@@ -54,5 +63,5 @@ extern "C" int __stdcall wcrt_cpp_dll_entry(void *, unsigned long reason, void *
         }
         DeleteCriticalSection(guard);
     }
-    return 1;
+    return status;
 }

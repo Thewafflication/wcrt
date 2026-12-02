@@ -46,7 +46,7 @@ def target_sources(entries, plan, target, run):
             if dependency.startswith("||"):
                 continue
             dependency = dependency.lstrip("| ").replace("\\", "/")
-            if dependency in commands or dependency.endswith((".a", ".dll")):
+            if dependency in commands or dependency.endswith((".a", ".dll", ".ocx")):
                 pending.append(dependency)
     if not selected:
         raise ValueError(f"no WFC sources found for {target}")

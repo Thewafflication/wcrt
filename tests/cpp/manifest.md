@@ -12,6 +12,7 @@
 | REQ-0116 | [TC-0116](../../docs/tc-0116-gcc-wfc-cli.tex) | `../../tools/test-gcc-wfc-cli.py` | x86 and x64 WFC CLI and static dependencies, WCRT import audit, startup, interpreter and native runtime |
 | REQ-0117 | [TC-0117](../../docs/tc-0117-gcc-wfc-runtime-dll.tex) | `../../tools/test-gcc-wfc-cli.py --runtime-dll` | WFC DLL exports, module-local cleanup, repeated loading and runtime execution |
 | REQ-0119 | [TC-0119](../../docs/tc-0119-gcc-wfc-dynamic-package.tex) | `../../tools/test-gcc-wfc-cli.py --runtime-dll --package-with` | Actual WFC launcher, dynamic packaging, import identity and native BASIC execution |
+| REQ-0120 | [TC-0120](../../docs/tc-0120-gcc-wfc-components.tex) | `../../tools/test-gcc-wfc-components.py` | Four shared controls, ADODB and VB runtime exports, class activation, and type library |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

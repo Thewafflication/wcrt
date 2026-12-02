@@ -175,6 +175,7 @@ conforms to POSIX.1-2017.
 | [REQ-0116](req-0116-gcc-wfc-cli.md) | [TC-0116](tc-0116-gcc-wfc-cli.tex) | WFC command-line target | x86 and x64 GCC WFC executables | Import audit, startup, BASIC arithmetic, dates, environment and interpreted and native execution |
 | [REQ-0117](req-0117-gcc-wfc-runtime-dll.md) | [TC-0117](tc-0117-gcc-wfc-runtime-dll.tex) | WFC runtime DLL target | GCC WFC DLL | Exact runtime exports, module-owned callbacks, explicit unloading and BASIC execution |
 | [REQ-0119](req-0119-gcc-wfc-dynamic-package.md) | [TC-0119](tc-0119-gcc-wfc-dynamic-package.tex) | WFC launcher and packager | GCC WFC dynamic executable | Adjacent runtime discovery, preserved imports and native BASIC payload execution |
+| [REQ-0120](req-0120-gcc-wfc-components.md) | [TC-0120](tc-0120-gcc-wfc-components.tex) | Shared WFC components | GCC controls, ADODB and VB runtime | PE imports and export ordinals, COM class activation and ADODB type library |
 
 ## Shared acceptance gates
 

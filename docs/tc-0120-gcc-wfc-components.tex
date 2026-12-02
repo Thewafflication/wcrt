@@ -1,0 +1,23 @@
+% TC-0120 WFC shared controls, ADODB and VB runtime.
+\def\TCID{TC-0120}
+\def\TCTitle{GNU WFC shared component build and loader qualification}
+\def\TCPurpose{Verify the WFC component contracts in REQ-0120.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0120}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-gcc-wfc-components.py}.}
+\def\TCTestTechnique{Native DLL execution and PE import and export auditing.}
+\def\TCPreconditions{Matching WCRT and controlled WFC build artifacts, GCC,
+Ninja, GNU support sources and Windows SDK MIDL.}
+\def\TCEnvironment{x86 and x64 Windows processes.}
+\def\TCAssumptions{The test loader can access the Windows COM libraries.}
+\def\TCInputData{WFC component sources, export definitions, and ADODB IDL.}
+\def\TCInitialState{The qualification artifacts are built in a staging directory.}
+\def\TCProcedure{Build all six components and audit their imports and exports.
+Activate one COM class in each relevant module. Load the embedded ADODB type
+library without registering it, test VB BSTR reversal, and unload each module.}
+\def\TCExpectedResult{The expected exports and ordinals resolve. The native
+probes succeed and component imports use WCRT and the audited Windows providers.}
+\def\TCPostConditions{The loader exits successfully and the runner retains the
+build evidence and validated binaries.}
+\TCTemplate
