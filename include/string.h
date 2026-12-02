@@ -30,6 +30,16 @@ typedef size_t rsize_t;
 /** @brief Return value for invalid Microsoft comparison parameters. */
 #define _NLSCMPERROR 2147483647
 
+/** @brief Compares UTF-16 strings after C-locale lowercase mapping. */
+int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right);
+/** @brief Compares at most count UTF-16 code units after lowercase mapping. */
+int __cdecl _wcsnicmp(const wchar_t *left, const wchar_t *right, size_t count);
+/** @brief Counts UTF-16 code units without reading past capacity. */
+size_t __cdecl wcsnlen(const wchar_t *source, size_t capacity);
+/** @brief Copies a bounded UTF-16 prefix and appends a terminator. */
+errno_t __cdecl wcsncpy_s(wchar_t *destination, size_t capacity,
+    const wchar_t *source, size_t count);
+
 void *memcpy(void *WCRT_RESTRICT destination,
     const void *WCRT_RESTRICT source, size_t count);
 void *memmove(void *destination, const void *source, size_t count);
@@ -97,6 +107,15 @@ errno_t strcat_s(char *destination, rsize_t destination_size,
     const char *source);
 
 #ifdef __cplusplus
+}
+
+extern "C++" {
+template <size_t Capacity>
+inline errno_t wcsncpy_s(wchar_t (&destination)[Capacity], const wchar_t *source,
+    size_t count)
+{
+    return wcsncpy_s(destination, Capacity, source, count);
+}
 }
 #endif
 

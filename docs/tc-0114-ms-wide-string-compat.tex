@@ -1,0 +1,20 @@
+% TC-0114 WFC wide-string compatibility.
+\def\TCID{TC-0114}
+\def\TCTitle{Bounded UTF-16 comparison and copy}
+\def\TCPurpose{Verify the wide-string interfaces used by WFC.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0114}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/wide-string-compat.c}.}
+\def\TCTestTechnique{Native source, static and DLL consumer.}
+\def\TCPreconditions{Native Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{The active locale is C.}
+\def\TCInputData{Mixed ASCII case, high UTF-16 code units and bounded arrays.}
+\def\TCInitialState{The destination is surrounded by guards.}
+\def\TCProcedure{Compare strings and length-limited fragments. Copy a prefix,
+truncate an input and check range and pointer errors.}
+\def\TCExpectedResult{Ordering, length, output terminators, errors and guards
+match REQ-0114.}
+\def\TCPostConditions{The destination remains within its supplied bounds.}
+\TCTemplate

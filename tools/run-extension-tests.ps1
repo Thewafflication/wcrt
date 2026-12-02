@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0114', 'REQ-0114', 'Microsoft compatibility', 'Bounded wide-string operations',
+        'tests\mscompat\run-tc-0114.ps1'),
     @('TC-0112', 'REQ-0112', 'Microsoft compatibility', 'Caller-owned local calendar',
         'tests\mscompat\run-tc-0112.ps1'),
     @('TC-0111', 'REQ-0111', 'Microsoft compatibility', 'Owned environment copies',

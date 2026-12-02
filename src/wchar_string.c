@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <wchar.h>
+#include <wctype.h>
 
 size_t __cdecl wcsnlen(const wchar_t *text, size_t capacity)
 {
@@ -76,6 +77,57 @@ int wcsncmp(const wchar_t *left, const wchar_t *right, size_t count)
     }
     if (count == 0) return 0;
     return *left < *right ? -1 : (*left > *right ? 1 : 0);
+}
+
+int __cdecl _wcsnicmp(const wchar_t *left, const wchar_t *right, size_t count)
+{
+    if (count == 0) return 0;
+    if (left == NULL || right == NULL) {
+        errno = EINVAL;
+        return _NLSCMPERROR;
+    }
+    while (count-- != 0) {
+        wint_t first = towlower(*left++);
+        wint_t second = towlower(*right++);
+        if (first != second) return first < second ? -1 : 1;
+        if (first == 0) return 0;
+    }
+    return 0;
+}
+
+int __cdecl _wcsicmp(const wchar_t *left, const wchar_t *right)
+{
+    return _wcsnicmp(left, right, (size_t)-1);
+}
+
+errno_t __cdecl wcsncpy_s(wchar_t *destination, size_t capacity,
+    const wchar_t *source, size_t count)
+{
+    size_t copied;
+    int truncate = count == _TRUNCATE;
+    if (count == 0 && destination == NULL && capacity == 0) return 0;
+    if (destination == NULL || capacity == 0) return errno = EINVAL;
+    if (count == 0) {
+        destination[0] = L'\0';
+        return 0;
+    }
+    if (source == NULL) {
+        destination[0] = L'\0';
+        return errno = EINVAL;
+    }
+    copied = wcsnlen(source, count < capacity ? count : capacity);
+    if (copied == capacity) {
+        if (!truncate) {
+            destination[0] = L'\0';
+            return errno = ERANGE;
+        }
+        wmemcpy(destination, source, capacity - 1);
+        destination[capacity - 1] = L'\0';
+        return STRUNCATE;
+    }
+    wmemcpy(destination, source, copied);
+    destination[copied] = L'\0';
+    return 0;
 }
 
 int wcscoll(const wchar_t *left, const wchar_t *right)

@@ -290,6 +290,9 @@ gates, and its results matched the test host's UCRT for 17 seasonal and boundary
 timestamps without a CRT `TZ` override. The MinGW Windows SDK headers declare a
 different `wint_t`; WFC units that combine those headers with WCRT's wide
 headers need a consistent type-selection rule before a full source build.
+[REQ-0114](req-0114-ms-wide-string-compat.md) supplies wide comparison,
+bounded length and secure copy. The copy includes the C++ array overload used
+by the WFC Windows UI. Native x86 and x64 source, static and DLL tests pass.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot
