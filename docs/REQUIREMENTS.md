@@ -169,6 +169,7 @@ conforms to POSIX.1-2017.
 | [REQ-0130](req-0130-ms-process-exit.md) | [TC-0130](tc-0130-ms-process-exit.tex) | `<process.h>`, `<stdlib.h>` | Microsoft compatibility | Normal and quick WFC process exit callbacks |
 | [REQ-0131](req-0131-ms-narrow-argv.md) | [TC-0131](tc-0131-ms-narrow-argv.tex) | `<process.h>`, `<stdlib.h>` | Microsoft compatibility | WFC argument configuration and address getters |
 | [REQ-0136](req-0136-ms-runtime-failure.md) | [TC-0136](tc-0136-ms-runtime-failure.tex) | `<process.h>`, `<stdlib.h>` | Microsoft compatibility | WFC DLL fault disposition and fatal invalid arguments |
+| [REQ-0137](req-0137-ms-thread-settings.md) | [TC-0137](tc-0137-ms-thread-settings.tex) | `<locale.h>`, `<stdlib.h>` | Microsoft compatibility | WFC thread locale and invalid parameter handler settings |
 
 ## C++ consumer foundation
 

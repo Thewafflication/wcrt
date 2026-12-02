@@ -497,6 +497,11 @@ comparisons matched the installed UCRT. ARM64 compiled and linked.
 fatal invalid-argument imports. Native x86 and x64 source, static and DLL
 tests passed. The filter dispositions and fast-failure status matched
 the installed UCRT on x64. ARM64 compiled and linked.
+[REQ-0137](req-0137-ms-thread-settings.md) supplies the WFC thread locale
+selector and Microsoft invalid parameter dispatch. Native x86 and x64
+source, static and DLL tests passed. An additional load and unload test
+ran 1200 cycles on each architecture with both TLS slots allocated.
+ARM64 compiled and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

@@ -17,6 +17,12 @@
 #define RAND_MAX 32767
 #define MB_CUR_MAX ((size_t)1)
 
+#ifndef _INVALID_PARAMETER_HANDLER_DEFINED
+#define _INVALID_PARAMETER_HANDLER_DEFINED
+typedef void (__cdecl *_invalid_parameter_handler)(const wchar_t *, const wchar_t *,
+    const wchar_t *, unsigned int, size_t);
+#endif
+
 /** @brief Microsoft narrow path and component buffer sizes. */
 #define _MAX_PATH 260
 #define _MAX_DRIVE 3
@@ -93,6 +99,14 @@ void abort(void);
 /** @brief Terminates the process for an invalid Microsoft CRT argument. */
 void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
     const wchar_t *file, unsigned int line, size_t reserved);
+_invalid_parameter_handler __cdecl _set_invalid_parameter_handler(_invalid_parameter_handler handler);
+_invalid_parameter_handler __cdecl _get_invalid_parameter_handler(void);
+_invalid_parameter_handler __cdecl _set_thread_local_invalid_parameter_handler(_invalid_parameter_handler handler);
+_invalid_parameter_handler __cdecl _get_thread_local_invalid_parameter_handler(void);
+void __cdecl _invalid_parameter(const wchar_t *expression, const wchar_t *function,
+    const wchar_t *file, unsigned int line, size_t reserved);
+void __cdecl _invalid_parameter_noinfo(void);
+void __cdecl _invalid_parameter_noinfo_noreturn(void);
 int atexit(void (*function)(void));
 void exit(int status);
 /** @brief Returns the address of the configured narrow argument count. */

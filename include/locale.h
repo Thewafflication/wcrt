@@ -6,6 +6,9 @@
 #ifndef WCRT_LOCALE_H
 #define WCRT_LOCALE_H
 
+#define _ENABLE_PER_THREAD_LOCALE 1
+#define _DISABLE_PER_THREAD_LOCALE 2
+
 #ifndef NULL
 /** @brief Null pointer constant. */
 #ifdef __cplusplus
@@ -77,6 +80,8 @@ struct lconv *localeconv(void);
 
 /** @brief Reports the Microsoft CRT code page for the active LC_CTYPE locale. */
 unsigned int __cdecl ___lc_codepage_func(void);
+/** @brief Queries or configures the current thread's Microsoft locale mode. */
+int __cdecl _configthreadlocale(int mode);
 
 #ifdef __cplusplus
 }

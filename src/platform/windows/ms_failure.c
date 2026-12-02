@@ -6,10 +6,74 @@
 #include <stdlib.h>
 #include <windows.h>
 
+#include "../../internal/lock.h"
+#include "../../internal/ms_thread.h"
+
 #define WCRT_PF_FASTFAIL_AVAILABLE 23U
 #define WCRT_FAST_FAIL_INVALID_ARG 5U
 #define WCRT_STATUS_FAST_FAIL 0xc0000409UL
 #define WCRT_STATUS_INVALID_CRUNTIME_PARAMETER 0xc0000417UL
+
+static struct wcrt_lock wcrt_invalid_handler_lock;
+static _invalid_parameter_handler wcrt_invalid_handler;
+
+_invalid_parameter_handler __cdecl _set_invalid_parameter_handler(_invalid_parameter_handler handler)
+{
+    _invalid_parameter_handler previous = NULL;
+    if (__wcrt_lock_acquire(&wcrt_invalid_handler_lock) == 0) {
+        previous = wcrt_invalid_handler;
+        wcrt_invalid_handler = handler;
+        __wcrt_lock_release(&wcrt_invalid_handler_lock);
+    } else {
+        errno = ENOMEM;
+    }
+    return previous;
+}
+
+_invalid_parameter_handler __cdecl _get_invalid_parameter_handler(void)
+{
+    _invalid_parameter_handler handler = NULL;
+    if (__wcrt_lock_acquire(&wcrt_invalid_handler_lock) == 0) {
+        handler = wcrt_invalid_handler;
+        __wcrt_lock_release(&wcrt_invalid_handler_lock);
+    }
+    return handler;
+}
+
+_invalid_parameter_handler __cdecl _set_thread_local_invalid_parameter_handler(_invalid_parameter_handler handler)
+{
+    void *previous;
+    if (__wcrt_exchange_thread_option(WCRT_THREAD_INVALID_PARAMETER, (void *)handler, &previous) != 0) {
+        errno = ENOMEM;
+        return NULL;
+    }
+    return (_invalid_parameter_handler)previous;
+}
+
+_invalid_parameter_handler __cdecl _get_thread_local_invalid_parameter_handler(void)
+{
+    return (_invalid_parameter_handler)__wcrt_get_thread_option(WCRT_THREAD_INVALID_PARAMETER);
+}
+
+void __cdecl _invalid_parameter(const wchar_t *expression, const wchar_t *function,
+    const wchar_t *file, unsigned int line, size_t reserved)
+{
+    _invalid_parameter_handler handler = _get_thread_local_invalid_parameter_handler();
+    if (handler == NULL) handler = _get_invalid_parameter_handler();
+    if (handler == NULL) _invoke_watson(expression, function, file, line, reserved);
+    else handler(expression, function, file, line, reserved);
+}
+
+void __cdecl _invalid_parameter_noinfo(void)
+{
+    _invalid_parameter(NULL, NULL, NULL, 0, 0);
+}
+
+void __cdecl _invalid_parameter_noinfo_noreturn(void)
+{
+    _invalid_parameter_noinfo();
+    _invoke_watson(NULL, NULL, NULL, 0, 0);
+}
 
 void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
     const wchar_t *file, unsigned int line, size_t reserved)
