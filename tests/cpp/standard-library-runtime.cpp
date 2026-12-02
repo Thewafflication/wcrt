@@ -15,6 +15,15 @@
 #include <string>
 #include <system_error>
 #include <vector>
+#ifdef WCRT_GNU_FILE_STREAMS
+#include <codecvt>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <locale>
+#include <regex>
+#include <sstream>
+#endif
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -62,6 +71,35 @@ static int check_threads()
     if (pthread_create(&thread, nullptr, pthread_nonlocal_exit, nullptr) != 0) return 18;
     void *result = nullptr;
     if (pthread_join(thread, &result) != 0 || result != &exit_value) return 19;
+    return 0;
+}
+#endif
+
+#ifdef WCRT_GNU_FILE_STREAMS
+static int check_file_streams()
+{
+    const std::locale bytes(std::locale::classic(), new std::codecvt<char, char, mbstate_t>);
+    std::locale::global(std::locale(bytes, new std::codecvt<wchar_t, char, mbstate_t>));
+    std::ostringstream rendered;
+    rendered << 42 << ":wcrt";
+    const std::string text = rendered.str();
+    if (!std::regex_match(text, std::regex("[0-9]+:wcrt"))) return 20;
+    const char8_t filename[] = u8"wcrt-\U0001f680.txt";
+    const std::filesystem::path path(filename);
+    if (path.filename().u8string() != filename) return 21;
+    {
+        std::ofstream output(path, std::ios::binary | std::ios::trunc);
+        output << text;
+        output.close();
+        if (!output) return 22;
+    }
+    std::ifstream input(path, std::ios::binary);
+    std::string read;
+    std::getline(input, read);
+    input.close();
+    if (read != text || std::filesystem::file_size(path) != text.size()) return 23;
+    if (!std::filesystem::remove(path)) return 24;
+    std::cout << "WCRT GNU C++ file stream probe passed\n";
     return 0;
 }
 #endif
@@ -118,6 +156,10 @@ static int consume()
         if (unwound != 42 || std::string(error.what()) != "WCRT C++") return 5;
         if (dynamic_cast<const std::runtime_error *>(&error) == nullptr) return 6;
     }
+#ifdef WCRT_GNU_FILE_STREAMS
+    const int file_status = check_file_streams();
+    if (file_status) return file_status;
+#endif
     phase = 2;
     return 0;
 }

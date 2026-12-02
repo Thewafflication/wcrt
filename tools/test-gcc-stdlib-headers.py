@@ -11,6 +11,7 @@ import re
 import subprocess
 import importlib.util
 import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,12 +28,16 @@ def main():
     inputs.add_argument("--wcrt-build", type=Path, help="run the runtime probe with a packaged x64 WCRT build")
     parser.add_argument("--winpthreads-source", type=Path,
                         help="build and exercise the matching Winpthreads source with WCRT setjmp")
+    parser.add_argument("--libstdcxx-source", type=Path,
+                        help="build GNU file streams and conversion facets from the matching libstdc++-v3 source")
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-stdlib-headers")
     args = parser.parse_args()
     gxx = args.gxx.resolve(strict=True)
     build = args.wcrt_build.resolve(strict=True) if args.wcrt_build else None
     if args.winpthreads_source and not build:
         parser.error("--winpthreads-source requires --wcrt-build")
+    if args.libstdcxx_source and not args.winpthreads_source:
+        parser.error("--libstdcxx-source requires --winpthreads-source")
     include = (build / "include" if build else args.wcrt_include).resolve(strict=True)
     output = args.output.resolve()
     if output == build:
@@ -41,12 +46,15 @@ def main():
     scope = "C++20 standard-library header compilation"
     if build:
         scope = "Bounded x64 GNU C++ thread probe" if args.winpthreads_source else "Bounded single-threaded x64 GNU C++ runtime"
+    if args.libstdcxx_source:
+        scope = "Bounded x64 GNU C++ thread and file stream probe"
     record = {"scope": scope, "status": "Fail", "commands": []}
 
-    def run(command):
-        result = subprocess.run([str(arg) for arg in command], cwd=output, capture_output=True,
+    def run(command, cwd=output):
+        result = subprocess.run([str(arg) for arg in command], cwd=cwd, capture_output=True,
                                 text=True, timeout=120, check=False)
         record["commands"].append({"arguments": [str(arg) for arg in command],
+                                   "cwd": str(cwd),
                                    "exitCode": result.returncode,
                                    "stdout": result.stdout, "stderr": result.stderr})
         if result.returncode:
@@ -86,6 +94,15 @@ def main():
         # headers. No MinGW C runtime headers belong in this search path.
         for directory in (cpp, cpp / target, cpp / "backward", *thread_headers, include, builtins):
             command += ["-isystem", directory]
+        file_objects = []
+        if args.libstdcxx_source:
+            # Keep WCRT's mbstate_t-dependent types distinct from the prebuilt GNU archive.
+            types = ("__codecvt_utf8_base", "__codecvt_utf16_base", "__codecvt_utf8_utf16_base",
+                     "basic_filebuf", "basic_ifstream", "basic_ofstream", "basic_fstream")
+            command += ["-DWCRT_GNU_FILE_STREAMS=1",
+                        *(f"-D{name}=__wcrt_{name.lstrip('_')}" for name in types)]
+            file_objects = build_file_support(args.libstdcxx_source.resolve(strict=True),
+                                              output, command, run, record)
         result = run(command + ["-H", "-c", source, "-o", obj])
         dependencies = set()
         for line in result.stderr.splitlines():
@@ -102,7 +119,7 @@ def main():
         record["objectSha256"] = sha256(obj)
         record["undefinedSymbols"] = run([nm, "--undefined-only", "--format=posix", obj]).stdout.splitlines()
         if build:
-            audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive)
+            audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects)
         else:
             record["status"] = "HeaderCompilePass"
     except Exception as error:
@@ -144,7 +161,22 @@ def build_winpthreads(source, include, output, gxx, run, record):
     return archive, isolated
 
 
-def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive):
+def build_file_support(source, output, command, run, record):
+    units = {"codecvt11": "src/c++11/codecvt.cc", "codecvt98": "src/c++98/codecvt.cc",
+             "codecvt-members": "config/locale/generic/codecvt_members.cc",
+             "fstream-inst": "src/c++11/fstream-inst.cc"}
+    objects = []
+    for name, relative in units.items():
+        unit = source / relative
+        record["inputs"].append({"path": str(unit), "sha256": sha256(unit)})
+        obj = output / f"{name}.o"
+        run(command + ["-O2", "-ffunction-sections", "-fdata-sections", "-include", "stdint.h",
+                       "-c", unit, "-o", obj])
+        objects.append(obj)
+    return objects
+
+
+def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects):
     pe_path = ROOT / "tools/inventory-wfc-imports.py"
     spec = importlib.util.spec_from_file_location("wfc_imports", pe_path)
     pe = importlib.util.module_from_spec(spec)
@@ -156,16 +188,19 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive):
     archive_names = ("libstdc++.a", "libsupc++.a", "libgcc.a", "libmingw32.a")
     if not thread_archive:
         archive_names += ("libwinpthread.a",)
+    if file_objects:
+        archive_names += ("libmingwex.a",)
     archives = []
     for name in archive_names:
         path = Path(run([gxx, f"-print-file-name={name}"]).stdout.strip())
         if not path.is_absolute() or not path.is_file():
             raise ValueError(f"GCC could not locate {name}")
         archives.append(path.resolve(strict=True))
+    extensions = [archives.pop()] if file_objects else []
     if thread_archive:
         archives.append(thread_archive)
     record["inputs"].extend({"path": str(path), "sha256": sha256(path)}
-                            for path in [pe_path, dlltool, runtime, definition, *archives])
+                            for path in [pe_path, dlltool, runtime, definition, *archives, *extensions])
     runtime_image = pe.PeImage(runtime)
     if runtime_image.architecture != "x64":
         raise ValueError("WCRT DLL must target x64")
@@ -179,7 +214,8 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive):
         providers.update(dict.fromkeys(("__wcrt_setjmp", "longjmp"), import_library.name))
     trace_flags = [f"-Wl,--trace-symbol,{symbol}" for symbol in providers]
     link = run([gxx, "-nostdlib", "-Wl,--entry,wcrt_cpp_entry,--subsystem,console", *trace_flags, obj,
-                "-Wl,--start-group", *archives, import_library, "-Wl,--end-group", "-lkernel32", "-o", exe])
+                *file_objects, "-Wl,--start-group", *archives, import_library, *extensions,
+                "-Wl,--end-group", "-lkernel32", "-o", exe])
     for symbol, archive in providers.items():
         providers_found = [line for line in link.stderr.splitlines() if line.endswith(f"definition of {symbol}")]
         if len(providers_found) != 1 or f"/{archive}(" not in providers_found[0].replace("\\", "/"):
@@ -198,15 +234,21 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive):
     required = {"_errno", "wcrt_errno", "rand_s", "malloc", "free", "atexit", "exit", "fma", "fmal", "time"}
     if thread_archive:
         required |= {"__wcrt_setjmp", "longjmp", "_beginthreadex", "_endthreadex"}
+    if file_objects:
+        required |= {"_wfopen", "fseeko64", "ftello64", "strnlen", "wcsnlen"}
     if not required <= wcrt_symbols or any(symbol.startswith("pthread_") for symbol in wcrt_symbols):
-        raise ValueError("unexpected C runtime or pthread symbol provider")
+        raise ValueError(f"unexpected C runtime or pthread symbol provider; missing {sorted(required - wcrt_symbols)}")
     record["imports"] = imports
     record["runtimeImports"] = runtime_imports
     record["tlsDirectory"] = executable.directories[9]
     record["executableSha256"] = sha256(exe)
     shutil.copyfile(runtime, output / "wcrt.dll")
-    record["runtimeOutput"] = run([exe]).stdout.strip()
-    if record["runtimeOutput"] != "WCRT GNU C++ runtime probe passed":
+    with tempfile.TemporaryDirectory(prefix="probe-", dir=output) as scratch:
+        record["runtimeOutput"] = run([exe], cwd=Path(scratch)).stdout.strip()
+    expected = ["WCRT GNU C++ runtime probe passed"]
+    if file_objects:
+        expected.insert(0, "WCRT GNU C++ file stream probe passed")
+    if record["runtimeOutput"].splitlines() != expected:
         raise ValueError("C++ runtime shutdown check did not complete")
     record["status"] = "RuntimePass"
 

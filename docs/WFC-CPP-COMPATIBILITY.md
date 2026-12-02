@@ -1,6 +1,7 @@
 # WFC C++ compatibility work plan
 
-Status: the bounded x64 GNU C++ runtime and thread probes pass against the WCRT DLL.
+Status: the bounded x64 GNU C++ runtime, thread, and Unicode file stream probes
+pass against the WCRT DLL.
 Full WFC compatibility remains in progress, 2026-12-01.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
@@ -237,6 +238,28 @@ Pass the extracted `mingw-w64-libraries/winpthreads` directory as
 See the [Debug evidence](evidence/wfc-cpp/gnu-thread-x64-debug.json) and
 [Release evidence](evidence/wfc-cpp/gnu-thread-x64-release.json).
 
+## Verified GNU file streams and Unicode paths
+
+[REQ-0110](req-0110-gcc-cpp-file-streams.md) runs regex matching, string and console
+output, and a binary file round trip through a UTF-8 path containing a
+supplementary character. It runs alongside the existing threading and C++
+runtime checks. The PE audit confirms wide file open, 64-bit stream positioning
+and bounded string lengths come from WCRT. Only WCRT and kernel32 are imported.
+
+The packaged GNU archive uses a different `mbstate_t` layout. The assessment
+builds the matching GCC source for the affected file-stream and conversion
+facet types with WCRT headers. The rebuilt units and their consumer use distinct
+names for those types to avoid linking to the prebuilt layout. The probe
+installs the matching narrow and wide locale facets. It also links the selected
+MinGW extension archive for GNU numeric and formatting helpers.
+
+Pass `--libstdcxx-source` with the `libstdc++-v3` directory of the matching
+[GCC 16.2.0 source](https://github.com/gcc-mirror/gcc/tree/releases/gcc-16.2.0/libstdc%2B%2B-v3)
+in addition to the existing threaded-probe arguments. The runner records the
+four source inputs and their hashes. See the
+[Debug evidence](evidence/wfc-cpp/gnu-streams-x64-debug.json) and
+[Release evidence](evidence/wfc-cpp/gnu-streams-x64-release.json).
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -268,9 +291,9 @@ the actual static-link and standard-library compile commands and diagnostics.
 - WFC's full GCC build still needs broader C++ header coverage, concurrent
   runtime and DLL lifecycle qualification, and a stable build configuration.
   Existing MSVC C++ binaries have a separate ABI backlog.
-- The file/regex link assessment needs the native wide filesystem family and
-  additional MinGW numeric/stdio helpers. WCRT now supplies the errno getter
-  and setter, the locale width accessor and 64-bit stream positioning.
+- The file/regex link assessment identified the native wide filesystem family
+  and MinGW numeric/stdio helpers. WCRT supplies the errno getter and setter,
+  locale width, 64-bit stream and descriptor positioning, and bounded string lengths.
   [REQ-0109](req-0109-ms-wide-path.md) also supplies `_wfopen`, `_wmkdir`,
   `_wchdir`, `_wgetcwd`, `_wopen`, `_wstat64`, `_wchmod`, `_wutime64`
   and the GNU wide directory enumeration functions.
@@ -279,12 +302,8 @@ the actual static-link and standard-library compile commands and diagnostics.
   link of WFC's legacy static executable against the new archive adds
   `CreateFileW` to the prior WCRT kernel32 import set. WFC's pinned allowlist
   already differs from that prior set, so repinning needs a WFC audit update.
-  The prebuilt archive's wide codecvt declarations also use a different
-  `mbstate_t` ABI. The full file and stream workload remains unqualified.
-  The GNU descriptor seek, resize and status calls now link. Adding the
-  matching MinGW extension archive resolves the numeric/format helpers in
-  the link assessment. WCRT now supplies the bounded string lengths, and
-  the wide codecvt ABI is being assessed with GCC's matching source files.
+  A full libstdc++ build against WCRT and confirmation across WFC translation
+  units remain open.
 - Prebuilt Winpthreads still references Microsoft's `_setjmp`. The source-built
   archive supplies a matched WCRT pair and uses the thread adapters in
   [REQ-0106](req-0106-ms-thread-ex.md) and diagnostic adapters in

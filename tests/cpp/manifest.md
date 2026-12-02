@@ -7,6 +7,7 @@
 | REQ-0095 | [TC-0095](../../docs/tc-0095-gcc-cpp-narrow-consumer.tex) | `narrow-headers.cpp`, `narrow-consumer.cpp`, `../../tools/test-gcc-cpp-consumer.py --profile narrow` | C++11/20 narrow C99 selection, max alignment, ABI negative controls; conversions, overflow errno, variadic copies, bounded I/O, scanning and allocation |
 | REQ-0105 | [TC-0105](../../docs/tc-0105-gcc-cpp-runtime-probe.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --wcrt-build` | x64 GNU startup, native TLS, exception unwinding, RTTI, C library calls and static destruction |
 | REQ-0108 | [TC-0108](../../docs/tc-0108-gcc-cpp-thread-probe.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --winpthreads-source` | x64 GNU threads with source-built Winpthreads, mutex and condition variable, TLS, join and pthread exit |
+| REQ-0110 | [TC-0110](../../docs/tc-0110-gcc-cpp-file-streams.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --libstdcxx-source` | x64 GNU C++ regex, console and binary file streams with a supplementary Unicode path |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

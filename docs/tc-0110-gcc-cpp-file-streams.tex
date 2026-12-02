@@ -1,0 +1,21 @@
+% TC-0110 x64 GNU C++ file stream probe.
+\def\TCID{TC-0110}
+\def\TCTitle{GNU C++ streams and Unicode paths with WCRT}
+\def\TCPurpose{Verify REQ-0110 file and stream execution.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0110}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/cpp/standard-library-runtime.cpp}.}
+\def\TCTestTechnique{Isolated compilation, PE import audit and execution.}
+\def\TCPreconditions{Matching GCC 16.2 and libstdc++ source, Winpthreads 14.0.0
+source, a packaged x64 WCRT DLL and its headers.}
+\def\TCEnvironment{Native x64 Windows with Debug or Release WCRT.}
+\def\TCAssumptions{Rebuilt file stream types use the same WCRT conversion state.}
+\def\TCInputData{A supplementary Unicode filename and regex-matched file data.}
+\def\TCInitialState{An empty temporary working directory.}
+\def\TCProcedure{Build the threaded probe with the file stream option. Audit the
+imports and run the stream, filesystem, thread and runtime checks.}
+\def\TCExpectedResult{The file round trip, console output and runtime shutdown
+checks pass, and the expected WCRT file imports are present.}
+\def\TCPostConditions{The test file is removed. Only WCRT and kernel32 are imported.}
+\TCTemplate
