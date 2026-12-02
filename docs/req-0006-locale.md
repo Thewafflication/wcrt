@@ -86,3 +86,6 @@ a stateless one-byte mapping of `0x00` through `0xff` to equal-valued wide
 characters. REQ-0031 and REQ-0032 use that same locale for conversion,
 collation, time formatting, classification, and mapping. T3 adds no locale
 name, code page, UTF-8 external encoding, or Unicode property database.
+
+The Microsoft-compatible `___lc_codepage_func` query reports zero for the
+active `C` locale. TC-0006 checks it before and after a rejected selection.

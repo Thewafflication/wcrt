@@ -86,3 +86,9 @@ int __cdecl ___mb_cur_max_func(void)
 {
     return (int)MB_CUR_MAX;
 }
+
+unsigned int __cdecl ___lc_codepage_func(void)
+{
+    /* The supported C locale uses the Microsoft CRT's zero code page. */
+    return 0;
+}

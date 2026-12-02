@@ -35,6 +35,7 @@ int main(void)
     int index;
 
     if (!strings_equal(setlocale(LC_ALL, NULL), "C")) return 1;
+    if (___lc_codepage_func() != 0) return 25;
     for (index = 0; index < 6; ++index) {
         if (!strings_equal(setlocale(categories[index], "C"), "C")) {
             return 2;
@@ -44,6 +45,7 @@ int main(void)
         }
     }
     if (setlocale(LC_ALL, "unsupported") != NULL) return 4;
+    if (___lc_codepage_func() != 0) return 26;
     if (!isalpha('A') || isalpha('1')) return 5;
 
     conventions = localeconv();
