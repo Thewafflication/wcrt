@@ -39,6 +39,23 @@ recursive runtime dependencies and forwarded exports, remaining target/configura
 cells, and statically linked runtime requirements still need coverage. Existing
 old build directories cannot establish the current release's dependency closure.
 
+## Controlled MSVC distribution inventory
+
+The controlled rebuild used WFC revision `b413c96358c1f61347eb39a7a27f7f1c9002c5b0`
+and its pinned submodules. It produced Debug and Release variants for x86,
+x64, and ARM64 with shared controls. The [controlled matrix](evidence/wfc-imports/controlled-matrix.csv)
+records exact direct and delayed imports for all ten distribution binaries in
+each variant, including the separately x86 Windows 2000 executable. Every
+binary agrees with Visual Studio `dumpbin /imports`.
+
+The [controlled summary](evidence/wfc-imports/controlled-summary.json) records
+binary and provider hashes, tool versions, API-set bindings, and resolution
+counts. The x86 and x64 graphs resolve every recorded dependency through
+the supplied Visual Studio, Windows and WFC modules. The ARM64 graphs
+resolve the supplied C and C++ runtimes, with ARM64 Windows system images
+still needed to resolve the remaining operating-system symbols. The native
+x86 and x64 WFC Debug and Release executables report `wfc 0.8.32`.
+
 ## Compiler findings and decision
 
 WFC's `architecture/adr-0003-cmake-toolchain.md` selects C++20 and MSVC and

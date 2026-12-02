@@ -1,0 +1,2644 @@
+{
+  "schemaVersion": 1,
+  "scope": "controlled WFC distribution build and import audit",
+  "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+  "submodules": {
+    "lib/wfc-adodb": "ff350b165c8c8526e00d514326003ece1c1db413",
+    "lib/wfc-brun71": "e121a1cad0a2e7829f3c1b435dce8509b3206b44",
+    "lib/wfc-comdlg32": "a340ab529724ed6b620e822841644da22a9c3e90",
+    "lib/wfc-mscomctl": "645af3f9bdbb8f183329b4cbfd2db9c203fddc28",
+    "lib/wfc-mscomctl2": "0780ff7fbce07950457574fad6356a537faea2d1",
+    "lib/wfc-mswinsck": "a2fdb56eddd41682321fb53f8fa4e68b48b0ac76",
+    "lib/wfc-vbrun": "8fa124b3b09c855300341cf2697998312a403427",
+    "tests/vb6games": "3631a08cd4dec35caf4db2c4aace9dc8369d8c17",
+    "wcrt": "27b42dea18d27092df26cd0baed2c8c6f6939da4",
+    "wsp": "f009399dd1406219571ac978bfee85e85bbdfeac"
+  },
+  "configuration": {
+    "cmake": "4.4.2",
+    "generator": "Visual Studio 17 2022",
+    "msvc": "19.44.35228.0",
+    "windowsSdk": "10.0.26100.0",
+    "redistributable": "14.44.35112",
+    "dumpbin": "14.44.35207",
+    "options": [
+      "-DWFC_OCX_SHARED=ON",
+      "-DWFC_BUILD_TESTS=OFF"
+    ]
+  },
+  "hostApiSetSchemaSha256": "3835190e96389fb8307ef347b9c4a5984c4063ebb8e23d136abfdc8e54614fc5",
+  "variants": {
+    "x86-debug": {
+      "binaries": [
+        {
+          "name": "comdlg32.ocx",
+          "architecture": "x86",
+          "sha256": "4ff03c64b058523b9c03e082dd69375ca06b078c321f7362ed5bc4100bb3ee44",
+          "importCount": 86
+        },
+        {
+          "name": "msado15.dll",
+          "architecture": "x86",
+          "sha256": "9110379f6bb0111a9f0dcc38e5f1d6ce84a946015b06a5ebc21459ad2e7c5e26",
+          "importCount": 253
+        },
+        {
+          "name": "mscomct2.ocx",
+          "architecture": "x86",
+          "sha256": "91defb3ffa54acc8ea4baabe37dd87ef9199cd6eb5f436af3d73ba0b27585542",
+          "importCount": 90
+        },
+        {
+          "name": "mscomctl.ocx",
+          "architecture": "x86",
+          "sha256": "88342bb76365e342908a5d870ee8277b37fb23265c8f030f35ecc635bd8830a0",
+          "importCount": 144
+        },
+        {
+          "name": "msvbvm60.dll",
+          "architecture": "x86",
+          "sha256": "6a314ac14f9f117195a4fe240017c40a556c5233cfdaab474f244b3dccf81505",
+          "importCount": 307
+        },
+        {
+          "name": "mswinsck.ocx",
+          "architecture": "x86",
+          "sha256": "a36cedecbee27df3eea3469c2c01abf0d1bb5a17a1f9d8fe64f8ba82bb19ef5b",
+          "importCount": 86
+        },
+        {
+          "name": "wfc.exe",
+          "architecture": "x86",
+          "sha256": "f47e718053fcf1b69575a956eac274b3a06053e315fb80e353f6351b57d52a2a",
+          "importCount": 641
+        },
+        {
+          "name": "wfcl.exe",
+          "architecture": "x86",
+          "sha256": "8389e288d92ee099d1bd0264d21934e8afb4b41d4de3ca93db65b29af0f8def0",
+          "importCount": 130
+        },
+        {
+          "name": "wfcrt.dll",
+          "architecture": "x86",
+          "sha256": "1492758679726d1919af5e080d72697941cd9b9d5559f63bdbad8eb9704c4bee",
+          "importCount": 628
+        },
+        {
+          "name": "wfcw2k.exe",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importCount": 28
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "directAndDelayImports": 2393,
+      "resolutionCounts": {
+        "Resolved": 2780
+      },
+      "aliases": {
+        "api-ms-win-core-com-l1-1-0.dll": "combase.dll",
+        "api-ms-win-core-console-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-handle-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-heap-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-libraryloader-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-namedpipe-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-processthreads-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-profile-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-string-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-synch-l1-2-0.dll": "kernelbase.dll"
+      },
+      "providers": [
+        {
+          "name": "comdlg32.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "4ff03c64b058523b9c03e082dd69375ca06b078c321f7362ed5bc4100bb3ee44",
+          "importsTraversed": true
+        },
+        {
+          "name": "msado15.dll",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "9110379f6bb0111a9f0dcc38e5f1d6ce84a946015b06a5ebc21459ad2e7c5e26",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomct2.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "91defb3ffa54acc8ea4baabe37dd87ef9199cd6eb5f436af3d73ba0b27585542",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomctl.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "88342bb76365e342908a5d870ee8277b37fb23265c8f030f35ecc635bd8830a0",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvbvm60.dll",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "6a314ac14f9f117195a4fe240017c40a556c5233cfdaab474f244b3dccf81505",
+          "importsTraversed": true
+        },
+        {
+          "name": "mswinsck.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "a36cedecbee27df3eea3469c2c01abf0d1bb5a17a1f9d8fe64f8ba82bb19ef5b",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfc.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "f47e718053fcf1b69575a956eac274b3a06053e315fb80e353f6351b57d52a2a",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcl.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8389e288d92ee099d1bd0264d21934e8afb4b41d4de3ca93db65b29af0f8def0",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcrt.dll",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "1492758679726d1919af5e080d72697941cd9b9d5559f63bdbad8eb9704c4bee",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcw2k.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importsTraversed": true
+        },
+        {
+          "name": "advapi32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "51b8238086f003a52c93e61b49779639717312f5851c9ac72dbe556620127850",
+          "importsTraversed": false
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        },
+        {
+          "name": "msvcp140d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x86",
+          "sha256": "5588cb0546bffe357e864e2df9bf919dfe41f4d08dee14962467cbf803880b4f",
+          "importsTraversed": true
+        },
+        {
+          "name": "ole32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "aa8dca5b2c39290c48ce98a12b200c1b214949a875960afbc0a82490c6a5fcde",
+          "importsTraversed": false
+        },
+        {
+          "name": "combase.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "089490003daa84ea3949a6b10f6f219209bb58f3bd2395276f50d4cc664d9892",
+          "importsTraversed": false
+        },
+        {
+          "name": "oleaut32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9491e87fd755280d5bf6236fd1fb1e180bdd7b859052ef94dd72606c47373fa8",
+          "importsTraversed": false
+        },
+        {
+          "name": "ucrtbased.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "b013fb139093760daa7dbecba919ea2bdd2397000b2799c38d65c46b32beb28d",
+          "importsTraversed": true
+        },
+        {
+          "name": "vcruntime140d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x86",
+          "sha256": "061444aba60e5ec1b5bdb86633caaba8b05743b2fd5a4e4e8b9d8e1346b7e4b7",
+          "importsTraversed": true
+        },
+        {
+          "name": "KernelBase.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "06a189243165da33d22b67f0a1b22e48bb65b969848af145db3cbbf9c088240c",
+          "importsTraversed": false
+        },
+        {
+          "name": "odbc32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "8810a9bff635ccacc032b3306c69ce928d884b16f72fe98343ad9b600a4d0e8f",
+          "importsTraversed": false
+        },
+        {
+          "name": "user32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "009912a61639dcaf593dcc99f97796df84adc5fb877461fa7d643d6afc9a0fb0",
+          "importsTraversed": false
+        },
+        {
+          "name": "comctl32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "edcc46516586b3a11ba583d0a1e288a081d48db00361c28dfbcb5177e5ba7b9c",
+          "importsTraversed": false
+        },
+        {
+          "name": "comdlg32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "05ccde0c82215917eee02b4c162ea4184ee99fae105251604d355d638b2d9bf8",
+          "importsTraversed": false
+        },
+        {
+          "name": "dbghelp.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "3a3caa3271eddeb34b49d63afba89f115e89c3d0e8c0d1f1b0b1167c07a0dcbf",
+          "importsTraversed": false
+        },
+        {
+          "name": "gdi32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "7c3cb17bc41a00e5167a82aef67d0da4a09e73e6deba9addcdc8b20a90b5186c",
+          "importsTraversed": false
+        },
+        {
+          "name": "uxtheme.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "59f7187dd6a1086835ab57dab03b6a80979cd19bb73d23aabe322a2e598d0455",
+          "importsTraversed": false
+        },
+        {
+          "name": "version.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "4f66b88731e84be8e1545eefc589a79e701cca426ce916e4ac9322e60ea9680b",
+          "importsTraversed": false
+        },
+        {
+          "name": "ws2_32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fe83b7f35e77321c6a093cac2b7e0ffbd44d87af063e496c373efb5a5f58aa68",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-datetime-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "c98bb141088e07b4681bddea5782eacbd178a6bcf57f315534189b7ca1c2ed6e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-debug-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "4c8f74e458194417c6dd874e93d66ab3130435af4e2c10e15a5dc6fe35dceb67",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "25cda26a88937f35e949b896f6ca66a12a8ffd5bc6bc030d49c75ba34d03e882",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "cbac8c9040896c1e108414b6fd44e4ffa26c0b31e289ea71421f30ae57aba246",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "0f9b831b286c4e54063277b9b7ca95aef62f4866be5e4da02c3337c6f0c2327e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "871a953853aa592b7fd1985914d153a2e1dc39bd449164e239ade311a59067be",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "605e9cdcad3429fcc3b367e83d73db6a29effaa22980a427135a2ecd68d0e187",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l2-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "b6276a7f00fc775001c2ca237e5ed9eb31985c287b732e7386977240415f8990",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "155a3381ace1a856edc936d8922457d0aa8e154f5f2368fa5cc1219da144e8ee",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "382d3d72791477661e39af93037e9222ee989362d40c2dbc89ca53d291254f75",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-localization-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "6ca67524c8b2749e80f54141d39d3946948d7eff1adef2386730410cdf3b4270",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-memory-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "0a6e607ff70ddae339f8b536a3d0ba0155bf9c13af9ba0176bc8284a1bb0c46c",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "ebb77cf4a7b4bd62cd0dafefbc3bfda226d999877819aa9575106948e2b5bab6",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processthreads-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "3900c3b0a75ed56bbc9d2b9011b071a6d3728b43cf5a0ffba73198b270e91d4b",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "06d59f48fbbff1bd2e416c63f7f87743ba31f68e7ee1645dc5b869b5ae74e4cc",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-synch-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "b075f4d72ad8d0b5b64e1ce5f661b3c59667626017d517f197433a27b194a4b0",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "b20eb3987641a0da28ca005f448d121f0a7c590f402535c8c6deff1927a2ceea",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "9a61a2784d67064a4b972d5966035801db946ba71ba16fc7a785ecd981c27c67",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-timezone-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "4ce74d6c330201d8485967de2f91fdec4986121579475aa673a712a4073c4474",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-util-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "18c8a3825eba7b6db73f03c8a84eab3a4c10144f5c7adacd1e4bf035eb684da8",
+          "importsTraversed": false
+        }
+      ],
+      "unresolved": []
+    },
+    "x86-release": {
+      "binaries": [
+        {
+          "name": "comdlg32.ocx",
+          "architecture": "x86",
+          "sha256": "d70f01adb5f328537e8c65896ca3fd3933574553c68124a4f3714db0ad82f329",
+          "importCount": 53
+        },
+        {
+          "name": "msado15.dll",
+          "architecture": "x86",
+          "sha256": "8f9bdc24ccd1e5c0bc453184a6372fa728979d7214903093ffc4ff0f95e0993d",
+          "importCount": 227
+        },
+        {
+          "name": "mscomct2.ocx",
+          "architecture": "x86",
+          "sha256": "e322c867be9892bb94f6b0a230b9d1ead6da2f342d5b5e543e825811227a9a72",
+          "importCount": 57
+        },
+        {
+          "name": "mscomctl.ocx",
+          "architecture": "x86",
+          "sha256": "1eb432f017f56de84cb89e72947968ed5256ae14f811d2d4635db1f197f8c89a",
+          "importCount": 110
+        },
+        {
+          "name": "msvbvm60.dll",
+          "architecture": "x86",
+          "sha256": "ffae1d9a62344040bfbf8e91ce1c584b57e9b61c579e63a8fba01501816b941c",
+          "importCount": 274
+        },
+        {
+          "name": "mswinsck.ocx",
+          "architecture": "x86",
+          "sha256": "faa3b2565c2e317070cea1fe3e297e1b1129d8d890dc8da81771159b0a2fa926",
+          "importCount": 53
+        },
+        {
+          "name": "wfc.exe",
+          "architecture": "x86",
+          "sha256": "f445e3ff189fd07aec4738d6c9ce522b80e1ad8f550ff23915d15f35f32ce1af",
+          "importCount": 596
+        },
+        {
+          "name": "wfcl.exe",
+          "architecture": "x86",
+          "sha256": "efc02bb173dde1b9051eceb52e19f53952b0c20c246bdec88972ed9d8ff58173",
+          "importCount": 76
+        },
+        {
+          "name": "wfcrt.dll",
+          "architecture": "x86",
+          "sha256": "446dc8c30329759841f7f614efd23d6ecd777612ce655d1efa2572ef9f6421a7",
+          "importCount": 586
+        },
+        {
+          "name": "wfcw2k.exe",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importCount": 28
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "directAndDelayImports": 2060,
+      "resolutionCounts": {
+        "Resolved": 2431
+      },
+      "aliases": {
+        "api-ms-win-core-com-l1-1-0.dll": "combase.dll",
+        "api-ms-win-core-console-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-handle-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-heap-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-libraryloader-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-namedpipe-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-processthreads-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-profile-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-string-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-synch-l1-2-0.dll": "kernelbase.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-math-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-string-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-time-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll": "ucrtbase.dll"
+      },
+      "providers": [
+        {
+          "name": "comdlg32.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "d70f01adb5f328537e8c65896ca3fd3933574553c68124a4f3714db0ad82f329",
+          "importsTraversed": true
+        },
+        {
+          "name": "msado15.dll",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8f9bdc24ccd1e5c0bc453184a6372fa728979d7214903093ffc4ff0f95e0993d",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomct2.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "e322c867be9892bb94f6b0a230b9d1ead6da2f342d5b5e543e825811227a9a72",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomctl.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "1eb432f017f56de84cb89e72947968ed5256ae14f811d2d4635db1f197f8c89a",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvbvm60.dll",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "ffae1d9a62344040bfbf8e91ce1c584b57e9b61c579e63a8fba01501816b941c",
+          "importsTraversed": true
+        },
+        {
+          "name": "mswinsck.ocx",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "faa3b2565c2e317070cea1fe3e297e1b1129d8d890dc8da81771159b0a2fa926",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfc.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "f445e3ff189fd07aec4738d6c9ce522b80e1ad8f550ff23915d15f35f32ce1af",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcl.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "efc02bb173dde1b9051eceb52e19f53952b0c20c246bdec88972ed9d8ff58173",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcrt.dll",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "446dc8c30329759841f7f614efd23d6ecd777612ce655d1efa2572ef9f6421a7",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcw2k.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importsTraversed": true
+        },
+        {
+          "name": "advapi32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "51b8238086f003a52c93e61b49779639717312f5851c9ac72dbe556620127850",
+          "importsTraversed": false
+        },
+        {
+          "name": "ucrtbase.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "e4f8f92eef00ff6a0c6d418af756a59d5a4b818d0d1de0d96cc193b4d6759432",
+          "importsTraversed": true
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        },
+        {
+          "name": "msvcp140.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x86",
+          "sha256": "97e71a3c697fb1ab3af777db39009e4602525e8c3aff0837ecc7031cba188165",
+          "importsTraversed": true
+        },
+        {
+          "name": "ole32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "aa8dca5b2c39290c48ce98a12b200c1b214949a875960afbc0a82490c6a5fcde",
+          "importsTraversed": false
+        },
+        {
+          "name": "combase.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "089490003daa84ea3949a6b10f6f219209bb58f3bd2395276f50d4cc664d9892",
+          "importsTraversed": false
+        },
+        {
+          "name": "oleaut32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9491e87fd755280d5bf6236fd1fb1e180bdd7b859052ef94dd72606c47373fa8",
+          "importsTraversed": false
+        },
+        {
+          "name": "vcruntime140.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x86",
+          "sha256": "a9d7732a3c3de09f0601a7fa2555093dcb49f08e2fc62a86091461f0f38393ed",
+          "importsTraversed": true
+        },
+        {
+          "name": "KernelBase.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "06a189243165da33d22b67f0a1b22e48bb65b969848af145db3cbbf9c088240c",
+          "importsTraversed": false
+        },
+        {
+          "name": "odbc32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "8810a9bff635ccacc032b3306c69ce928d884b16f72fe98343ad9b600a4d0e8f",
+          "importsTraversed": false
+        },
+        {
+          "name": "user32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "009912a61639dcaf593dcc99f97796df84adc5fb877461fa7d643d6afc9a0fb0",
+          "importsTraversed": false
+        },
+        {
+          "name": "comctl32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "edcc46516586b3a11ba583d0a1e288a081d48db00361c28dfbcb5177e5ba7b9c",
+          "importsTraversed": false
+        },
+        {
+          "name": "comdlg32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "05ccde0c82215917eee02b4c162ea4184ee99fae105251604d355d638b2d9bf8",
+          "importsTraversed": false
+        },
+        {
+          "name": "dbghelp.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "3a3caa3271eddeb34b49d63afba89f115e89c3d0e8c0d1f1b0b1167c07a0dcbf",
+          "importsTraversed": false
+        },
+        {
+          "name": "gdi32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "7c3cb17bc41a00e5167a82aef67d0da4a09e73e6deba9addcdc8b20a90b5186c",
+          "importsTraversed": false
+        },
+        {
+          "name": "uxtheme.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "59f7187dd6a1086835ab57dab03b6a80979cd19bb73d23aabe322a2e598d0455",
+          "importsTraversed": false
+        },
+        {
+          "name": "version.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "4f66b88731e84be8e1545eefc589a79e701cca426ce916e4ac9322e60ea9680b",
+          "importsTraversed": false
+        },
+        {
+          "name": "ws2_32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fe83b7f35e77321c6a093cac2b7e0ffbd44d87af063e496c373efb5a5f58aa68",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-datetime-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "c98bb141088e07b4681bddea5782eacbd178a6bcf57f315534189b7ca1c2ed6e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-debug-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "4c8f74e458194417c6dd874e93d66ab3130435af4e2c10e15a5dc6fe35dceb67",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "25cda26a88937f35e949b896f6ca66a12a8ffd5bc6bc030d49c75ba34d03e882",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "cbac8c9040896c1e108414b6fd44e4ffa26c0b31e289ea71421f30ae57aba246",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "0f9b831b286c4e54063277b9b7ca95aef62f4866be5e4da02c3337c6f0c2327e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "871a953853aa592b7fd1985914d153a2e1dc39bd449164e239ade311a59067be",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "605e9cdcad3429fcc3b367e83d73db6a29effaa22980a427135a2ecd68d0e187",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l2-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "b6276a7f00fc775001c2ca237e5ed9eb31985c287b732e7386977240415f8990",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "155a3381ace1a856edc936d8922457d0aa8e154f5f2368fa5cc1219da144e8ee",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "382d3d72791477661e39af93037e9222ee989362d40c2dbc89ca53d291254f75",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-localization-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "6ca67524c8b2749e80f54141d39d3946948d7eff1adef2386730410cdf3b4270",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-memory-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "0a6e607ff70ddae339f8b536a3d0ba0155bf9c13af9ba0176bc8284a1bb0c46c",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "ebb77cf4a7b4bd62cd0dafefbc3bfda226d999877819aa9575106948e2b5bab6",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processthreads-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "3900c3b0a75ed56bbc9d2b9011b071a6d3728b43cf5a0ffba73198b270e91d4b",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "06d59f48fbbff1bd2e416c63f7f87743ba31f68e7ee1645dc5b869b5ae74e4cc",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-synch-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "b075f4d72ad8d0b5b64e1ce5f661b3c59667626017d517f197433a27b194a4b0",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "b20eb3987641a0da28ca005f448d121f0a7c590f402535c8c6deff1927a2ceea",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "9a61a2784d67064a4b972d5966035801db946ba71ba16fc7a785ecd981c27c67",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-timezone-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "4ce74d6c330201d8485967de2f91fdec4986121579475aa673a712a4073c4474",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-util-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x86",
+          "sha256": "18c8a3825eba7b6db73f03c8a84eab3a4c10144f5c7adacd1e4bf035eb684da8",
+          "importsTraversed": false
+        }
+      ],
+      "unresolved": []
+    },
+    "x64-debug": {
+      "binaries": [
+        {
+          "name": "comdlg32.ocx",
+          "architecture": "x64",
+          "sha256": "432db5cc4a4ddafc959da68737f87fffbee6dfdc638111aeb7256fefb5cfd21d",
+          "importCount": 90
+        },
+        {
+          "name": "msado15.dll",
+          "architecture": "x64",
+          "sha256": "e56376c1b3d468b984dda5d1ff90b5b8bf051755deef741e06120afc05dcee1d",
+          "importCount": 256
+        },
+        {
+          "name": "mscomct2.ocx",
+          "architecture": "x64",
+          "sha256": "543457d3cb9b247f0613cdf8589764a5440a245f2c37dd738a723b13e4c18988",
+          "importCount": 94
+        },
+        {
+          "name": "mscomctl.ocx",
+          "architecture": "x64",
+          "sha256": "e79320e89d7ce523c5f245f95db8b8089d2c5b059d3b3a5d606cef9d3806f651",
+          "importCount": 148
+        },
+        {
+          "name": "msvbvm60.dll",
+          "architecture": "x64",
+          "sha256": "98ca8f153e33d15f44688e63b1ecd4e43017f50129907870b385292f7ee23342",
+          "importCount": 313
+        },
+        {
+          "name": "mswinsck.ocx",
+          "architecture": "x64",
+          "sha256": "fd3295cb0f4c552f55c9339140f4b5745059398b349ff88f35424b0e23c87394",
+          "importCount": 90
+        },
+        {
+          "name": "wfc.exe",
+          "architecture": "x64",
+          "sha256": "180750de5af7fdb244572fe90b67eab6067c6af492953a3959be91a98addc879",
+          "importCount": 650
+        },
+        {
+          "name": "wfcl.exe",
+          "architecture": "x64",
+          "sha256": "0336329541422dba79d2ada2c152ebc6a1b1c13e832e2a45d0e8c5d13f81c99b",
+          "importCount": 134
+        },
+        {
+          "name": "wfcrt.dll",
+          "architecture": "x64",
+          "sha256": "d29a07df0cc47ddc0cbf6fbe7d22f86e74f47552bd99f10d7a3cce2ea7826498",
+          "importCount": 638
+        },
+        {
+          "name": "wfcw2k.exe",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importCount": 28
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "directAndDelayImports": 2441,
+      "resolutionCounts": {
+        "Resolved": 2885
+      },
+      "aliases": {
+        "api-ms-win-core-com-l1-1-0.dll": "combase.dll",
+        "api-ms-win-core-console-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-handle-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-heap-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-libraryloader-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-namedpipe-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-processthreads-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-profile-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-string-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-synch-l1-2-0.dll": "kernelbase.dll"
+      },
+      "providers": [
+        {
+          "name": "comdlg32.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "432db5cc4a4ddafc959da68737f87fffbee6dfdc638111aeb7256fefb5cfd21d",
+          "importsTraversed": true
+        },
+        {
+          "name": "msado15.dll",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "e56376c1b3d468b984dda5d1ff90b5b8bf051755deef741e06120afc05dcee1d",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomct2.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "543457d3cb9b247f0613cdf8589764a5440a245f2c37dd738a723b13e4c18988",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomctl.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "e79320e89d7ce523c5f245f95db8b8089d2c5b059d3b3a5d606cef9d3806f651",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvbvm60.dll",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "98ca8f153e33d15f44688e63b1ecd4e43017f50129907870b385292f7ee23342",
+          "importsTraversed": true
+        },
+        {
+          "name": "mswinsck.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "fd3295cb0f4c552f55c9339140f4b5745059398b349ff88f35424b0e23c87394",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfc.exe",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "180750de5af7fdb244572fe90b67eab6067c6af492953a3959be91a98addc879",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcl.exe",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "0336329541422dba79d2ada2c152ebc6a1b1c13e832e2a45d0e8c5d13f81c99b",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcrt.dll",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "d29a07df0cc47ddc0cbf6fbe7d22f86e74f47552bd99f10d7a3cce2ea7826498",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcw2k.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importsTraversed": true
+        },
+        {
+          "name": "advapi32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6",
+          "importsTraversed": false
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+          "importsTraversed": false
+        },
+        {
+          "name": "msvcp140d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x64",
+          "sha256": "342e5c13fd61f6130f61d85c00a7dfb10289ea7e89740f43efdabe4db16333a5",
+          "importsTraversed": true
+        },
+        {
+          "name": "ole32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "83f1f855f2985785a45976a6a5e2aacdc8900f61e373978668f5fa3456f09a66",
+          "importsTraversed": false
+        },
+        {
+          "name": "combase.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "b9136a89f90897b8423b10dea838babbf1b6318fd717a37c9dd638caa0a305e3",
+          "importsTraversed": false
+        },
+        {
+          "name": "oleaut32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "3b1e3a9338a0d56dff16ad80423654eb6d63d16f0672666d5f7de6a90b7b1e86",
+          "importsTraversed": false
+        },
+        {
+          "name": "ucrtbased.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "1d769955ca1c4f5997baee5e762de79a23ed5d2660ed7c32c84e6bc7dade60c4",
+          "importsTraversed": true
+        },
+        {
+          "name": "vcruntime140_1d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x64",
+          "sha256": "c734d0a16d683592286de2e05c1ebcc3e819f6edfd501d026ce25aee0a733eba",
+          "importsTraversed": true
+        },
+        {
+          "name": "vcruntime140d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x64",
+          "sha256": "098a800e8d227b2c683274789b93671a668d76fe0bb7817e4921ee473db4c17e",
+          "importsTraversed": true
+        },
+        {
+          "name": "KernelBase.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+          "importsTraversed": false
+        },
+        {
+          "name": "odbc32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "8936479500c82675d1b12a2eb146d1957e2167d298c47650acff633e4fafda54",
+          "importsTraversed": false
+        },
+        {
+          "name": "user32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "4f66c3c584276f7df0dbfb78332315990ef81276661c8eacd8ba93197931ff91",
+          "importsTraversed": false
+        },
+        {
+          "name": "comctl32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "67e04b3a6650430ba7b57ce01180d7a8f2e06fb04570f4c26b511e6cb05b1761",
+          "importsTraversed": false
+        },
+        {
+          "name": "comdlg32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "9525a6fdcb4c68158ecc9372eb2adfb514e69d504160216cbbb253924f1235ff",
+          "importsTraversed": false
+        },
+        {
+          "name": "dbghelp.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "547a1a6b57ca6c3d77bf8a1ab1096377c11e7c35d28622463729daf28841e578",
+          "importsTraversed": false
+        },
+        {
+          "name": "gdi32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "772c73e294a4c5f5e0d4146288af95287a85c074d3aee3fa9f320dc010d7dbfe",
+          "importsTraversed": false
+        },
+        {
+          "name": "uxtheme.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "e2e972e21a16c62e7c678334dc50f33c2f327c1b6854a2fb096ca244ae650f27",
+          "importsTraversed": false
+        },
+        {
+          "name": "version.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "cea99f212af557a9613150c5509631403ed0f05f5d9a06ac42039bd59b40e39a",
+          "importsTraversed": false
+        },
+        {
+          "name": "ws2_32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b",
+          "importsTraversed": false
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-datetime-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "276db780115fcb521b5a8761d739f4b8cdcc8ecbfbb14eb6511147d09d79c630",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-debug-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "11ef443d9135822786cd08df9d163a2490e0110f770fca808b65448c35239f0e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "371a57f185e4e777987201c05f405b1d8dfc67c330743306d3d75d982fd9b51a",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "ab9facc89587f2fab21b0e2d85a486c4e63d3ea5fba34d68dfd3fa58d47e4e3f",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "922917fe51a3feeb52ff197f10879f50a7fbf121fce0a1f30c21978c3beab24e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "46dc258e09e89fb0380f79a3068aa4145d3d408673cf5f41c51e4547ca26d678",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "a1234096d224a6934926744af585b06e89894936241c94ca96b06e1f3298ff02",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l2-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "10e950ce9e9805bfec35b66b91f8127befeda2fcd6eb216942a84cbc7fbc731c",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "ba0a561a63d7b551152d1ea89321ab14e658322fccff3c2cfb94251c93a2f2ca",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "aa4a6c5aa0dea8d9dbd3d18293f407d5a9de4ce10b46d2e30c9db7517edb379f",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-localization-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "e3ad26ad119d381a193a205e1b3895187a91f3c990d184089dce2a7e1aecea92",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-memory-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "19c413b458b1b2a4269173e7515e2a901e604054a3f47e31536b7283bb4a35e8",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "5687eb9fc4b24d907a7d623bd920307b0ee6eb224c286e322a838e6962148477",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processthreads-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "cd94372e7130e95d0c69374535146bf03db6f3544008790bd7729cc9718cf923",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "85d6d36706f1f88cc2c0facc3044a6ecbefcc568ba365ea91e1924686513269e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-synch-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "5645a329ba737496f4647be4edc53a0231deb3b401ffa5b84502b953d900e4f2",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "cea14e6703df736e30b482c13fc3b6ff4a0d1b1c5691806b41f904a2eda62799",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "49e2777982ba0d1816425785f15dc78de653b418038ee30ed6fb77dbf342f9c9",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-timezone-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "5370fdb166f1ba412b29fb0294b453771fb9bb47706117d17f8f1397db388b55",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-util-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "ea4d4b3ed34a8fc4a1e7383f3c88f852176efb59e1912f2305b80f17d9205c62",
+          "importsTraversed": false
+        }
+      ],
+      "unresolved": []
+    },
+    "x64-release": {
+      "binaries": [
+        {
+          "name": "comdlg32.ocx",
+          "architecture": "x64",
+          "sha256": "c2bf76f72383446987cc857f99434c3d4517c691ff7baceb968a89be9bfeb6ca",
+          "importCount": 57
+        },
+        {
+          "name": "msado15.dll",
+          "architecture": "x64",
+          "sha256": "a663d8f52ba99bc5975cd1193e65701ea8bb3e3f713b541e4400745315be482e",
+          "importCount": 234
+        },
+        {
+          "name": "mscomct2.ocx",
+          "architecture": "x64",
+          "sha256": "1c791bf59ad1badb741cbfa79be3039f54242f6bdef5fa98f06c33e46aeca8c4",
+          "importCount": 61
+        },
+        {
+          "name": "mscomctl.ocx",
+          "architecture": "x64",
+          "sha256": "b36a8ef4682e31f26796a66cb84a99cb17eddd986f7c56293cb83d4f3934084d",
+          "importCount": 116
+        },
+        {
+          "name": "msvbvm60.dll",
+          "architecture": "x64",
+          "sha256": "d65d7707019030161b3a7371402e4b4c63ae85cf491dd6d472ef036e18b63ad1",
+          "importCount": 285
+        },
+        {
+          "name": "mswinsck.ocx",
+          "architecture": "x64",
+          "sha256": "2f758203de16cde560d765dbb3f5fda12f8477bd8b654e8db3d09ca949d940a0",
+          "importCount": 57
+        },
+        {
+          "name": "wfc.exe",
+          "architecture": "x64",
+          "sha256": "5a5866a51eb890eba3ebb19f55db6d55b1529ed1c6394fb259ca4a81dd793551",
+          "importCount": 609
+        },
+        {
+          "name": "wfcl.exe",
+          "architecture": "x64",
+          "sha256": "ec9309e3f55b8d3df1bb0d5aee356f03ba2486f3ecdac77171cb1c4cf4686bb2",
+          "importCount": 81
+        },
+        {
+          "name": "wfcrt.dll",
+          "architecture": "x64",
+          "sha256": "009ae1d1462d1819c76ebacc27ede6b3680c189f8b365c14d350f9b348a1ae22",
+          "importCount": 600
+        },
+        {
+          "name": "wfcw2k.exe",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importCount": 28
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "directAndDelayImports": 2128,
+      "resolutionCounts": {
+        "Resolved": 2557
+      },
+      "aliases": {
+        "api-ms-win-core-com-l1-1-0.dll": "combase.dll",
+        "api-ms-win-core-console-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-handle-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-heap-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-libraryloader-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-namedpipe-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-processthreads-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-profile-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-string-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-synch-l1-2-0.dll": "kernelbase.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-math-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-string-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-time-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll": "ucrtbase.dll"
+      },
+      "providers": [
+        {
+          "name": "comdlg32.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "c2bf76f72383446987cc857f99434c3d4517c691ff7baceb968a89be9bfeb6ca",
+          "importsTraversed": true
+        },
+        {
+          "name": "msado15.dll",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "a663d8f52ba99bc5975cd1193e65701ea8bb3e3f713b541e4400745315be482e",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomct2.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "1c791bf59ad1badb741cbfa79be3039f54242f6bdef5fa98f06c33e46aeca8c4",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomctl.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "b36a8ef4682e31f26796a66cb84a99cb17eddd986f7c56293cb83d4f3934084d",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvbvm60.dll",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "d65d7707019030161b3a7371402e4b4c63ae85cf491dd6d472ef036e18b63ad1",
+          "importsTraversed": true
+        },
+        {
+          "name": "mswinsck.ocx",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "2f758203de16cde560d765dbb3f5fda12f8477bd8b654e8db3d09ca949d940a0",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfc.exe",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "5a5866a51eb890eba3ebb19f55db6d55b1529ed1c6394fb259ca4a81dd793551",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcl.exe",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "ec9309e3f55b8d3df1bb0d5aee356f03ba2486f3ecdac77171cb1c4cf4686bb2",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcrt.dll",
+          "source": "WFC build",
+          "architecture": "x64",
+          "sha256": "009ae1d1462d1819c76ebacc27ede6b3680c189f8b365c14d350f9b348a1ae22",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcw2k.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importsTraversed": true
+        },
+        {
+          "name": "advapi32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6",
+          "importsTraversed": false
+        },
+        {
+          "name": "ucrtbase.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "dedb7611e1abc1ff3852dcac3d4c93a048d729e25b061973b9969f22698f14ca",
+          "importsTraversed": true
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+          "importsTraversed": false
+        },
+        {
+          "name": "msvcp140.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x64",
+          "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+          "importsTraversed": true
+        },
+        {
+          "name": "ole32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "83f1f855f2985785a45976a6a5e2aacdc8900f61e373978668f5fa3456f09a66",
+          "importsTraversed": false
+        },
+        {
+          "name": "combase.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "b9136a89f90897b8423b10dea838babbf1b6318fd717a37c9dd638caa0a305e3",
+          "importsTraversed": false
+        },
+        {
+          "name": "oleaut32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "3b1e3a9338a0d56dff16ad80423654eb6d63d16f0672666d5f7de6a90b7b1e86",
+          "importsTraversed": false
+        },
+        {
+          "name": "vcruntime140.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x64",
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+          "importsTraversed": true
+        },
+        {
+          "name": "vcruntime140_1.dll",
+          "source": "MSVC redistributable",
+          "architecture": "x64",
+          "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+          "importsTraversed": true
+        },
+        {
+          "name": "KernelBase.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+          "importsTraversed": false
+        },
+        {
+          "name": "odbc32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "8936479500c82675d1b12a2eb146d1957e2167d298c47650acff633e4fafda54",
+          "importsTraversed": false
+        },
+        {
+          "name": "user32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "4f66c3c584276f7df0dbfb78332315990ef81276661c8eacd8ba93197931ff91",
+          "importsTraversed": false
+        },
+        {
+          "name": "comctl32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "67e04b3a6650430ba7b57ce01180d7a8f2e06fb04570f4c26b511e6cb05b1761",
+          "importsTraversed": false
+        },
+        {
+          "name": "comdlg32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "9525a6fdcb4c68158ecc9372eb2adfb514e69d504160216cbbb253924f1235ff",
+          "importsTraversed": false
+        },
+        {
+          "name": "dbghelp.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "547a1a6b57ca6c3d77bf8a1ab1096377c11e7c35d28622463729daf28841e578",
+          "importsTraversed": false
+        },
+        {
+          "name": "gdi32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "772c73e294a4c5f5e0d4146288af95287a85c074d3aee3fa9f320dc010d7dbfe",
+          "importsTraversed": false
+        },
+        {
+          "name": "uxtheme.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "e2e972e21a16c62e7c678334dc50f33c2f327c1b6854a2fb096ca244ae650f27",
+          "importsTraversed": false
+        },
+        {
+          "name": "version.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "cea99f212af557a9613150c5509631403ed0f05f5d9a06ac42039bd59b40e39a",
+          "importsTraversed": false
+        },
+        {
+          "name": "ws2_32.dll",
+          "source": "Windows host",
+          "architecture": "x64",
+          "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b",
+          "importsTraversed": false
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-datetime-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "276db780115fcb521b5a8761d739f4b8cdcc8ecbfbb14eb6511147d09d79c630",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-debug-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "11ef443d9135822786cd08df9d163a2490e0110f770fca808b65448c35239f0e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "371a57f185e4e777987201c05f405b1d8dfc67c330743306d3d75d982fd9b51a",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "ab9facc89587f2fab21b0e2d85a486c4e63d3ea5fba34d68dfd3fa58d47e4e3f",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-fibers-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "922917fe51a3feeb52ff197f10879f50a7fbf121fce0a1f30c21978c3beab24e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "46dc258e09e89fb0380f79a3068aa4145d3d408673cf5f41c51e4547ca26d678",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "a1234096d224a6934926744af585b06e89894936241c94ca96b06e1f3298ff02",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-file-l2-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "10e950ce9e9805bfec35b66b91f8127befeda2fcd6eb216942a84cbc7fbc731c",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "ba0a561a63d7b551152d1ea89321ab14e658322fccff3c2cfb94251c93a2f2ca",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "aa4a6c5aa0dea8d9dbd3d18293f407d5a9de4ce10b46d2e30c9db7517edb379f",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-localization-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "e3ad26ad119d381a193a205e1b3895187a91f3c990d184089dce2a7e1aecea92",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-memory-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "19c413b458b1b2a4269173e7515e2a901e604054a3f47e31536b7283bb4a35e8",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "5687eb9fc4b24d907a7d623bd920307b0ee6eb224c286e322a838e6962148477",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-processthreads-l1-1-1.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "cd94372e7130e95d0c69374535146bf03db6f3544008790bd7729cc9718cf923",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "85d6d36706f1f88cc2c0facc3044a6ecbefcc568ba365ea91e1924686513269e",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-synch-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "5645a329ba737496f4647be4edc53a0231deb3b401ffa5b84502b953d900e4f2",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "cea14e6703df736e30b482c13fc3b6ff4a0d1b1c5691806b41f904a2eda62799",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-sysinfo-l1-2-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "49e2777982ba0d1816425785f15dc78de653b418038ee30ed6fb77dbf342f9c9",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-timezone-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "5370fdb166f1ba412b29fb0294b453771fb9bb47706117d17f8f1397db388b55",
+          "importsTraversed": false
+        },
+        {
+          "name": "api-ms-win-core-util-l1-1-0.dll",
+          "source": "Windows SDK",
+          "architecture": "x64",
+          "sha256": "ea4d4b3ed34a8fc4a1e7383f3c88f852176efb59e1912f2305b80f17d9205c62",
+          "importsTraversed": false
+        }
+      ],
+      "unresolved": []
+    },
+    "arm64-debug": {
+      "binaries": [
+        {
+          "name": "comdlg32.ocx",
+          "architecture": "arm64",
+          "sha256": "b0ae9f4365eb8338e66e49cf75dd2cadf7f16738df287bde31fad81d6094fca2",
+          "importCount": 84
+        },
+        {
+          "name": "msado15.dll",
+          "architecture": "arm64",
+          "sha256": "178526e07731751bfe1d5133182603ae069f5326b2b24e618f1a9a47165c9ed8",
+          "importCount": 248
+        },
+        {
+          "name": "mscomct2.ocx",
+          "architecture": "arm64",
+          "sha256": "67be81dbc333c64438263a89568c0fb61f077f375ff0c64eb408165a68aa5394",
+          "importCount": 88
+        },
+        {
+          "name": "mscomctl.ocx",
+          "architecture": "arm64",
+          "sha256": "a737cf997ce3ea1f42bdc672674baf106e8777b44ce316d73eeecac7d5e0249d",
+          "importCount": 139
+        },
+        {
+          "name": "msvbvm60.dll",
+          "architecture": "arm64",
+          "sha256": "904c8395867b3e27c4f44e5cb2ffcfadb6677d19865155c2609c5e34993abc3c",
+          "importCount": 306
+        },
+        {
+          "name": "mswinsck.ocx",
+          "architecture": "arm64",
+          "sha256": "b21d91348d6119173852b5120b96fe766caa51ca642ef6c3289f382fd487c509",
+          "importCount": 84
+        },
+        {
+          "name": "wfc.exe",
+          "architecture": "arm64",
+          "sha256": "2846a9ca7de58653c9a9bad1d7e63886a21c6a8529870fb04b3ee6999ae22e94",
+          "importCount": 639
+        },
+        {
+          "name": "wfcl.exe",
+          "architecture": "arm64",
+          "sha256": "8d3ab66aa2c5103ab344bacf6a555abab022813f73f34d408fc3960dcaf38d59",
+          "importCount": 126
+        },
+        {
+          "name": "wfcrt.dll",
+          "architecture": "arm64",
+          "sha256": "06061220bf256bfdb4d1ecb4e85a9b199318fb8222a2595ed74f87bcf5485b7d",
+          "importCount": 627
+        },
+        {
+          "name": "wfcw2k.exe",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importCount": 28
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "directAndDelayImports": 2369,
+      "resolutionCounts": {
+        "MissingModule": 1483,
+        "Resolved": 1249
+      },
+      "aliases": {},
+      "providers": [
+        {
+          "name": "comdlg32.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "b0ae9f4365eb8338e66e49cf75dd2cadf7f16738df287bde31fad81d6094fca2",
+          "importsTraversed": true
+        },
+        {
+          "name": "msado15.dll",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "178526e07731751bfe1d5133182603ae069f5326b2b24e618f1a9a47165c9ed8",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomct2.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "67be81dbc333c64438263a89568c0fb61f077f375ff0c64eb408165a68aa5394",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomctl.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "a737cf997ce3ea1f42bdc672674baf106e8777b44ce316d73eeecac7d5e0249d",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvbvm60.dll",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "904c8395867b3e27c4f44e5cb2ffcfadb6677d19865155c2609c5e34993abc3c",
+          "importsTraversed": true
+        },
+        {
+          "name": "mswinsck.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "b21d91348d6119173852b5120b96fe766caa51ca642ef6c3289f382fd487c509",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfc.exe",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "2846a9ca7de58653c9a9bad1d7e63886a21c6a8529870fb04b3ee6999ae22e94",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcl.exe",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "8d3ab66aa2c5103ab344bacf6a555abab022813f73f34d408fc3960dcaf38d59",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcrt.dll",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "06061220bf256bfdb4d1ecb4e85a9b199318fb8222a2595ed74f87bcf5485b7d",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcw2k.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvcp140d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "arm64",
+          "sha256": "46ee314a89ca35087729e330fc92f7c0a7be542c7a3de62762369c89127ad730",
+          "importsTraversed": true
+        },
+        {
+          "name": "ucrtbased.dll",
+          "source": "Windows SDK",
+          "architecture": "arm64",
+          "sha256": "50394e85b37b1c74a9910e9fe74110843efbae251d53fa06fdb5cc81132e8100",
+          "importsTraversed": true
+        },
+        {
+          "name": "vcruntime140d.dll",
+          "source": "MSVC redistributable",
+          "architecture": "arm64",
+          "sha256": "046dd4a20b957ae108c54bb0b6a6eb1b4eda9de8b199b4e7dce3ed64bfb058eb",
+          "importsTraversed": true
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        }
+      ],
+      "unresolved": [
+        {
+          "architecture": "arm64",
+          "module": "advapi32.dll",
+          "status": "MissingModule",
+          "count": 60
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-console-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 10
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-datetime-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-debug-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-fibers-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-fibers-l1-1-1.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-file-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 24
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-file-l1-2-0.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-file-l2-1-0.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-handle-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-heap-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 9
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-libraryloader-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 7
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-localization-l1-2-0.dll",
+          "status": "MissingModule",
+          "count": 9
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-memory-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 3
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-namedpipe-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 9
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-processthreads-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 16
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-profile-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-string-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-synch-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 6
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-synch-l1-2-0.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-timezone-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 5
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-util-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "comctl32.dll",
+          "status": "MissingModule",
+          "count": 14
+        },
+        {
+          "architecture": "arm64",
+          "module": "comdlg32.dll",
+          "status": "MissingModule",
+          "count": 8
+        },
+        {
+          "architecture": "arm64",
+          "module": "dbghelp.dll",
+          "status": "MissingModule",
+          "count": 8
+        },
+        {
+          "architecture": "arm64",
+          "module": "gdi32.dll",
+          "status": "MissingModule",
+          "count": 66
+        },
+        {
+          "architecture": "arm64",
+          "module": "kernel32.dll",
+          "status": "MissingModule",
+          "count": 649
+        },
+        {
+          "architecture": "arm64",
+          "module": "odbc32.dll",
+          "status": "MissingModule",
+          "count": 57
+        },
+        {
+          "architecture": "arm64",
+          "module": "ole32.dll",
+          "status": "MissingModule",
+          "count": 33
+        },
+        {
+          "architecture": "arm64",
+          "module": "oleaut32.dll",
+          "status": "MissingModule",
+          "count": 191
+        },
+        {
+          "architecture": "arm64",
+          "module": "user32.dll",
+          "status": "MissingModule",
+          "count": 201
+        },
+        {
+          "architecture": "arm64",
+          "module": "uxtheme.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "version.dll",
+          "status": "MissingModule",
+          "count": 6
+        },
+        {
+          "architecture": "arm64",
+          "module": "ws2_32.dll",
+          "status": "MissingModule",
+          "count": 52
+        }
+      ]
+    },
+    "arm64-release": {
+      "binaries": [
+        {
+          "name": "comdlg32.ocx",
+          "architecture": "arm64",
+          "sha256": "fcaf2c3eb9244c3dd0aa779026201e68ead0ac2ffef7a543a23d1838210dcf7b",
+          "importCount": 47
+        },
+        {
+          "name": "msado15.dll",
+          "architecture": "arm64",
+          "sha256": "747407bcf4038c6ef30cb24d18a7ad47cabbc373ef3d876ebede08a0e09bfb27",
+          "importCount": 223
+        },
+        {
+          "name": "mscomct2.ocx",
+          "architecture": "arm64",
+          "sha256": "73fa23be5a3d40cb57bbb70306c0250316eac1ba7a7351a83c450b953ae0ee75",
+          "importCount": 51
+        },
+        {
+          "name": "mscomctl.ocx",
+          "architecture": "arm64",
+          "sha256": "707edca262ece6faf459f4403543a7e17b7c1b77fb26e3697600ccb728372829",
+          "importCount": 106
+        },
+        {
+          "name": "msvbvm60.dll",
+          "architecture": "arm64",
+          "sha256": "d1b222cc772df7ae132c7221136bfc2ca8fcbc193a36c59919fb11cf4263e1bc",
+          "importCount": 274
+        },
+        {
+          "name": "mswinsck.ocx",
+          "architecture": "arm64",
+          "sha256": "5886b0152060bc09379b6949bda6553d26309ae095f92b4c0e826a45a9846bda",
+          "importCount": 47
+        },
+        {
+          "name": "wfc.exe",
+          "architecture": "arm64",
+          "sha256": "307696613a823c00855933f8246b4fe7d1f5588ea4e257626cf139b3a0570858",
+          "importCount": 591
+        },
+        {
+          "name": "wfcl.exe",
+          "architecture": "arm64",
+          "sha256": "4f861f876a2d2fe1d5da38adeb598be8413134b3c51f9fe5261968499c3ea9b3",
+          "importCount": 73
+        },
+        {
+          "name": "wfcrt.dll",
+          "architecture": "arm64",
+          "sha256": "695c5078523bb54c4d1d41c71e46bad5219f29f92a593f6cc33a97d1b210ddf1",
+          "importCount": 582
+        },
+        {
+          "name": "wfcw2k.exe",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importCount": 28
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "directAndDelayImports": 2022,
+      "resolutionCounts": {
+        "MissingModule": 1356,
+        "Resolved": 1019
+      },
+      "aliases": {
+        "api-ms-win-crt-convert-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-math-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-string-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-time-l1-1-0.dll": "ucrtbase.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll": "ucrtbase.dll"
+      },
+      "providers": [
+        {
+          "name": "comdlg32.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "fcaf2c3eb9244c3dd0aa779026201e68ead0ac2ffef7a543a23d1838210dcf7b",
+          "importsTraversed": true
+        },
+        {
+          "name": "msado15.dll",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "747407bcf4038c6ef30cb24d18a7ad47cabbc373ef3d876ebede08a0e09bfb27",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomct2.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "73fa23be5a3d40cb57bbb70306c0250316eac1ba7a7351a83c450b953ae0ee75",
+          "importsTraversed": true
+        },
+        {
+          "name": "mscomctl.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "707edca262ece6faf459f4403543a7e17b7c1b77fb26e3697600ccb728372829",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvbvm60.dll",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "d1b222cc772df7ae132c7221136bfc2ca8fcbc193a36c59919fb11cf4263e1bc",
+          "importsTraversed": true
+        },
+        {
+          "name": "mswinsck.ocx",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "5886b0152060bc09379b6949bda6553d26309ae095f92b4c0e826a45a9846bda",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfc.exe",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "307696613a823c00855933f8246b4fe7d1f5588ea4e257626cf139b3a0570858",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcl.exe",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "4f861f876a2d2fe1d5da38adeb598be8413134b3c51f9fe5261968499c3ea9b3",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcrt.dll",
+          "source": "WFC build",
+          "architecture": "arm64",
+          "sha256": "695c5078523bb54c4d1d41c71e46bad5219f29f92a593f6cc33a97d1b210ddf1",
+          "importsTraversed": true
+        },
+        {
+          "name": "wfcw2k.exe",
+          "source": "WFC build",
+          "architecture": "x86",
+          "sha256": "8a34880b1459045a55f66448a72c5a939db3eafe02bb811fba7b060f9f83b8c6",
+          "importsTraversed": true
+        },
+        {
+          "name": "ucrtbase.dll",
+          "source": "Windows SDK",
+          "architecture": "arm64",
+          "sha256": "3c2372f69f388b9f9a1e468c7cd25f389ce619055755faf616da4fb9d27f261d",
+          "importsTraversed": true
+        },
+        {
+          "name": "msvcp140.dll",
+          "source": "MSVC redistributable",
+          "architecture": "arm64",
+          "sha256": "045faeab0b5710816ae160ea20dae8495ffc11bb51feca15d22aaf7ff3752cb3",
+          "importsTraversed": true
+        },
+        {
+          "name": "vcruntime140.dll",
+          "source": "MSVC redistributable",
+          "architecture": "arm64",
+          "sha256": "d8a8513921544569837e400d37cc71302819967ae6defa932266a7ecb41dbaf9",
+          "importsTraversed": true
+        },
+        {
+          "name": "kernel32.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "name": "ntdll.dll",
+          "source": "Windows host",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        }
+      ],
+      "unresolved": [
+        {
+          "architecture": "arm64",
+          "module": "advapi32.dll",
+          "status": "MissingModule",
+          "count": 60
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-console-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 10
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-datetime-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-debug-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-fibers-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-fibers-l1-1-1.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-file-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 24
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-file-l1-2-0.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-file-l2-1-0.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-handle-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-heap-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 9
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-libraryloader-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 7
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-localization-l1-2-0.dll",
+          "status": "MissingModule",
+          "count": 9
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-memory-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 3
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-namedpipe-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 9
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-processthreads-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 16
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-profile-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-string-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-synch-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 6
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-synch-l1-2-0.dll",
+          "status": "MissingModule",
+          "count": 1
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 4
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-timezone-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 5
+        },
+        {
+          "architecture": "arm64",
+          "module": "api-ms-win-core-util-l1-1-0.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "comctl32.dll",
+          "status": "MissingModule",
+          "count": 14
+        },
+        {
+          "architecture": "arm64",
+          "module": "comdlg32.dll",
+          "status": "MissingModule",
+          "count": 8
+        },
+        {
+          "architecture": "arm64",
+          "module": "dbghelp.dll",
+          "status": "MissingModule",
+          "count": 8
+        },
+        {
+          "architecture": "arm64",
+          "module": "gdi32.dll",
+          "status": "MissingModule",
+          "count": 66
+        },
+        {
+          "architecture": "arm64",
+          "module": "kernel32.dll",
+          "status": "MissingModule",
+          "count": 522
+        },
+        {
+          "architecture": "arm64",
+          "module": "odbc32.dll",
+          "status": "MissingModule",
+          "count": 57
+        },
+        {
+          "architecture": "arm64",
+          "module": "ole32.dll",
+          "status": "MissingModule",
+          "count": 33
+        },
+        {
+          "architecture": "arm64",
+          "module": "oleaut32.dll",
+          "status": "MissingModule",
+          "count": 191
+        },
+        {
+          "architecture": "arm64",
+          "module": "user32.dll",
+          "status": "MissingModule",
+          "count": 201
+        },
+        {
+          "architecture": "arm64",
+          "module": "uxtheme.dll",
+          "status": "MissingModule",
+          "count": 2
+        },
+        {
+          "architecture": "arm64",
+          "module": "version.dll",
+          "status": "MissingModule",
+          "count": 6
+        },
+        {
+          "architecture": "arm64",
+          "module": "ws2_32.dll",
+          "status": "MissingModule",
+          "count": 52
+        }
+      ]
+    }
+  }
+}
