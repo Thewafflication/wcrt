@@ -1,0 +1,20 @@
+% TC-0113 WFC lexer and parser against WCRT.
+\def\TCID{TC-0113}
+\def\TCTitle{GCC WFC date lexer and parser using WCRT}
+\def\TCPurpose{Verify REQ-0113 with WFC source.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0113}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/cpp/standard-library-runtime.cpp}.}
+\def\TCTestTechnique{Isolated compilation, PE import audit and execution.}
+\def\TCPreconditions{GCC 16.2, WFC source, matching Winpthreads, and packaged x64 WCRT.}
+\def\TCEnvironment{Native x64 Windows, Debug and Release WCRT.}
+\def\TCAssumptions{The host clock and configured Windows timezone are available.}
+\def\TCInputData{A full Visual Basic date and a procedure using a yearless date.}
+\def\TCInitialState{Default C locale and system timezone.}
+\def\TCProcedure{Build the threaded runtime probe with the WFC source option.
+Verify imports, tokenize the full date and parse the procedure.}
+\def\TCExpectedResult{The lexer emits the exact serial, the parser accepts the
+procedure, and WCRT supplies the audited calendar and formatting imports.}
+\def\TCPostConditions{All selected runtime checks complete.}
+\TCTemplate

@@ -30,6 +30,8 @@ def main():
                         help="build and exercise the matching Winpthreads source with WCRT setjmp")
     parser.add_argument("--libstdcxx-source", type=Path,
                         help="build GNU file streams and conversion facets from the matching libstdc++-v3 source")
+    parser.add_argument("--wfc-source", type=Path,
+                        help="also build and execute the lexer and parser from this WFC source checkout")
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-stdlib-headers")
     args = parser.parse_args()
     gxx = args.gxx.resolve(strict=True)
@@ -38,6 +40,8 @@ def main():
         parser.error("--winpthreads-source requires --wcrt-build")
     if args.libstdcxx_source and not args.winpthreads_source:
         parser.error("--libstdcxx-source requires --winpthreads-source")
+    if args.wfc_source and not args.winpthreads_source:
+        parser.error("--wfc-source requires --winpthreads-source")
     include = (build / "include" if build else args.wcrt_include).resolve(strict=True)
     output = args.output.resolve()
     if output == build:
@@ -48,6 +52,8 @@ def main():
         scope = "Bounded x64 GNU C++ thread probe" if args.winpthreads_source else "Bounded single-threaded x64 GNU C++ runtime"
     if args.libstdcxx_source:
         scope = "Bounded x64 GNU C++ thread and file stream probe"
+    if args.wfc_source:
+        scope += " with WFC lexer and parser"
     record = {"scope": scope, "status": "Fail", "commands": []}
 
     def run(command, cwd=output):
@@ -103,15 +109,20 @@ def main():
                         *(f"-D{name}=__wcrt_{name.lstrip('_')}" for name in types)]
             file_objects = build_file_support(args.libstdcxx_source.resolve(strict=True),
                                               output, command, run, record)
-        result = run(command + ["-H", "-c", source, "-o", obj])
+        roots = [include, builtins, *thread_headers]
+        wfc_objects = []
         dependencies = set()
-        for line in result.stderr.splitlines():
-            match = re.match(r"^\.+ (.+)$", line)
-            if match:
-                header = Path(match.group(1)).resolve(strict=True)
-                if not any(header.is_relative_to(base) for base in [include, builtins, *thread_headers]):
-                    raise ValueError(f"header escaped the isolated search roots: {header}")
-                dependencies.add(header)
+        if args.wfc_source:
+            wfc = args.wfc_source.resolve(strict=True)
+            roots.extend([wfc / "src", wfc / "include"])
+            command += ["-DWCRT_WFC_FRONTEND=1", "-I", wfc / "src", "-I", wfc / "include"]
+            for name in ("lexer", "parser"):
+                unit = wfc / "src/compiler" / f"{name}.cpp"
+                record["inputs"].append({"path": str(unit), "sha256": sha256(unit)})
+                wfc_obj = output / f"wfc-{name}.o"
+                dependencies.update(compile_with_header_audit(command, unit, wfc_obj, roots, run))
+                wfc_objects.append(wfc_obj)
+        dependencies.update(compile_with_header_audit(command, source, obj, roots, run))
         if include / "stdlib.h" not in dependencies or not any(path.is_relative_to(cpp) for path in dependencies):
             raise ValueError("probe did not include both WCRT and the C++ standard-library headers")
         record["headers"] = [{"path": str(path), "sha256": sha256(path)}
@@ -119,7 +130,7 @@ def main():
         record["objectSha256"] = sha256(obj)
         record["undefinedSymbols"] = run([nm, "--undefined-only", "--format=posix", obj]).stdout.splitlines()
         if build:
-            audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects)
+            audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects, wfc_objects)
         else:
             record["status"] = "HeaderCompilePass"
     except Exception as error:
@@ -128,6 +139,19 @@ def main():
     finally:
         (output / "result.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(f"{record['status']}: {output / 'result.json'}")
+
+
+def compile_with_header_audit(command, source, obj, roots, run):
+    result = run(command + ["-H", "-c", source, "-o", obj])
+    dependencies = set()
+    for line in result.stderr.splitlines():
+        match = re.match(r"^\.+ (.+)$", line)
+        if match:
+            header = Path(match.group(1)).resolve(strict=True)
+            if not any(header.is_relative_to(base) for base in roots):
+                raise ValueError(f"header escaped the isolated search roots: {header}")
+            dependencies.add(header)
+    return dependencies
 
 
 def build_winpthreads(source, include, output, gxx, run, record):
@@ -176,7 +200,7 @@ def build_file_support(source, output, command, run, record):
     return objects
 
 
-def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects):
+def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, file_objects, wfc_objects):
     pe_path = ROOT / "tools/inventory-wfc-imports.py"
     spec = importlib.util.spec_from_file_location("wfc_imports", pe_path)
     pe = importlib.util.module_from_spec(spec)
@@ -214,7 +238,7 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, 
         providers.update(dict.fromkeys(("__wcrt_setjmp", "longjmp"), import_library.name))
     trace_flags = [f"-Wl,--trace-symbol,{symbol}" for symbol in providers]
     link = run([gxx, "-nostdlib", "-Wl,--entry,wcrt_cpp_entry,--subsystem,console", *trace_flags, obj,
-                *file_objects, "-Wl,--start-group", *archives, import_library, *extensions,
+                *file_objects, *wfc_objects, "-Wl,--start-group", *archives, import_library, *extensions,
                 "-Wl,--end-group", "-lkernel32", "-o", exe])
     for symbol, archive in providers.items():
         providers_found = [line for line in link.stderr.splitlines() if line.endswith(f"definition of {symbol}")]
@@ -236,6 +260,8 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, 
         required |= {"__wcrt_setjmp", "longjmp", "_beginthreadex", "_endthreadex"}
     if file_objects:
         required |= {"_wfopen", "fseeko64", "ftello64", "strnlen", "wcsnlen"}
+    if wfc_objects:
+        required |= {"_localtime64_s", "snprintf"}
     if not required <= wcrt_symbols or any(symbol.startswith("pthread_") for symbol in wcrt_symbols):
         raise ValueError(f"unexpected C runtime or pthread symbol provider; missing {sorted(required - wcrt_symbols)}")
     record["imports"] = imports
@@ -248,6 +274,8 @@ def audit_and_run_runtime(build, output, gxx, obj, run, record, thread_archive, 
     expected = ["WCRT GNU C++ runtime probe passed"]
     if file_objects:
         expected.insert(0, "WCRT GNU C++ file stream probe passed")
+    if wfc_objects:
+        expected.insert(-1, "WFC lexer and parser probe passed")
     if record["runtimeOutput"].splitlines() != expected:
         raise ValueError("C++ runtime shutdown check did not complete")
     record["status"] = "RuntimePass"

@@ -32,6 +32,9 @@ contracts. Wide formatted-output functions and non-C locales are excluded.
 - WCRT shall retrieve an `L` floating argument as `long double`. The existing
   `l` floating modifier shall have the C99-specified effect even though the
   Windows TinyCC `double` and `long double` representations are both binary64.
+- The decimal floating conversions shall round the exact binary64 value to
+  the requested precision, with halfway cases rounded to even. `%g` and
+  `%G` shall select their notation after rounding the significant digits.
 - In the C locale, WCRT shall implement `lc` and `ls` using the 16-bit Windows
   wide-character ABI recorded by ADR-0002. Encoding failure shall produce a
   negative formatted-output result without writing beyond a destination bound.

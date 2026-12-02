@@ -260,12 +260,28 @@ four source inputs and their hashes. See the
 [Debug evidence](evidence/wfc-cpp/gnu-streams-x64-debug.json) and
 [Release evidence](evidence/wfc-cpp/gnu-streams-x64-release.json).
 
+## Verified WFC lexer and parser
+
+[REQ-0113](req-0113-gcc-wfc-frontend.md) links the actual WFC lexer and parser
+against WCRT using the GNU runtime probe. The initial native run exposed an
+error in WCRT decimal formatting: `%.17g` converted the exact OLE Automation
+date serial `45365` to `45364.999999999993`. The formatter now expands binary64
+values exactly before rounding. TC-0029 covers that case, notation changes
+after rounding, ties, the largest finite value and the smallest subnormal.
+
+The probe checks the exact date token, parses a procedure with a yearless date
+and audits WCRT's `snprintf` and `_localtime64_s` imports. Pass `--wfc-source`
+with the WFC repository root and the existing threaded-probe arguments.
+The [Debug evidence](evidence/wfc-cpp/wfc-frontend-x64-debug.json) and
+[Release evidence](evidence/wfc-cpp/wfc-frontend-x64-release.json) include the
+GNU file-stream checks and identify the WFC source inputs and revision.
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
 the actual static-link and standard-library compile commands and diagnostics.
 
-An isolated x64 GCC source assessment compiled WFC's lexer, parser, x64 emitter,
+An isolated x64 GCC source assessment also compiled WFC's x64 emitter,
 project loader and CLI entry translation units. The entry unit uses
 [`_dupenv_s`](req-0111-ms-dupenv-s.md), which now passes source, static and DLL
 tests on x86 and x64. The lexer uses [`_localtime64_s`](req-0112-ms-localtime-s.md)

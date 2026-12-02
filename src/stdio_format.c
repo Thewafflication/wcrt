@@ -121,183 +121,172 @@ static int wcrt_exponent(char *result, int exponent, int upper)
     return length + count;
 }
 
-/** @brief Normalizes a positive finite value to the interval [1, 10). */
-static double wcrt_decimal_normalize(double value, int *exponent)
+/* An exact binary64 coefficient needs at most 767 decimal digits. */
+#define WCRT_DECIMAL_WORDS 86
+#define WCRT_DECIMAL_BASE 1000000000UL
+
+struct wcrt_decimal {
+    char digits[WCRT_DECIMAL_WORDS * 9];
+    int count;
+    int exponent;
+};
+
+/** @brief Computes the exact decimal coefficient of a finite binary64. */
+static void wcrt_decimal_expand(struct wcrt_decimal *decimal,
+    unsigned long long magnitude)
 {
-    *exponent = 0;
-    while (value >= 10.0) {
-        value /= 10.0;
-        ++*exponent;
+    unsigned long words[WCRT_DECIMAL_WORDS];
+    unsigned long long significand = magnitude & 0xfffffffffffffULL;
+    int field = (int)(magnitude >> 52);
+    int binary_exponent = field == 0 ? -1074 : field - 1075;
+    int scale;
+    int power;
+    int word_count = 0;
+    unsigned long factor;
+    unsigned long base;
+    int index;
+
+    if (magnitude == 0) {
+        decimal->digits[0] = '0';
+        decimal->count = 1;
+        decimal->exponent = 0;
+        return;
     }
-    while (value < 1.0) {
-        value *= 10.0;
-        --*exponent;
+    if (field != 0) significand |= 1ULL << 52;
+    /* Remove matching powers of two before multiplying by powers of five. */
+    while (binary_exponent < 0 && (significand & 1ULL) == 0) {
+        significand >>= 1;
+        ++binary_exponent;
     }
-    return value;
+    do {
+        words[word_count++] = (unsigned long)(significand % WCRT_DECIMAL_BASE);
+        significand /= WCRT_DECIMAL_BASE;
+    } while (significand != 0);
+
+    scale = binary_exponent < 0 ? -binary_exponent : 0;
+    power = scale != 0 ? scale : binary_exponent;
+    base = scale != 0 ? 5 : 2;
+    while (power > 0) {
+        unsigned long long carry = 0;
+        factor = 1;
+        while (power > 0 && factor <= (WCRT_DECIMAL_BASE - 1) / base) {
+            factor *= base;
+            --power;
+        }
+        for (index = 0; index < word_count; ++index) {
+            unsigned long long product = (unsigned long long)words[index] * factor + carry;
+            words[index] = (unsigned long)(product % WCRT_DECIMAL_BASE);
+            carry = product / WCRT_DECIMAL_BASE;
+        }
+        if (carry != 0) words[word_count++] = (unsigned long)carry;
+    }
+
+    decimal->count = wcrt_unsigned(decimal->digits, words[--word_count], 10, 0);
+    while (word_count > 0) {
+        unsigned long word = words[--word_count];
+        for (index = decimal->count + 8; index >= decimal->count; --index) {
+            decimal->digits[index] = (char)('0' + word % 10);
+            word /= 10;
+        }
+        decimal->count += 9;
+    }
+    decimal->exponent = decimal->count - scale - 1;
 }
 
-/** @brief Produces and rounds a requested number of decimal digits. */
-static int wcrt_decimal_digits(char *digits, int count, double normalized,
-    int *exponent)
+/** @brief Rounds an exact decimal coefficient at the requested digit. */
+static void wcrt_decimal_round(struct wcrt_decimal *decimal, int keep)
 {
     int index;
-    int guard;
-    int sticky;
-    for (index = 0; index < count; ++index) {
-        int digit = (int)normalized;
-        if (digit > 9) digit = 9;
-        digits[index] = (char)('0' + digit);
-        normalized = (normalized - (double)digit) * 10.0;
-    }
-    guard = (int)normalized;
-    normalized = (normalized - (double)guard) * 10.0;
-    sticky = normalized != 0.0;
-    if (guard > 5 || (guard == 5 &&
-        (sticky || (count > 0 && ((digits[count - 1] - '0') & 1))))) {
-        index = count - 1;
-        while (index >= 0 && digits[index] == '9') {
-            digits[index--] = '0';
-        }
-        if (index >= 0) {
-            ++digits[index];
-        } else {
-            memmove(digits + 1, digits, (size_t)count);
-            digits[0] = '1';
-            ++*exponent;
-            return count + 1;
+    int round_up = 0;
+    if (keep >= decimal->count) return;
+    if (keep >= 0) {
+        round_up = decimal->digits[keep] > '5';
+        if (decimal->digits[keep] == '5') {
+            index = keep + 1;
+            while (index < decimal->count && decimal->digits[index] == '0') ++index;
+            round_up = index < decimal->count ||
+                (keep > 0 && ((decimal->digits[keep - 1] - '0') & 1));
         }
     }
-    return count;
+    if (keep <= 0) {
+        decimal->digits[0] = round_up ? '1' : '0';
+        decimal->count = 1;
+        decimal->exponent = round_up ? decimal->exponent + 1 : 0;
+        return;
+    }
+    decimal->count = keep;
+    if (!round_up) return;
+    index = keep - 1;
+    while (index >= 0 && decimal->digits[index] == '9') {
+        decimal->digits[index--] = '0';
+    }
+    if (index >= 0) {
+        ++decimal->digits[index];
+    } else {
+        decimal->digits[0] = '1';
+        ++decimal->exponent;
+    }
 }
 
-/** @brief Formats finite absolute binary64 in fixed decimal notation. */
-static int wcrt_decimal_fixed(char *result, double value, int precision,
-    int alternate, int trim)
+/** @brief Supplies an explicit or zero-filled digit at the specified power. */
+static char wcrt_decimal_at(const struct wcrt_decimal *decimal, int power)
 {
-    char *digits;
-    double normalized = 0.0;
-    int exponent = 0;
-    int count;
-    int position = 0;
-    int decimal_position = -1;
+    int index = decimal->exponent - power;
+    return index >= 0 && index < decimal->count ? decimal->digits[index] : '0';
+}
+
+/** @brief Emits rounded fixed or scientific decimal text. */
+static int wcrt_decimal_write(char *result, const struct wcrt_decimal *decimal,
+    int precision, int alternate, int upper, int trim, int scientific)
+{
     int power;
-    int rounded_up = 0;
+    int first = decimal->exponent;
+    int last = scientific ? first : 0;
+    int position = 0;
+    int decimal_position;
 
-    if (value != 0.0) normalized = wcrt_decimal_normalize(value, &exponent);
-    count = value == 0.0 ? 0 : exponent + precision + 1;
-    if (count < 0) count = 0;
-    digits = (char *)malloc((size_t)count + 2U);
-    if (digits == NULL) return -1;
-    if (count > 0) {
-        count = wcrt_decimal_digits(digits, count, normalized, &exponent);
-    } else if (value != 0.0 && exponent + precision == -1 &&
-        normalized > 5.0) {
-        rounded_up = 1;
+    if (first < last) first = last;
+    for (power = first; power >= last; --power) {
+        result[position++] = wcrt_decimal_at(decimal, power);
     }
-
-    if (exponent < 0) {
-        result[position++] = '0';
-    } else {
-        for (power = exponent; power >= 0; --power) {
-            int index = exponent - power;
-            result[position++] = index < count ? digits[index] : '0';
-        }
+    decimal_position = position;
+    if (precision > 0 || alternate) result[position++] = '.';
+    for (power = last - 1; power >= last - precision; --power) {
+        result[position++] = wcrt_decimal_at(decimal, power);
     }
-    if (precision > 0 || alternate) {
-        decimal_position = position;
-        result[position++] = '.';
-    }
-    for (power = -1; power >= -precision; --power) {
-        int index = exponent - power;
-        char digit = index >= 0 && index < count ? digits[index] : '0';
-        if (rounded_up && power == -precision) digit = '1';
-        result[position++] = digit;
-    }
-    if (trim && !alternate && decimal_position >= 0) {
-        while (position > decimal_position + 1 &&
-            result[position - 1] == '0') {
-            --position;
-        }
+    if (trim && !alternate && position > decimal_position) {
+        while (position > decimal_position + 1 && result[position - 1] == '0') --position;
         if (position == decimal_position + 1) --position;
     }
+    if (scientific) position += wcrt_exponent(result + position, decimal->exponent, upper);
     result[position] = '\0';
-    free(digits);
-    return position;
-}
-
-/** @brief Formats finite absolute binary64 in exponent notation. */
-static int wcrt_decimal_scientific(char *result, double value,
-    int precision, int alternate, int upper, int trim)
-{
-    char *digits;
-    double normalized = 0.0;
-    int exponent = 0;
-    int count = precision + 1;
-    int position = 0;
-    int index;
-
-    if (value != 0.0) normalized = wcrt_decimal_normalize(value, &exponent);
-    digits = (char *)malloc((size_t)count + 2U);
-    if (digits == NULL) return -1;
-    if (value == 0.0) {
-        memset(digits, '0', (size_t)count);
-    } else {
-        count = wcrt_decimal_digits(digits, count, normalized, &exponent);
-    }
-    result[position++] = digits[0];
-    if (precision > 0 || alternate) result[position++] = '.';
-    for (index = 1; index <= precision; ++index) {
-        result[position++] = index < count ? digits[index] : '0';
-    }
-    if (trim && !alternate) {
-        while (position > 0 && result[position - 1] == '0') --position;
-        if (position > 0 && result[position - 1] == '.') --position;
-    }
-    position += wcrt_exponent(result + position, exponent, upper);
-    result[position] = '\0';
-    free(digits);
     return position;
 }
 
 /** @brief Formats finite or special decimal floating output. */
-static int wcrt_decimal_float(char *result, double value, int precision,
-    int alternate, int upper, char conversion)
+static int wcrt_decimal_float(char *result, unsigned long long magnitude,
+    int precision, int alternate, int upper, char conversion)
 {
-    union wcrt_format_double represented;
-    unsigned long long magnitude;
-    int exponent = 0;
-    int position = 0;
-    int trim = 0;
-    represented.value = value;
-    magnitude = represented.bits & 0x7fffffffffffffffULL;
-    if ((magnitude & 0x7ff0000000000000ULL) ==
-        0x7ff0000000000000ULL) {
+    struct wcrt_decimal decimal;
+    int trim = conversion == 'g' || conversion == 'G';
+    int scientific = conversion == 'e' || conversion == 'E';
+    if ((magnitude & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL) {
         const char *word = (magnitude & 0xfffffffffffffULL) != 0 ?
             (upper ? "NAN" : "nan") : (upper ? "INF" : "inf");
         strcpy(result, word);
         return 3;
     }
     if (precision < 0) precision = 6;
-    if (conversion == 'g' || conversion == 'G') {
+    wcrt_decimal_expand(&decimal, magnitude);
+    if (trim) {
         if (precision == 0) precision = 1;
-        if (magnitude != 0) {
-            (void)wcrt_decimal_normalize(value, &exponent);
-        }
-        trim = 1;
-        if (exponent < -4 || exponent >= precision) {
-            position = wcrt_decimal_scientific(result, value,
-                precision - 1, alternate, upper, trim);
-        } else {
-            position = wcrt_decimal_fixed(result, value,
-                precision - exponent - 1, alternate, trim);
-        }
-    } else if (conversion == 'e' || conversion == 'E') {
-        position = wcrt_decimal_scientific(result, value, precision,
-            alternate, upper, 0);
+        wcrt_decimal_round(&decimal, precision);
+        scientific = decimal.exponent < -4 || decimal.exponent >= precision;
+        precision -= scientific ? 1 : decimal.exponent + 1;
     } else {
-        position = wcrt_decimal_fixed(result, value, precision, alternate, 0);
+        wcrt_decimal_round(&decimal, precision + (scientific ? 0 : decimal.exponent) + 1);
     }
-    return position;
+    return wcrt_decimal_write(result, &decimal, precision, alternate, upper, trim, scientific);
 }
 
 /** @brief Formats exact hexadecimal floating output. */
@@ -679,7 +668,7 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
                     alternate, upper);
             } else {
                 value_length += wcrt_decimal_float(
-                    allocated + value_length, number, precision,
+                    allocated + value_length, magnitude, precision,
                     alternate, upper, conversion);
             }
             wcrt_field(output, allocated, value_length, width, left, zero);

@@ -8,6 +8,7 @@
 | REQ-0105 | [TC-0105](../../docs/tc-0105-gcc-cpp-runtime-probe.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --wcrt-build` | x64 GNU startup, native TLS, exception unwinding, RTTI, C library calls and static destruction |
 | REQ-0108 | [TC-0108](../../docs/tc-0108-gcc-cpp-thread-probe.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --winpthreads-source` | x64 GNU threads with source-built Winpthreads, mutex and condition variable, TLS, join and pthread exit |
 | REQ-0110 | [TC-0110](../../docs/tc-0110-gcc-cpp-file-streams.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --libstdcxx-source` | x64 GNU C++ regex, console and binary file streams with a supplementary Unicode path |
+| REQ-0113 | [TC-0113](../../docs/tc-0113-gcc-wfc-frontend.tex) | `standard-library-runtime.cpp`, `../../tools/test-gcc-stdlib-headers.py --wfc-source` | Actual WFC lexer and parser use the calendar and exact decimal formatter in WCRT |
 
 `standard-library-probe.cpp` compiles through
 `../../tools/test-gcc-stdlib-headers.py`, using explicitly ordered C++ wrapper,

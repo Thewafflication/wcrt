@@ -100,12 +100,14 @@ static int wcrt_test_integer_modifiers(void)
     return 0;
 }
 
-/** @brief Verifies hexadecimal, special, and wide-character output. */
+/** @brief Verifies floating-point and wide-character output. */
 static int wcrt_test_floating_and_characters(void)
 {
     union wcrt_double_bits infinity;
     union wcrt_double_bits nan_value;
     union wcrt_double_bits negative_zero;
+    union wcrt_double_bits largest;
+    union wcrt_double_bits subnormal;
     wchar_t wide[] = { (wchar_t)'O', (wchar_t)'K', 0 };
     char output[256];
     int result;
@@ -154,6 +156,18 @@ static int wcrt_test_floating_and_characters(void)
     if (result != 4 || strcmp(output, "A OK") != 0) {
         return 7;
     }
+    result = snprintf(output, sizeof(output), "%.17g %.2g %.2g",
+        45365.0, 99.999, 0.000099999);
+    if (result != 18 || strcmp(output, "45365 1e+02 0.0001") != 0) return 8;
+    result = snprintf(output, sizeof(output), "%.0f %.1f %.1f %.2e",
+        0.5, 0.05, 0.04999999999999999, 9.999);
+    if (result != 18 || strcmp(output, "0 0.1 0.0 1.00e+01") != 0) return 9;
+    largest.bits = 0x7fefffffffffffffULL;
+    subnormal.bits = 1;
+    result = snprintf(output, sizeof(output), "%.17g %.17g",
+        largest.value, subnormal.value);
+    if (result != 47 || strcmp(output,
+        "1.7976931348623157e+308 4.9406564584124654e-324") != 0) return 10;
     return 0;
 }
 

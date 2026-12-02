@@ -27,6 +27,10 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef WCRT_WFC_FRONTEND
+#include "compiler/lexer.hpp"
+#include "compiler/parser.hpp"
+#endif
 
 extern "C" void __main();
 extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned long);
@@ -116,6 +120,22 @@ struct unwind_guard {
     ~unwind_guard() { value = 42; }
 };
 
+#ifdef WCRT_WFC_FRONTEND
+static int check_wfc_frontend()
+{
+    using wfc::compiler::TokenKind;
+    const auto dated = wfc::compiler::tokenize("#3/14/2024#");
+    if (!dated.error.empty() || dated.tokens.empty() || dated.tokens[0].kind != TokenKind::date ||
+        dated.tokens[0].text != "45365") return 25;
+
+    const auto module = wfc::compiler::parse_module(
+        "Public Sub Main()\n    Dim d As Date\n    d = #3/14#\nEnd Sub\n");
+    if (!module.error.empty() || module.module.procedures.size() != 1) return 26;
+    if (fputs("WFC lexer and parser probe passed\n", stdout) < 0) return 27;
+    return 0;
+}
+#endif
+
 static int consume()
 {
     if (phase != 1 || tls_value != 17) return 1;
@@ -159,6 +179,10 @@ static int consume()
 #ifdef WCRT_GNU_FILE_STREAMS
     const int file_status = check_file_streams();
     if (file_status) return file_status;
+#endif
+#ifdef WCRT_WFC_FRONTEND
+    const int frontend_status = check_wfc_frontend();
+    if (frontend_status) return frontend_status;
 #endif
     phase = 2;
     return 0;
