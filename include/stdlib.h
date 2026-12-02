@@ -93,7 +93,8 @@ void exit(int status);
 void __cdecl _exit(int status);
 char *getenv(const char *name);
 /** @brief Rotates a 32-bit value to the left. */
-unsigned int __cdecl _rotl(unsigned int value, int count);
+/* GCC's Windows intrinsics can define _rotl as a function-like macro. */
+unsigned int __cdecl (_rotl)(unsigned int value, int count);
 /** @brief Copies a process environment value into storage owned by the caller. */
 errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name);
 /** @brief Returns the address of the CRT's narrow environment vector. */
