@@ -408,6 +408,10 @@ zero capacity when rejecting an invalid split output.
 module exit table imports. Native x86 and x64 tests exercise two independent
 tables, calls that register another callback during execution, and 128
 registrations from four threads. ARM64 passed the compile and link checks.
+[REQ-0124](req-0124-ms-math-classification.md) covers five floating-point
+classification and sign imports. The functions reproduce the installed
+UCRT's class codes. Native x86 and x64 source, static and DLL tests pass,
+including signaling NaNs and signed zero. ARM64 passed compile and link.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

@@ -1,0 +1,21 @@
+% TC-0124 MSVC floating-point classification imports.
+\def\TCID{TC-0124}
+\def\TCTitle{WFC Microsoft floating-point classification ABI}
+\def\TCPurpose{Verify the classification and sign interfaces in REQ-0124.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0124}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/math-classification.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 or x64 Windows process.}
+\def\TCAssumptions{The target uses IEEE binary32 and binary64.}
+\def\TCInputData{Both signs of zero, subnormal and normal endpoints,
+infinities, and quiet and signaling NaN bit patterns.}
+\def\TCInitialState{The caller sets an errno sentinel.}
+\def\TCProcedure{Classify each bit pattern by value and by pointer,
+check the sign and verify the caller's stored bytes.}
+\def\TCExpectedResult{The helpers return the Microsoft classification codes,
+the expected sign, and preserve the pointed-to bytes and errno.}
+\def\TCPostConditions{The caller exits with status zero.}
+\TCTemplate

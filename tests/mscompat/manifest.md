@@ -41,6 +41,7 @@
 | REQ-0076 | [TC-0076](../../docs/tc-0076-ms-path-components.tex) | `presence/path-components.c`, `path-components.c` | Path constants, construction, splitting, optional components, boundaries and errors; genuine VC6 qualification Unknown |
 | REQ-0121 | [TC-0121](../../docs/tc-0121-ms-wide-path-components.tex) | `wide-path-components.c` | Bounded UTF-16 components, optional outputs, and capacities |
 | REQ-0123 | [TC-0123](../../docs/tc-0123-ms-module-startup.tex) | `module-startup.c` | Source, static and DLL tests of initializer ranges and module exit tables |
+| REQ-0124 | [TC-0124](../../docs/tc-0124-ms-math-classification.tex) | `math-classification.c` | Microsoft class codes, signed zero and NaNs, and caller bit patterns |
 | REQ-0020 | [TC-0020](../../docs/tc-0020-ms-stdio-bounded-format.tex) | `presence/stdio.c`, `stdio.c` | Legacy bounds, termination, null-buffer queries, and return values |
 | REQ-0043 | [TC-0043](../../docs/tc-0043-ms-io-header.tex) | `presence/io.c` | Header presence, repeatability, isolation, and controlled surface |
 | REQ-0044 | [TC-0044](../../docs/tc-0044-ms-fileno.tex) | `presence/fileno.c`, `fileno.c`, POSIX presence/absence fixtures | Declarations, descriptor and native-handle mapping, stream-state preservation, errors, isolation, and logger compatibility |

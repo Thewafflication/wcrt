@@ -73,6 +73,13 @@ double fabs(double value);
 double floor(double value);
 double fmod(double numerator, double denominator);
 
+/** @brief Microsoft floating-point classification and sign helpers. */
+short __cdecl _dclass(double value);
+short __cdecl _fdclass(float value);
+short __cdecl _dtest(double *value);
+short __cdecl _fdtest(float *value);
+int __cdecl _dsign(double value);
+
 #if !defined(WCRT_C89) && \
     ((defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || \
      (defined(__cplusplus) && __cplusplus >= 201103L))

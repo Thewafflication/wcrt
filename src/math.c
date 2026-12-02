@@ -10,6 +10,7 @@
 #include <float.h>
 #include <limits.h>
 #include <math.h>
+#include <stddef.h>
 
 #define WCRT_PI 3.14159265358979323846
 #define WCRT_HALF_PI 1.57079632679489661923
@@ -60,32 +61,83 @@ static float wcrt_quiet_nanf(void)
     return shape.value;
 }
 
-int __wcrt_fpclassify(double value)
+static int wcrt_classify_double_bits(unsigned long long bits)
 {
-    union wcrt_double_shape shape;
-    unsigned long long exponent;
-    unsigned long long fraction;
-
-    shape.value = value;
-    exponent = (shape.bits >> 52) & 0x7ffULL;
-    fraction = shape.bits & 0x000fffffffffffffULL;
+    unsigned long long exponent = (bits >> 52) & 0x7ffULL;
+    unsigned long long fraction = bits & 0x000fffffffffffffULL;
     if (exponent == 0x7ffULL) return fraction ? FP_NAN : FP_INFINITE;
     if (exponent == 0ULL) return fraction ? FP_SUBNORMAL : FP_ZERO;
     return FP_NORMAL;
 }
 
-int __wcrt_fpclassifyf(float value)
+static int wcrt_classify_float_bits(unsigned int bits)
 {
-    union wcrt_float_shape shape;
-    unsigned int exponent;
-    unsigned int fraction;
-
-    shape.value = value;
-    exponent = (shape.bits >> 23) & 0xffU;
-    fraction = shape.bits & 0x007fffffU;
+    unsigned int exponent = (bits >> 23) & 0xffU;
+    unsigned int fraction = bits & 0x007fffffU;
     if (exponent == 0xffU) return fraction ? FP_NAN : FP_INFINITE;
     if (exponent == 0U) return fraction ? FP_SUBNORMAL : FP_ZERO;
     return FP_NORMAL;
+}
+
+int __wcrt_fpclassify(double value)
+{
+    union wcrt_double_shape shape;
+    shape.value = value;
+    return wcrt_classify_double_bits(shape.bits);
+}
+
+int __wcrt_fpclassifyf(float value)
+{
+    union wcrt_float_shape shape;
+    shape.value = value;
+    return wcrt_classify_float_bits(shape.bits);
+}
+
+static short wcrt_microsoft_fp_class(int classification)
+{
+    switch (classification) {
+    case FP_NAN: return 2;
+    case FP_INFINITE: return 1;
+    case FP_SUBNORMAL: return -2;
+    case FP_NORMAL: return -1;
+    default: return 0;
+    }
+}
+
+short __cdecl _dclass(double value)
+{
+    return wcrt_microsoft_fp_class(__wcrt_fpclassify(value));
+}
+
+short __cdecl _fdclass(float value)
+{
+    return wcrt_microsoft_fp_class(__wcrt_fpclassifyf(value));
+}
+
+static void wcrt_copy_fp_representation(void *target, const void *source, size_t size)
+{
+    unsigned char *output = target;
+    const unsigned char *input = source;
+    while (size-- != 0) *output++ = *input++;
+}
+
+short __cdecl _dtest(double *value)
+{
+    unsigned long long bits;
+    wcrt_copy_fp_representation(&bits, value, sizeof(bits));
+    return wcrt_microsoft_fp_class(wcrt_classify_double_bits(bits));
+}
+
+short __cdecl _fdtest(float *value)
+{
+    unsigned int bits;
+    wcrt_copy_fp_representation(&bits, value, sizeof(bits));
+    return wcrt_microsoft_fp_class(wcrt_classify_float_bits(bits));
+}
+
+int __cdecl _dsign(double value)
+{
+    return __wcrt_signbit(value);
 }
 
 int __wcrt_signbit(double value)
