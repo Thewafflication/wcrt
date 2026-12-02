@@ -1,4 +1,4 @@
-"""Synthetic PE fixtures exercise imports without installed runtime DLLs."""
+"""Synthetic PE fixtures exercise imports, exports and recursive resolution."""
 
 import importlib.util
 from pathlib import Path
@@ -53,6 +53,21 @@ def image(width=8, delay=False, va=False):
     put(0x400, 0x1300 + bias, width)
     put(0x400 + width, (1 << (width * 8 - 1)) | 42, width)
     data[0x502:0x50A] = b"?cpp@@Y\0"
+    return data
+
+
+def exported_image(base, forwarder=None, width=8, imports=False):
+    data = image(width)
+    directory = 0x98 + (96 if width == 4 else 112)
+    if not imports:
+        data[directory + 8:directory + 16] = bytes(8)
+    struct.pack_into("<II", data, directory, 0x1380, 0x180)
+    struct.pack_into("<6I", data, 0x590, base, 2, 1, 0x13B0, 0x13C0, 0x13C4)
+    struct.pack_into("<II", data, 0x5B0, 0x1400 if forwarder else 0x1550, 0x1551)
+    struct.pack_into("<IH", data, 0x5C0, 0x1440, 0)
+    data[0x640:0x648] = b"?cpp@@Y\0"
+    if forwarder:
+        data[0x600:0x600 + len(forwarder)] = forwarder
     return data
 
 
@@ -128,6 +143,52 @@ class ImportInventoryTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr.decode())
             self.assertTrue((output / "imports.json").is_file())
             self.assertTrue((output / "imports.csv").is_file())
+
+    def test_resolve_named_and_ordinal_exports_and_recursive_imports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            consumer = root / "consumer.exe"
+            provider = root / "runtime.dll"
+            backend = root / "backend.dll"
+            consumer.write_bytes(image())
+            provider.write_bytes(exported_image(41, b"backend.#7\0", imports=True))
+            backend.write_bytes(exported_image(7))
+            graph = INVENTORY.dependency_graph([consumer], [provider, backend],
+                                               {"msvcp140.dll": "runtime.dll"})
+            self.assertEqual(len(graph["modules"]), 3)
+            self.assertEqual(len(graph["imports"]), 4)
+            self.assertTrue(all(row["status"] == "Resolved" for row in graph["imports"]))
+            chain = graph["imports"][1]["chain"]
+            self.assertEqual([(part["provider"], part["symbol"]) for part in chain],
+                             [("runtime.dll", "?cpp@@Y"), ("backend.dll", "#7")])
+            graph = INVENTORY.dependency_graph([consumer], [backend], {"msvcp140.dll": "runtime.dll"},
+                                               leaf_providers=[provider])
+            self.assertEqual(len(graph["imports"]), 2)
+            self.assertFalse(graph["modules"][1]["importsTraversed"])
+
+    def test_missing_architecture_export_and_forward_cycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            consumer = root / "consumer.exe"
+            provider = root / "msvcp140.dll"
+            consumer.write_bytes(image())
+            provider.write_bytes(exported_image(41, width=4))
+            graph = INVENTORY.dependency_graph([consumer], [provider], {})
+            self.assertEqual([row["status"] for row in graph["imports"]],
+                             ["MissingModule", "MissingModule"])
+            provider.write_bytes(exported_image(7, b"msvcp140.?cpp@@Y\0"))
+            graph = INVENTORY.dependency_graph([consumer], [provider], {})
+            self.assertEqual([row["status"] for row in graph["imports"]],
+                             ["MissingExport", "ForwarderCycle"])
+
+    def test_reject_export_forwarder_outside_string_boundary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.dll"
+            data = exported_image(41, b"backend.#7\0")
+            struct.pack_into("<I", data, 0x98 + 112 + 4, 0x82)
+            path.write_bytes(data)
+            with self.assertRaisesRegex(ValueError, "unterminated export forwarder"):
+                INVENTORY.PeImage(path).exports()
 
 
 if __name__ == "__main__":

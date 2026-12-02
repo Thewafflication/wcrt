@@ -390,8 +390,18 @@ The retained matrix groups rows by architecture, module, symbol, and kind and
 lists every inspected consumer; it omits absolute machine paths. A recorded
 source revision is supplied context, not a binary provenance assertion.
 
-Validation: seven synthetic-fixture tests pass, covering both PE widths, direct
-and delay imports, legacy delay addresses, ordinals, import-address-table
-fallback, absent imports, malformed/truncated inputs, provider classification,
-and CLI report generation with rejection of partial input sets.
-All six inspected x64 binaries independently match `dumpbin /imports`.
+The same inventory accepts repeatable `--provider` paths. It traces each
+provider's imports, looks up exact names and ordinals for the importing
+architecture, and follows forwarders. `--leaf-provider` resolves symbols and
+forwarders within supplied operating-system DLLs while leaving their internal
+dependencies to Windows. Repeatable `--module-alias NAME=DLL` options record
+explicit API-set host bindings. Analyze each configuration separately when its
+artifacts share module names. `dependency-graph.json` records the supplied
+image identities, import chains and any missing module, missing export,
+invalid forwarder or cycle. Resolution identifies providers by symbol, with
+behavior and ABI qualification tracked by the runtime gates.
+
+Ten synthetic-fixture tests cover direct and delay imports, both PE widths,
+legacy delay addresses, ordinals, import-table fallback, malformed images,
+provider classification, recursive export resolution, and CLI validation.
+The six binaries in the initial x64 inventory agree with `dumpbin /imports`.

@@ -1,10 +1,11 @@
 """Inventory direct and delay-loaded PE imports without loading the binaries.
 
-Use explicit input files, including distributed DLLs. This is an inventory,
-not an ABI compatibility or dependency-resolution claim.
+Use explicit input files, including distributed DLLs. Optional provider DLLs
+let the inventory trace dependencies and forwarded exports by symbol.
 """
 
 import argparse
+from collections import deque
 import csv
 import hashlib
 import json
@@ -74,14 +75,15 @@ class PeImage:
                 return raw_offset + delta
         raise ValueError(f"unmapped or unbacked RVA {rva:#x}")
 
-    def string(self, rva):
+    def string(self, rva, limit=None):
         result = bytearray()
-        while True:
+        while limit is None or rva < limit:
             byte = self.data[self.offset(rva)]
             if byte == 0:
                 return result.decode("ascii")
             result.append(byte)
             rva += 1
+        raise ValueError("unterminated export forwarder")
 
     def imports(self):
         result = []
@@ -132,6 +134,48 @@ class PeImage:
                 raise ValueError(f"unterminated {kind} import descriptors")
         return sorted(result, key=lambda row: (row["module"], row["symbol"], row["kind"]))
 
+    def exports(self):
+        if not self.directories or self.directories[0] == (0, 0):
+            return {}
+        rva, size = self.directories[0]
+        if not rva or size < 40:
+            raise ValueError("invalid export directory")
+        directory = self.offset(rva, 40)
+        base, count, names, addresses, name_table, ordinal_table = struct.unpack(
+            "<6I", self.read(directory + 16, 24))
+        if count == 0:
+            if names:
+                raise ValueError("named exports without an address table")
+            return {}
+        if not addresses or (names and (not name_table or not ordinal_table)):
+            raise ValueError("missing export tables")
+        address_offset = self.offset(addresses, 4 * count)
+        entries = {}
+        for index in range(count):
+            address = self.uint(address_offset + 4 * index, 4)
+            if not address:
+                continue
+            forwarder = None
+            if rva <= address < rva + size:
+                forwarder = self.string(address, limit=rva + size)
+                if not forwarder:
+                    raise ValueError("empty export forwarder")
+            entries[f"#{base + index}"] = forwarder
+        if names:
+            name_offset = self.offset(name_table, 4 * names)
+            ordinal_offset = self.offset(ordinal_table, 2 * names)
+            for index in range(names):
+                name_rva = self.uint(name_offset + 4 * index, 4)
+                ordinal = self.uint(ordinal_offset + 2 * index, 2)
+                entry = f"#{base + ordinal}"
+                if not name_rva or ordinal >= count or entry not in entries:
+                    raise ValueError("invalid named export")
+                name = self.string(name_rva)
+                if not name or name in entries:
+                    raise ValueError("invalid named export")
+                entries[name] = entries[entry]
+        return entries
+
 
 def provider(module):
     if module.startswith(("msvcp", "vcruntime", "libstdc++", "libgcc", "libwinpthread")):
@@ -167,16 +211,93 @@ def inventory(paths, source_revision):
             "binaries": binaries, "matrix": matrix}
 
 
+def dependency_graph(roots, providers, aliases, leaf_providers=()):
+    images = {}
+    imports = []
+    exports = {}
+    scanned = set()
+    root_images = [PeImage(path) for path in roots]
+    leaves = {Path(path).resolve() for path in leaf_providers}
+    for image in [*root_images, *(PeImage(path) for path in [*providers, *leaf_providers])]:
+        key = (image.architecture, image.path.name.lower())
+        if key in images:
+            raise ValueError(f"duplicate {key[0]} module {key[1]}")
+        images[key] = image
+    queue = deque(root_images)
+
+    def resolve(architecture, module, symbol):
+        visited = set()
+        chain = []
+        while (module, symbol) not in visited:
+            visited.add((module, symbol))
+            filename = aliases.get(module, module)
+            key = (architecture, filename)
+            chain.append({"module": module, "provider": filename, "symbol": symbol})
+            if key not in images:
+                return "MissingModule", chain
+            if key not in exports:
+                image = images[key]
+                exports[key] = image.exports()
+                queue.append(image)
+            if symbol not in exports[key]:
+                return "MissingExport", chain
+            forwarder = exports[key][symbol]
+            if forwarder is None:
+                return "Resolved", chain
+            module, separator, symbol = forwarder.rpartition(".")
+            if not separator or not module or not symbol or any(char in module for char in "/\\:"):
+                return "InvalidForwarder", chain
+            module = module.lower()
+            if not module.endswith((".dll", ".exe", ".ocx")):
+                module += ".dll"
+        return "ForwarderCycle", chain
+
+    modules = []
+    while queue:
+        image = queue.popleft()
+        key = (image.architecture, image.path.name.lower())
+        if key in scanned:
+            continue
+        scanned.add(key)
+        path = image.path.resolve()
+        modules.append({"path": str(path), "architecture": image.architecture,
+                        "sha256": hashlib.sha256(image.data).hexdigest(), "importsTraversed": path not in leaves})
+        if path in leaves:
+            continue
+        for row in image.imports():
+            status, chain = resolve(image.architecture, row["module"], row["symbol"])
+            imports.append({"binary": key[1], "architecture": image.architecture,
+                            **row, "status": status, "chain": chain})
+    return {"scope": "recursive resolution through supplied modules and aliases",
+            "aliases": aliases, "modules": modules, "imports": imports}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binaries", nargs="+", type=Path)
     parser.add_argument("--source-revision", required=True,
                         help="source checkout revision; does not prove binary provenance")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--provider", action="append", default=[], type=Path,
+                        help="explicit provider image to trace (repeatable)")
+    parser.add_argument("--leaf-provider", action="append", default=[], type=Path,
+                        help="resolve symbols in this image without traversing its own imports")
+    parser.add_argument("--module-alias", action="append", default=[], metavar="NAME=DLL",
+                        help="map an import module or API-set name to a supplied provider")
     args = parser.parse_args()
+    aliases = {}
+    for pair in args.module_alias:
+        name, separator, filename = pair.lower().partition("=")
+        if (not separator or not name or not filename or name in aliases or
+                any(char in name + filename for char in "/\\:=")):
+            parser.error(f"invalid module alias: {pair}")
+        aliases[name] = filename
     # Parse every input before writing, so a malformed image cannot produce a
     # partial inventory that looks complete.
     record = inventory(args.binaries, args.source_revision)
+    graph = None
+    if args.provider or args.leaf_provider or aliases:
+        graph = dependency_graph(args.binaries, args.provider, aliases, args.leaf_provider)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "imports.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     with (args.output / "imports.csv").open("w", newline="", encoding="utf-8") as stream:
@@ -184,6 +305,9 @@ def main():
                                 "symbol", "kind", "provider", "abi", "compatibility"])
         writer.writeheader()
         writer.writerows(record["matrix"])
+    if graph is not None:
+        (args.output / "dependency-graph.json").write_text(
+            json.dumps(graph, indent=2) + "\n", encoding="utf-8")
     print(f"Inventoried {len(record['binaries'])} binaries and {len(record['matrix'])} imports.")
 
 
