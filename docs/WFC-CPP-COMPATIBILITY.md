@@ -400,6 +400,11 @@ that points to the Debug PDB. Rebuilt x86, x64, and ARM64 WCRT Debug DLLs
 passed `dumpbin` import parsing, CodeView identity, and PE checksum checks.
 The x86 Debug DLL passed the Windows 2000 import gate.
 
+The [x86 Debug](evidence/wfc-cpp/wfc-shared-x86-debug.json) and
+[x64 Debug](evidence/wfc-cpp/wfc-shared-x64-debug.json) runs passed the same
+CLI selection and native package checks with Debug WCRT. Every import and
+resolved provider matched the Release matrix for its architecture.
+
 Pass the TC-0120 output to `tools/test-gcc-wfc-cli.py --control-directory`
 when building the CLI. Reuse the same directory with `--runtime-dll` and
 pass the resulting CLI to `--package-with` to test bundling. To reproduce
@@ -466,10 +471,10 @@ including signaling NaNs and signed zero. ARM64 passed compile and link.
   is now checked by the wide C++ header contract. Other extended headers and the
   C++ runtime still need qualification under the same contract before adoption;
   passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
-- The x86 and x64 Release GNU builds cover both the static and shared
-  control configurations. Debug shared-distribution and native ARM64
-  coverage remain open, along with broader component behavior and the
-  existing MSVC C++ binary ABI.
+- The x86 and x64 GNU builds cover both the static and shared control
+  configurations with Debug and Release WCRT. Native ARM64 coverage,
+  broader component behavior, and the existing MSVC C++ binary ABI remain
+  open.
 - The file/regex link assessment identified the native wide filesystem family
   and MinGW numeric/stdio helpers. WCRT supplies the errno getter and setter,
   locale width, 64-bit stream and descriptor positioning, and bounded string lengths.

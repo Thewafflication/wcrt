@@ -1,0 +1,291 @@
+{
+  "architecture": "x86",
+  "wcrtConfiguration": "Debug",
+  "status": "RuntimePass",
+  "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+  "wfcSubmodules": [
+    " ff350b165c8c8526e00d514326003ece1c1db413 lib/wfc-adodb (0.4.0)",
+    " e121a1cad0a2e7829f3c1b435dce8509b3206b44 lib/wfc-brun71 (remotes/origin/HEAD)",
+    " a340ab529724ed6b620e822841644da22a9c3e90 lib/wfc-comdlg32 (0.6.1-10-ga340ab5)",
+    " 645af3f9bdbb8f183329b4cbfd2db9c203fddc28 lib/wfc-mscomctl (0.6.1-14-g645af3f)",
+    " 0780ff7fbce07950457574fad6356a537faea2d1 lib/wfc-mscomctl2 (0.6.0-11-g0780ff7)",
+    " a2fdb56eddd41682321fb53f8fa4e68b48b0ac76 lib/wfc-mswinsck (0.6.1-11-ga2fdb56)",
+    " 8fa124b3b09c855300341cf2697998312a403427 lib/wfc-vbrun (0.7.0-14-g8fa124b)",
+    " 3631a08cd4dec35caf4db2c4aace9dc8369d8c17 tests/vb6games (remotes/origin/HEAD)",
+    " 27b42dea18d27092df26cd0baed2c8c6f6939da4 wcrt (1.1.1)",
+    " f009399dd1406219571ac978bfee85e85bbdfeac wsp (1.4.0)"
+  ],
+  "compiler": "i686-w64-mingw32-g++ (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "expectedControlProviders": [
+    "comdlg32.ocx",
+    "mscomct2.ocx",
+    "mscomctl.ocx",
+    "mswinsck.ocx"
+  ],
+  "firstNativeBuild": {
+    "wcrtSha256": "c65bdacaefe35e012c82596d0ccce5ef7d51f36cf88b40593303016c02f7ca84",
+    "cliSha256": "3133d44a4456cd0bc93106ca7340c51149c286a292ed8b67492ceb369327bbf1",
+    "runtimeSha256": "b50de661a98736f708af5686aeeeab2887975e5cab7811c4b1a5e7c1387fdfb0",
+    "launcherSha256": "04f186dd213cfb77797c3d86986b2a2eeff3d4fa8088ae73c4c02604dffded45",
+    "packagedExecutableSha256": "437ef0103ca6154b7dc16059fd908aafe59ad1f6fec5bb52afc7c02499c63671",
+    "componentProbes": {
+      "mscomctl.ocx": {
+        "sha256": "c0a2055cc2fd8eaef888ed1820892d36abc8ec87ccc1c161f966f3057c8bb751",
+        "namedExports": 5,
+        "stdout": "WFC COM component loader probe passed"
+      },
+      "mscomct2.ocx": {
+        "sha256": "b715034c4fcd1bd9b022b60761144d5e3231dc465151edfe1c8405770b4a83ee",
+        "namedExports": 5,
+        "stdout": "WFC COM component loader probe passed"
+      },
+      "comdlg32.ocx": {
+        "sha256": "7b2f10bdb8691dfd87cf2989ebca0fbdcd07c88742dbff275b35a779ac616a3f",
+        "namedExports": 5,
+        "stdout": "WFC COM component loader probe passed"
+      },
+      "mswinsck.ocx": {
+        "sha256": "1a14e1628175ca916289beb32610622da9d8dbcad7dbd36837f0586c82031402",
+        "namedExports": 5,
+        "stdout": "WFC COM component loader probe passed"
+      },
+      "msado15.dll": {
+        "sha256": "c505ec475b89bcf686ac5d63f22c940385e5fa59b4a2f5d9c62c8d9a6e6bac0c",
+        "namedExports": 4,
+        "stdout": "WFC COM component loader probe passed"
+      },
+      "msvbvm60.dll": {
+        "sha256": "846a760a47178bc40d8bf3d5e536c7f2f597e0dcfc3fc798aaa338e403195569",
+        "namedExports": 635,
+        "stdout": "WFC VB runtime BSTR probe passed"
+      }
+    }
+  },
+  "repairedDebugWcrt": {
+    "ctest": {
+      "passed": 149,
+      "selection": "^TC-MP000[12]-.*cli$",
+      "logSha256": "ace62e289fab8a1371ac7204074b292d304bf85188f9bc6ae47db81439aca30d"
+    },
+    "bundle": {
+      "sha256": "45093869f056e8297b7fd3d9878fad797fa5f619f75138555d1369abb7169117",
+      "commands": [
+        {
+          "arguments": [
+            "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-repaired-debug-package\\distribution\\wfc.exe",
+            "build",
+            "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-repaired-debug-package\\project\\sample.bas",
+            "-o",
+            "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-repaired-debug-package\\package\\packaged.exe",
+            "--target",
+            "host",
+            "--native",
+            "--link",
+            "dynamic",
+            "--bundle"
+          ],
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-repaired-debug-package\\package\\packaged.exe"
+          ],
+          "exitCode": 0,
+          "stdout": "42\n",
+          "stderr": ""
+        }
+      ],
+      "bundledModules": {
+        "wfcrt.dll": "b50de661a98736f708af5686aeeeab2887975e5cab7811c4b1a5e7c1387fdfb0",
+        "comdlg32.ocx": "7b2f10bdb8691dfd87cf2989ebca0fbdcd07c88742dbff275b35a779ac616a3f",
+        "mscomct2.ocx": "b715034c4fcd1bd9b022b60761144d5e3231dc465151edfe1c8405770b4a83ee",
+        "mscomctl.ocx": "c0a2055cc2fd8eaef888ed1820892d36abc8ec87ccc1c161f966f3057c8bb751",
+        "mswinsck.ocx": "1a14e1628175ca916289beb32610622da9d8dbcad7dbd36837f0586c82031402"
+      }
+    },
+    "peClosure": {
+      "scope": "recursive resolution through supplied modules and aliases",
+      "aliases": {
+        "api-ms-win-core-processthreads-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-com-l1-1-0.dll": "combase.dll",
+        "api-ms-win-core-libraryloader-l1-1-0.dll": "kernelbase.dll",
+        "api-ms-win-core-com-private-l1-1-1.dll": "combase.dll"
+      },
+      "modules": [
+        {
+          "path": "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-cli\\wfc.exe",
+          "architecture": "x86",
+          "sha256": "3133d44a4456cd0bc93106ca7340c51149c286a292ed8b67492ceb369327bbf1",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-runtime\\wfcl.exe",
+          "architecture": "x86",
+          "sha256": "04f186dd213cfb77797c3d86986b2a2eeff3d4fa8088ae73c4c02604dffded45",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\gcc-wfc-shared-debug\\x86-runtime\\wfcrt.dll",
+          "architecture": "x86",
+          "sha256": "b50de661a98736f708af5686aeeeab2887975e5cab7811c4b1a5e7c1387fdfb0",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\wcrt-wfc-pe-debug-repaired\\x86\\Debug\\wcrt.dll",
+          "architecture": "x86",
+          "sha256": "24d75dcb39ac851b7c94656144c4d951746ea61f4cb15a08f36d786bfb3257ff",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\debug-gcc-wfc-components\\x86-debug\\mscomctl.ocx",
+          "architecture": "x86",
+          "sha256": "c0a2055cc2fd8eaef888ed1820892d36abc8ec87ccc1c161f966f3057c8bb751",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\debug-gcc-wfc-components\\x86-debug\\mscomct2.ocx",
+          "architecture": "x86",
+          "sha256": "b715034c4fcd1bd9b022b60761144d5e3231dc465151edfe1c8405770b4a83ee",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\debug-gcc-wfc-components\\x86-debug\\comdlg32.ocx",
+          "architecture": "x86",
+          "sha256": "7b2f10bdb8691dfd87cf2989ebca0fbdcd07c88742dbff275b35a779ac616a3f",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\debug-gcc-wfc-components\\x86-debug\\mswinsck.ocx",
+          "architecture": "x86",
+          "sha256": "1a14e1628175ca916289beb32610622da9d8dbcad7dbd36837f0586c82031402",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\debug-gcc-wfc-components\\x86-debug\\msado15.dll",
+          "architecture": "x86",
+          "sha256": "c505ec475b89bcf686ac5d63f22c940385e5fa59b4a2f5d9c62c8d9a6e6bac0c",
+          "importsTraversed": true
+        },
+        {
+          "path": "<WCRT>\\output\\debug-gcc-wfc-components\\x86-debug\\msvbvm60.dll",
+          "architecture": "x86",
+          "sha256": "846a760a47178bc40d8bf3d5e536c7f2f597e0dcfc3fc798aaa338e403195569",
+          "importsTraversed": true
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\advapi32.dll",
+          "architecture": "x86",
+          "sha256": "51b8238086f003a52c93e61b49779639717312f5851c9ac72dbe556620127850",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\comctl32.dll",
+          "architecture": "x86",
+          "sha256": "edcc46516586b3a11ba583d0a1e288a081d48db00361c28dfbcb5177e5ba7b9c",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\comdlg32.dll",
+          "architecture": "x86",
+          "sha256": "05ccde0c82215917eee02b4c162ea4184ee99fae105251604d355d638b2d9bf8",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\dbghelp.dll",
+          "architecture": "x86",
+          "sha256": "3a3caa3271eddeb34b49d63afba89f115e89c3d0e8c0d1f1b0b1167c07a0dcbf",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\gdi32.dll",
+          "architecture": "x86",
+          "sha256": "7c3cb17bc41a00e5167a82aef67d0da4a09e73e6deba9addcdc8b20a90b5186c",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\kernel32.dll",
+          "architecture": "x86",
+          "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\ntdll.dll",
+          "architecture": "x86",
+          "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\KernelBase.dll",
+          "architecture": "x86",
+          "sha256": "06a189243165da33d22b67f0a1b22e48bb65b969848af145db3cbbf9c088240c",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\odbc32.dll",
+          "architecture": "x86",
+          "sha256": "8810a9bff635ccacc032b3306c69ce928d884b16f72fe98343ad9b600a4d0e8f",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\ole32.dll",
+          "architecture": "x86",
+          "sha256": "aa8dca5b2c39290c48ce98a12b200c1b214949a875960afbc0a82490c6a5fcde",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\combase.dll",
+          "architecture": "x86",
+          "sha256": "089490003daa84ea3949a6b10f6f219209bb58f3bd2395276f50d4cc664d9892",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\oleaut32.dll",
+          "architecture": "x86",
+          "sha256": "9491e87fd755280d5bf6236fd1fb1e180bdd7b859052ef94dd72606c47373fa8",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\user32.dll",
+          "architecture": "x86",
+          "sha256": "009912a61639dcaf593dcc99f97796df84adc5fb877461fa7d643d6afc9a0fb0",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\uxtheme.dll",
+          "architecture": "x86",
+          "sha256": "59f7187dd6a1086835ab57dab03b6a80979cd19bb73d23aabe322a2e598d0455",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\version.dll",
+          "architecture": "x86",
+          "sha256": "4f66b88731e84be8e1545eefc589a79e701cca426ce916e4ac9322e60ea9680b",
+          "importsTraversed": false
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64\\ws2_32.dll",
+          "architecture": "x86",
+          "sha256": "fe83b7f35e77321c6a093cac2b7e0ffbd44d87af063e496c373efb5a5f58aa68",
+          "importsTraversed": false
+        }
+      ],
+      "dumpbinAgreement": 10,
+      "matchesReleaseMatrix": true,
+      "resolvedImports": 2352,
+      "perBinaryImportCounts": {
+        "comdlg32.ocx": 129,
+        "msado15.dll": 221,
+        "mscomct2.ocx": 133,
+        "mscomctl.ocx": 136,
+        "msvbvm60.dll": 342,
+        "mswinsck.ocx": 129,
+        "wcrt.dll": 96,
+        "wfc.exe": 512,
+        "wfcl.exe": 145,
+        "wfcrt.dll": 509
+      }
+    }
+  }
+}

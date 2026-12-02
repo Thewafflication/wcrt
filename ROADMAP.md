@@ -26,8 +26,10 @@ require completion of MS0--MS6 or advance the ISO C11 milestone.
 The [WFC compatibility work plan](docs/WFC-CPP-COMPATIBILITY.md) records the
 initial binary import matrix, toolchain findings, and implementation order.
 The controlled inventory spans x86, x64, and ARM64 Debug and Release builds.
-The x86 and x64 GCC WFC command-line executables build and run with WCRT. The full
-distribution and compatibility gates remain open.
+The nine GNU WFC distribution binaries and WCRT passed the x86 and x64
+Debug and Release import audits. The CLI, launcher, components, and native
+dynamic packages ran with both WCRT configurations. ARM64 native execution
+and compatibility with existing MSVC C++ binaries remain open.
 
 - [ ] Inventory every import required by WFC and its C++ library dependencies,
       recording the required symbols, target architectures, calling conventions,
@@ -38,7 +40,7 @@ distribution and compatibility gates remain open.
 - [x] Assess TinyCC's suitability for the required compilation and ABI contracts.
       If TinyCC is insufficient, prefer GCC/G++ for the C/C++ toolchain; document
       compiler/runtime interoperability and any remaining ABI gaps.
-- [ ] Keep this work on the dedicated `codex/wfc-cpp-library-compatibility`
+- [x] Keep this work on the dedicated `codex/wfc-cpp-library-compatibility`
       branch, including any required C++ compiler and build integration.
 - [ ] Verify complete import resolution and build, link, and run representative
       WFC consumers against WCRT, with regression coverage and the applicable
