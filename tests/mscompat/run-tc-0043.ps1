@@ -29,7 +29,7 @@ $presence = & $TinyCc @common -c `
 if ($LASTEXITCODE -ne 0) {
     throw "TC-0043 presence build failed:`n$($presence | Out-String)"
 }
-$controlled = @('_unlink', '_access', '_get_osfhandle', '_close', '_sopen',
+$controlled = @('_unlink', '_access', '_get_osfhandle', '_close', '_sopen', '_wopen',
     '_read', '_write', '_lseek', '_tell', '_commit', '_isatty', '_setmode',
     '_fdopen', '_dup', '_dup2', '_pipe', '_lseeki64', '_telli64',
     '_filelength', '_filelengthi64', '_eof', '_open_osfhandle', '_chsize',
