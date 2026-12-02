@@ -172,6 +172,7 @@ conforms to POSIX.1-2017.
 | [REQ-0110](req-0110-gcc-cpp-file-streams.md) | [TC-0110](tc-0110-gcc-cpp-file-streams.tex) | `<fstream>`, `<filesystem>`, `<regex>` | Bounded x64 GNU C++ file streams | Regex, console and binary stream round trip with a supplementary Unicode filename |
 | [REQ-0113](req-0113-gcc-wfc-frontend.md) | [TC-0113](tc-0113-gcc-wfc-frontend.tex) | WFC lexer and parser | Bounded x64 GCC WFC consumer | Exact date tokenization and parsing using WCRT calendar and formatting exports |
 | [REQ-0116](req-0116-gcc-wfc-cli.md) | [TC-0116](tc-0116-gcc-wfc-cli.tex) | WFC command-line target | x86 and x64 GCC WFC executables | Import audit, startup, BASIC arithmetic, dates, environment and interpreted and native execution |
+| [REQ-0117](req-0117-gcc-wfc-runtime-dll.md) | [TC-0117](tc-0117-gcc-wfc-runtime-dll.tex) | WFC runtime DLL target | GCC WFC DLL | Exact runtime exports, module-owned callbacks, explicit unloading and BASIC execution |
 
 ## Shared acceptance gates
 

@@ -335,6 +335,24 @@ The `--wfc-source` runtime probe also passes with x86 [Debug](evidence/wfc-cpp/w
 and [Release](evidence/wfc-cpp/wfc-frontend-x86-release.json) WCRT. It exercises
 the source-built Winpthreads archive, Unicode streams, and the WFC parser.
 
+## Verified GNU WFC runtime DLL
+
+[REQ-0117](req-0117-gcc-wfc-runtime-dll.md) builds and loads the actual
+`wfcrt.dll` with x86 and x64 Debug and Release WCRT. The DLL exposes
+`wfc_entry` at ordinal 1 and `wfc_runtime_version` at ordinal 2. The loader
+executes the version and BASIC workloads through these exports. A separate
+DLL proves constructor and exception behavior and runs its exit callback and
+destructor in the expected order on two explicit unloads. The test loader
+and lifecycle fixture import only WCRT and kernel32.
+
+Pass `--runtime-dll` to the WFC CLI runner to reproduce the tests. The DLL
+startup keeps GNU exit callbacks with their module. The WFC bridge installs
+the file-stream locale facets on first entry, after the DLL has loaded.
+Evidence is available for x86 [Debug](evidence/wfc-cpp/wfc-runtime-x86-debug.json)
+and [Release](evidence/wfc-cpp/wfc-runtime-x86-release.json) and x64
+[Debug](evidence/wfc-cpp/wfc-runtime-x64-debug.json) and
+[Release](evidence/wfc-cpp/wfc-runtime-x64-release.json).
+
 ## Remaining compiler integration gaps
 
 [Failed qualification records](evidence/wfc-cpp/qualification-gaps.json) retain
@@ -379,9 +397,9 @@ vector's encoding, simultaneous first reads and separation from live lookups.
   is now checked by the wide C++ header contract. Other extended headers and the
   C++ runtime still need qualification under the same contract before adoption;
   passing the direct wide consumer does not qualify prebuilt libstdc++ binaries.
-- The GCC CLI build uses the static component libraries. The separately
-  distributed GNU-built runtime and control DLLs still need startup, loader
-  lifecycle, concurrency and ABI qualification. Existing MSVC C++ binaries
+- The qualified GNU CLI and `wfcrt.dll` use the static component libraries.
+  The separately distributed control and VB runtime DLLs still need full
+  loader, concurrency and ABI qualification. Existing MSVC C++ binaries
   have a separate ABI backlog.
 - The file/regex link assessment identified the native wide filesystem family
   and MinGW numeric/stdio helpers. WCRT supplies the errno getter and setter,

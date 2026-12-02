@@ -1,0 +1,21 @@
+% TC-0117 WFC runtime DLL against WCRT.
+\def\TCID{TC-0117}
+\def\TCTitle{GCC WFC runtime DLL loading and execution with WCRT}
+\def\TCPurpose{Verify REQ-0117 shared runtime and DLL lifecycle.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0117}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tools/test-gcc-wfc-cli.py --runtime-dll}.}
+\def\TCTestTechnique{Controlled build, PE import/export audit and native execution.}
+\def\TCPreconditions{GCC 16.2, WFC source, CMake, Ninja, matching GNU support
+sources, and a packaged WCRT DLL.}
+\def\TCEnvironment{Native Windows with matching WCRT and executable architecture.}
+\def\TCAssumptions{Each explicit unload occurs after all calls have finished.}
+\def\TCInputData{A callback order fixture and the command-line BASIC workloads.}
+\def\TCInitialState{A fresh loader process in a private test directory.}
+\def\TCProcedure{Audit both DLLs and the loader, execute the runtime through
+its exports and load and unload the lifecycle fixture twice.}
+\def\TCExpectedResult{The DLL exports the WFC entry points, executes the BASIC
+cases, and the fixture runs its callbacks in the required order.}
+\def\TCPostConditions{The loader unloads each tested DLL successfully.}
+\TCTemplate

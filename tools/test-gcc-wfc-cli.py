@@ -1,4 +1,4 @@
-"""Build and exercise the WFC command-line target with GCC and WCRT."""
+"""Build and exercise the WFC command-line or runtime DLL target with GCC and WCRT."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -26,10 +26,10 @@ def load_tool(name):
     return module
 
 
-def cli_sources(entries, plan, run):
+def target_sources(entries, plan, target, run):
     commands = {Path(entry["output"]).relative_to(plan).as_posix(): entry for entry in entries}
     visited = set()
-    pending = ["wfc.exe"]
+    pending = [target]
     selected = []
     while pending:
         artifact = pending.pop()
@@ -46,21 +46,22 @@ def cli_sources(entries, plan, run):
             if dependency.startswith("||"):
                 continue
             dependency = dependency.lstrip("| ").replace("\\", "/")
-            if dependency in commands or dependency.endswith(".a"):
+            if dependency in commands or dependency.endswith((".a", ".dll")):
                 pending.append(dependency)
     if not any(Path(entry["file"]).name == "main.cpp" for entry in selected):
-        raise ValueError("the WFC CLI entry source is missing from the Ninja graph")
+        raise ValueError("the WFC entry source is missing from the Ninja graph")
     return sorted(selected, key=lambda entry: entry["output"])
 
 
-def build_cli(args, work, output, run, evidence, gnu):
+def build_wfc(args, work, output, run, evidence, gnu):
     gxx = args.gxx
     package = args.wcrt_build
     target = run([gxx, "-dumpmachine"]).stdout.strip()
     if target not in gnu.ARCHITECTURES:
         raise ValueError("the CLI assessment requires x86 or x64 Windows GCC")
     architecture = gnu.ARCHITECTURES[target]
-    evidence["scope"] = f"{architecture} GNU WFC CLI with WCRT"
+    component = "runtime DLL" if args.runtime_dll else "CLI"
+    evidence["scope"] = f"{architecture} GNU WFC {component} with WCRT"
     evidence["architecture"] = architecture
     builtins = Path(run([gxx, "-print-file-name=include"]).stdout.strip()).resolve(strict=True)
     cpp = builtins / "c++"
@@ -73,6 +74,7 @@ def build_cli(args, work, output, run, evidence, gnu):
     plan = work / "cmake"
     gcc = gnu.target_tool(gxx, target, "gcc")
     windres = gnu.target_tool(gxx, target, "windres")
+    objcopy = gnu.target_tool(gxx, target, "objcopy")
     run(["cmake", "-S", args.wfc_source, "-B", plan, "-G", "Ninja",
          "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
          "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF", f"-DCMAKE_CXX_COMPILER={gxx.as_posix()}",
@@ -80,7 +82,8 @@ def build_cli(args, work, output, run, evidence, gnu):
          "-DWFC_BUILD_TESTS=OFF", "-DWFC_OCX_SHARED=OFF"])
     database = plan / "compile_commands.json"
     database_bytes = database.read_text(encoding="utf-8")
-    sources = cli_sources(json.loads(database_bytes), plan, run)
+    target_name = "wfc_runtime" if args.runtime_dll else "wfc.exe"
+    sources = target_sources(json.loads(database_bytes), plan, target_name, run)
 
     support = work / "support"
     support.mkdir()
@@ -119,11 +122,19 @@ def build_cli(args, work, output, run, evidence, gnu):
                 flags.append("-fpermissive")
         else:
             flags.append("-std=gnu99")
-        if source == args.wfc_source / "src/main.cpp":
-            flags.append("-Dmain=wfc_application_main")
+        main = source == args.wfc_source / "src/main.cpp"
+        if main:
+            if args.runtime_dll:
+                flags += ["-Dwfc_entry=wfc_runtime_source_entry",
+                          "-Dwfc_runtime_version=wfc_runtime_source_version"]
+            else:
+                flags.append("-Dmain=wfc_application_main")
         command = base + " " + subprocess.list2cmdline(
             [str(arg) for arg in [*common, *flags, *c_headers, "-c", source, "-o", obj]])
         result = run(command, cwd=Path(entry["directory"]))
+        if main and args.runtime_dll:
+            # The bridge supplies the public exports instead of the original directives.
+            run([objcopy, "--remove-section=.drectve", obj])
         headers = set()
         for line in result.stderr.splitlines():
             if match := re.match(r"^\.+ (.+)$", line):
@@ -136,12 +147,16 @@ def build_cli(args, work, output, run, evidence, gnu):
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         compiled = list(pool.map(compile_source, sources))
     startup_c = ROOT / "src/platform/windows/startup_console.c"
-    startup_cpp = ROOT / "src/cpp/gnu-wfc-startup.cpp"
-    startup = work / "startup.o"
-    bridge = work / "wfc-startup.o"
-    run([gxx, "-x", "c", "-std=c99", *common, *c_headers, "-Dmain=wcrt_wfc_main",
-         "-c", startup_c, "-o", startup])
-    run([gxx, *common, *cpp_flags, *c_headers, "-c", startup_cpp, "-o", bridge])
+    cpp_root = ROOT / "src/cpp"
+    inputs = {gxx, windres, database, startup_c, cpp_root / "gnu-file-locale.h",
+              Path(__file__).resolve(), Path(gnu.__file__).resolve(), TOOLS / "inventory-wfc-imports.py"}
+
+    def support_object(source, flags):
+        inputs.add(source)
+        obj = work / (source.stem + ".o")
+        run([gxx, *common, *flags, *c_headers, "-c", source, "-o", obj])
+        return obj
+
     import_lib = work / "libwcrt.dll.a"
     dll = package / "wcrt.dll"
     definition = package / "wcrt.def"
@@ -149,24 +164,49 @@ def build_cli(args, work, output, run, evidence, gnu):
     archives = [Path(run([gxx, f"-print-file-name={name}"]).stdout.strip()).resolve(strict=True)
                 for name in ("libstdc++.a", "libsupc++.a", "libgcc.a", "libmingw32.a",
                              "libmingwex.a", "libssp.a", "libssp_nonshared.a")]
-    exe = output / "wfc.exe"
+    group = ["-Wl,--start-group", *archives[:4], thread_archive, import_lib, *archives[4:]]
     entry = "__start" if architecture == "x86" else "_start"
-    run([gxx, "-nostdlib", f"-Wl,--entry,{entry},--subsystem,console,--gc-sections", startup, bridge,
-         *runtime_units, *(obj for obj, _ in compiled), "-Wl,--start-group", *archives[:4],
-         thread_archive, import_lib, *archives[4:], *(f"-l{name}" for name in WINDOWS_LIBRARIES),
-         "-Wl,--end-group", "-o", exe])
-    inputs = {gxx, windres, *tools_used, dll, definition, database, startup_c, startup_cpp, *archives,
-              Path(__file__).resolve(), Path(gnu.__file__).resolve(), TOOLS / "inventory-wfc-imports.py"}
+    exe_flags = [f"-Wl,--entry,{entry},--subsystem,console,--gc-sections"]
+    c_flags = ["-x", "c", "-std=c99"]
+    loader = None
+    lifetime = None
+    if args.runtime_dll:
+        inputs.add(objcopy)
+        startup = support_object(cpp_root / "gnu-dll-startup.cpp", cpp_flags)
+        bridge = support_object(cpp_root / "gnu-wfc-runtime-bridge.cpp", cpp_flags)
+        entry = "_wcrt_cpp_dll_entry@12" if architecture == "x86" else "wcrt_cpp_dll_entry"
+        # The x64 PE linker can discard TLS data needed by the DLL loader.
+        link_flags = ["-shared", f"-Wl,--entry,{entry},--wrap,atexit"]
+        artifact = output / "wfcrt.dll"
+        host_flags = [*c_flags, "-Dmain=wcrt_dll_client_main"]
+        host_start = support_object(startup_c, host_flags)
+        host_main = support_object(ROOT / "tests/cpp/wfc-dll-client.c", host_flags)
+        loader = output / "wfc-dll-client.exe"
+        run([gxx, "-nostdlib", *exe_flags, host_start, host_main, import_lib,
+             "-lkernel32", "-o", loader])
+        probe = support_object(ROOT / "tests/cpp/gnu-dll-lifetime.cpp", cpp_flags)
+        lifetime = work / "gnu-dll-lifetime.dll"
+        run([gxx, "-nostdlib", *link_flags, startup, probe, *group, "-lkernel32",
+             "-Wl,--end-group", "-o", lifetime])
+    else:
+        startup = support_object(startup_c, [*c_flags, "-Dmain=wcrt_wfc_main"])
+        bridge = support_object(cpp_root / "gnu-wfc-startup.cpp", cpp_flags)
+        link_flags = exe_flags
+        artifact = output / "wfc.exe"
+    run([gxx, "-nostdlib", *link_flags, startup, bridge, *runtime_units,
+         *(obj for obj, _ in compiled), *group, *(f"-l{name}" for name in WINDOWS_LIBRARIES),
+         "-Wl,--end-group", "-o", artifact])
+    inputs.update([*tools_used, dll, definition, *archives])
     inputs.update(Path(entry["file"]) for entry in sources)
     inputs.update(header for _, headers in compiled for header in headers)
     evidence["inputs"].extend({"path": str(path), "sha256": gnu.sha256(path)} for path in sorted(inputs))
     shutil.copyfile(dll, output / "wcrt.dll")
-    return exe, dll
+    return artifact, dll, loader, lifetime
 
 
-def exercise_cli(exe, runtime, work, run, evidence, gnu):
+def exercise_wfc(artifact, runtime, loader, lifetime, work, run, evidence, gnu):
     pe = load_tool("inventory-wfc-imports")
-    application = pe.PeImage(exe)
+    application = pe.PeImage(artifact)
     dll = pe.PeImage(runtime)
     architecture = evidence["architecture"]
     if application.architecture != architecture or dll.architecture != architecture:
@@ -179,7 +219,27 @@ def exercise_cli(exe, runtime, work, run, evidence, gnu):
         raise ValueError("unexpected WFC import providers")
     if {row["module"] for row in dll.imports()} != {"kernel32.dll"}:
         raise ValueError("unexpected WCRT import providers")
-    evidence["executableSha256"] = gnu.sha256(exe)
+    program = [artifact]
+    if loader:
+        entries = application.export_entries()
+        exports = {name: ordinal for name, (ordinal, _) in entries.items() if not name.startswith("#")}
+        if exports != {"wfc_entry": 1, "wfc_runtime_version": 2} or "atexit" in wcrt_rows:
+            raise ValueError("unexpected WFC DLL exports or process-wide exit registration")
+        for binary in (loader, lifetime):
+            image = pe.PeImage(binary)
+            if image.architecture != architecture or {row["module"] for row in image.imports()} != {
+                    "wcrt.dll", "kernel32.dll"}:
+                raise ValueError(f"unexpected DLL lifecycle harness imports: {binary}")
+        probe = run([loader, "--check-lifetime", lifetime])
+        if probe.stdout.strip() != "WCRT GNU DLL lifecycle probe passed":
+            raise ValueError("GNU DLL lifecycle check did not complete")
+        evidence["dllExports"] = exports
+        evidence["dllSha256"] = gnu.sha256(artifact)
+        evidence["loaderSha256"] = gnu.sha256(loader)
+        evidence["lifetimeProbeSha256"] = gnu.sha256(lifetime)
+        program = [loader, artifact]
+    else:
+        evidence["executableSha256"] = gnu.sha256(artifact)
     evidence["imports"] = imports
     evidence["runtimeImports"] = dll.imports()
 
@@ -187,7 +247,7 @@ def exercise_cli(exe, runtime, work, run, evidence, gnu):
     source.write_text('Attribute VB_Name = "MainModule"\nPublic Sub Main()\n'
                       '    Print CStr(6 * 7)\nEnd Sub\n', encoding="ascii")
     environment = {"WCRT_WFC_CLI_PROBE": "wcrt-env-fixture"}
-    version = run([exe, "--version"]).stdout.rstrip()
+    version = run([*program, "--version"]).stdout.rstrip()
     if not re.fullmatch(r"wfc \d+\.\d+\.\d+.*", version):
         raise ValueError(f"unexpected WFC version output: {version}")
     cases = [
@@ -198,7 +258,7 @@ def exercise_cli(exe, runtime, work, run, evidence, gnu):
         (["run", source], "42"),
     ]
     for arguments, expected in cases:
-        result = run([exe, *arguments], env=environment)
+        result = run([*program, *arguments], env=environment)
         if result.stdout.strip() != expected or result.stderr:
             raise ValueError(f"unexpected WFC output for {arguments[0]}: {result.stdout!r}")
 
@@ -209,6 +269,7 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=ROOT / "output/gcc-wfc-cli")
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--runtime-dll", action="store_true", help="build and load the WFC runtime DLL")
     args = parser.parse_args()
     if not 1 <= args.jobs <= 16:
         parser.error("--jobs must be from 1 to 16")
@@ -239,8 +300,8 @@ def main():
                     raise RuntimeError(f"command exited {result.returncode}: {arguments}\n{diagnostics[:4000]}")
                 return result
 
-            exe, runtime = build_cli(args, work, output, run, evidence, gnu)
-            exercise_cli(exe, runtime, work, run, evidence, gnu)
+            artifact, runtime, loader, lifetime = build_wfc(args, work, output, run, evidence, gnu)
+            exercise_wfc(artifact, runtime, loader, lifetime, work, run, evidence, gnu)
             evidence["status"] = "RuntimePass"
     except Exception as error:
         evidence["error"] = str(error)

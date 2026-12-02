@@ -153,6 +153,8 @@ class ImportInventoryTests(unittest.TestCase):
             consumer.write_bytes(image())
             provider.write_bytes(exported_image(41, b"backend.#7\0", imports=True))
             backend.write_bytes(exported_image(7))
+            self.assertEqual(INVENTORY.PeImage(provider).export_entries()["?cpp@@Y"],
+                             (41, "backend.#7"))
             graph = INVENTORY.dependency_graph([consumer], [provider, backend],
                                                {"msvcp140.dll": "runtime.dll"})
             self.assertEqual(len(graph["modules"]), 3)

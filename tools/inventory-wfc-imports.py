@@ -135,6 +135,9 @@ class PeImage:
         return sorted(result, key=lambda row: (row["module"], row["symbol"], row["kind"]))
 
     def exports(self):
+        return {symbol: forwarder for symbol, (_, forwarder) in self.export_entries().items()}
+
+    def export_entries(self):
         if not self.directories or self.directories[0] == (0, 0):
             return {}
         rva, size = self.directories[0]
@@ -160,7 +163,8 @@ class PeImage:
                 forwarder = self.string(address, limit=rva + size)
                 if not forwarder:
                     raise ValueError("empty export forwarder")
-            entries[f"#{base + index}"] = forwarder
+            ordinal = base + index
+            entries[f"#{ordinal}"] = (ordinal, forwarder)
         if names:
             name_offset = self.offset(name_table, 4 * names)
             ordinal_offset = self.offset(ordinal_table, 2 * names)
