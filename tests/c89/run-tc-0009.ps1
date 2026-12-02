@@ -26,6 +26,7 @@ $common = @(
     '-std=c89', '-Wall', '-Werror',
     '-I', (Join-Path $repoRoot 'include'),
     (Join-Path $repoRoot 'src\signal.c'),
+    (Join-Path $repoRoot 'src\platform\windows\lock.c'),
     (Join-Path $repoRoot 'src\platform\windows\signal.c')
 )
 $buildOutput = & $TinyCc @common `

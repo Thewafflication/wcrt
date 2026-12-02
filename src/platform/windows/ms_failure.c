@@ -2,12 +2,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <process.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
 
 #include "../../internal/lock.h"
 #include "../../internal/ms_thread.h"
+#include "../../internal/signal.h"
 #include "../../internal/stdlib.h"
 
 #define WCRT_PF_FASTFAIL_AVAILABLE 23U
@@ -116,4 +118,56 @@ int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exce
     (void)code;
     (void)exception;
     return EXCEPTION_CONTINUE_SEARCH;
+}
+
+/* NTSTATUS values and the corresponding Microsoft SIGFPE subtypes. */
+static const struct {
+    unsigned long exception;
+    int subtype;
+} wcrt_floating_exceptions[] = {
+    {0xc000008dUL, 0x82}, /* Denormal operand */
+    {0xc000008eUL, 0x83}, /* Divide by zero */
+    {0xc000008fUL, 0x86}, /* Inexact result */
+    {0xc0000090UL, 0x81}, /* Invalid operation */
+    {0xc0000091UL, 0x84}, /* Overflow */
+    {0xc0000092UL, 0x8a}, /* Stack check */
+    {0xc0000093UL, 0x85}, /* Underflow */
+    {0xc00002b4UL, 0x8e}, /* Multiple faults */
+    {0xc00002b5UL, 0x8d}  /* Multiple traps */
+};
+
+int __cdecl _seh_filter_exe(unsigned long code, struct _EXCEPTION_POINTERS *exception)
+{
+    wcrt_signal_handler handler;
+    int signal_number;
+    int subtype = 0;
+    (void)exception;
+
+    if (code == EXCEPTION_ACCESS_VIOLATION) {
+        signal_number = SIGSEGV;
+    } else if (code == EXCEPTION_ILLEGAL_INSTRUCTION ||
+        code == EXCEPTION_PRIV_INSTRUCTION) {
+        signal_number = SIGILL;
+    } else {
+        size_t index;
+        for (index = 0; index < sizeof(wcrt_floating_exceptions) /
+            sizeof(wcrt_floating_exceptions[0]); ++index) {
+            if (wcrt_floating_exceptions[index].exception == code) {
+                subtype = wcrt_floating_exceptions[index].subtype;
+                break;
+            }
+        }
+        if (subtype == 0) return EXCEPTION_CONTINUE_SEARCH;
+        signal_number = SIGFPE;
+    }
+    handler = __wcrt_take_signal_handler(signal_number);
+    if (handler == SIG_DFL || handler == SIG_ERR) return EXCEPTION_CONTINUE_SEARCH;
+    if (handler == SIG_IGN) return EXCEPTION_CONTINUE_EXECUTION;
+    if (signal_number == SIGFPE) {
+        /* The Windows C ABI also permits the legacy two-argument handler. */
+        ((void (__cdecl *)(int, int))handler)(signal_number, subtype);
+    } else {
+        handler(signal_number);
+    }
+    return EXCEPTION_CONTINUE_EXECUTION;
 }

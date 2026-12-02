@@ -51,6 +51,7 @@
 | REQ-0137 | [TC-0137](../../docs/tc-0137-ms-thread-settings.tex) | `ms-thread-settings.c` | Locale mode and handler isolation, dispatch priority, and TLS release on unload |
 | REQ-0138 | [TC-0138](../../docs/tc-0138-ms-stdio.tex) | `ms-stdio.c` | Narrow and wide buffer modes, validation, format flags, and native stream output |
 | REQ-0139 | [TC-0139](../../docs/tc-0139-ms-termination.tex) | `ms-termination.c` | Application mode, TLS callback ordering and process termination status |
+| REQ-0140 | [TC-0140](../../docs/tc-0140-ms-seh-exe.tex) | `ms-seh.c` | Executable exception mappings, disposition reset and floating subtypes |
 | REQ-0020 | [TC-0020](../../docs/tc-0020-ms-stdio-bounded-format.tex) | `presence/stdio.c`, `stdio.c` | Legacy bounds, termination, null-buffer queries, and return values |
 | REQ-0043 | [TC-0043](../../docs/tc-0043-ms-io-header.tex) | `presence/io.c` | Header presence, repeatability, isolation, and controlled surface |
 | REQ-0044 | [TC-0044](../../docs/tc-0044-ms-fileno.tex) | `presence/fileno.c`, `fileno.c`, POSIX presence/absence fixtures | Declarations, descriptor and native-handle mapping, stream-state preservation, errors, isolation, and logger compatibility |

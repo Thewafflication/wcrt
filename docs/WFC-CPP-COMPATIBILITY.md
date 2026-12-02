@@ -528,6 +528,10 @@ executable TLS callback and termination imports. Native x86 and x64
 source, static, DLL and GUI startup tests passed. Returning cleanup order
 and default fast-failure status matched the installed UCRT. ARM64 compiled
 and linked.
+[REQ-0140](req-0140-ms-seh-exe.md) supplies the executable exception filter.
+Native x86 and x64 source, static and DLL tests passed. The x64 filter
+results and handler arguments matched the installed UCRT, including all
+nine floating-point subtypes. ARM64 compiled and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

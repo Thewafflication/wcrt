@@ -173,6 +173,7 @@ conforms to POSIX.1-2017.
 | [REQ-0137](req-0137-ms-thread-settings.md) | [TC-0137](tc-0137-ms-thread-settings.tex) | `<locale.h>`, `<stdlib.h>` | Microsoft compatibility | WFC thread locale and invalid parameter handler settings |
 | [REQ-0138](req-0138-ms-stdio.md) | [TC-0138](tc-0138-ms-stdio.tex) | `<wcrt/ms_stdio.h>` | Microsoft compatibility | WFC narrow and wide formatted output ABI |
 | [REQ-0139](req-0139-ms-termination.md) | [TC-0139](tc-0139-ms-termination.tex) | `<process.h>`, `<wcrt/ms_terminate.h>` | Microsoft compatibility | WFC application type, executable TLS cleanup, and termination |
+| [REQ-0140](req-0140-ms-seh-exe.md) | [TC-0140](tc-0140-ms-seh-exe.tex) | `<process.h>` | Microsoft compatibility | WFC executable exception filtering |
 
 ## C++ consumer foundation
 

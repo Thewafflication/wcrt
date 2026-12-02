@@ -73,6 +73,8 @@ void __cdecl _register_thread_local_exe_atexit_callback(_tls_callback_type callb
 struct _EXCEPTION_POINTERS;
 /** @brief Returns the C runtime's DLL startup exception disposition. */
 int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exception);
+/** @brief Dispatches application exceptions through the C signal table. */
+int __cdecl _seh_filter_exe(unsigned long code, struct _EXCEPTION_POINTERS *exception);
 /** @brief Registers a callback for normal process termination. */
 int __cdecl _crt_atexit(_PVFV function);
 /** @brief Registers a callback for quick process termination. */

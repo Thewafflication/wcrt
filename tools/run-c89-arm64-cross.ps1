@@ -46,7 +46,7 @@ $tests = @(
         'src\setjmp.c', 'src\platform\windows\setjmp.S',
         'tests\c89\setjmp.c') },
     @{ Id = '0009'; Name = 'signal'; Sources = @(
-        'src\signal.c', 'src\platform\windows\signal.c',
+        'src\signal.c', 'src\platform\windows\signal.c', 'src\platform\windows\lock.c',
         'tests\c89\signal.c') },
     @{ Id = '0010'; Name = 'stdarg'; Sources = @(
         'tests\c89\stdarg.c') },

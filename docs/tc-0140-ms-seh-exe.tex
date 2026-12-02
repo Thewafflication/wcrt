@@ -1,0 +1,19 @@
+% TC-0140 Microsoft executable exception filter.
+\def\TCID{TC-0140}
+\def\TCTitle{Executable exception to signal dispatch}
+\def\TCPurpose{Verify the WFC executable startup filter in REQ-0140.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0140}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-seh.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows and TinyCC.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{The probe supplies exception codes directly to the filter.}
+\def\TCInputData{Access, instruction, floating-point and unrelated exception codes.}
+\def\TCInitialState{Default C signal dispositions.}
+\def\TCProcedure{Apply default, ignored and user-installed dispositions.
+Check handler reset and the subtype delivered for each floating exception.}
+\def\TCExpectedResult{Filter dispositions and handler calls match the test inputs.}
+\def\TCPostConditions{All tested dispositions have been restored.}
+\TCTemplate
