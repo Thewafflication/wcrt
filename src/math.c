@@ -1110,6 +1110,92 @@ double __wcrt_pow_cpp(double base, double power)
     return wcrt_power(base, power, 1);
 }
 
+#if defined(__i386__)
+/* The x86 MSVC compiler intrinsics use the Microsoft results on errors.
+ * Public C89 math continues to use WCRT's historical result conventions. */
+static double wcrt_ms_x86_domain(char *name, double first, double second, int replacement)
+{
+    double invalid = -wcrt_quiet_nan();
+    return wcrt_math_error(name, _DOMAIN, first, second, invalid,
+        replacement, invalid, EDOM);
+}
+
+double __wcrt_ms_x86_cos(double value)
+{
+    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("cos", value, 0.0, 0) : cos(value);
+}
+
+double __wcrt_ms_x86_sin(double value)
+{
+    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("sin", value, 0.0, 0) : sin(value);
+}
+
+double __wcrt_ms_x86_tan(double value)
+{
+    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("tan", value, 0.0, 0) : tan(value);
+}
+
+double __wcrt_ms_x86_sqrt(double value)
+{
+    return value < 0.0 ? wcrt_ms_x86_domain("sqrt", value, 0.0, 1) : sqrt(value);
+}
+
+double __wcrt_ms_x86_fmod(double first, double second)
+{
+    if (!wcrt_is_nan(first) && !wcrt_is_nan(second) &&
+        (second == 0.0 || wcrt_is_infinite(first)))
+        return wcrt_ms_x86_domain("fmod", first, second, 1);
+    return fmod(first, second);
+}
+
+static double wcrt_ms_x86_logarithm(double value, char *name, double scale)
+{
+    if (value < 0.0) return wcrt_ms_x86_domain(name, value, 0.0, 0);
+    if (value == 0.0) {
+        double singular = -wcrt_infinity();
+        return wcrt_math_error(name, _SING, value, 0.0, singular, 0, singular, ERANGE);
+    }
+    return wcrt_log_core(value) / scale;
+}
+
+double __wcrt_ms_x86_log(double value)
+{
+    return wcrt_ms_x86_logarithm(value, "log", 1.0);
+}
+
+double __wcrt_ms_x86_log10(double value)
+{
+    return wcrt_ms_x86_logarithm(value, "log10", WCRT_LN10);
+}
+
+double __wcrt_ms_x86_exp(double value)
+{
+    int saved_errno = errno;
+    double result;
+    if (wcrt_is_finite(value)) {
+        if (value > 709.782712893384) {
+            double limit = wcrt_infinity();
+            return wcrt_math_error("exp", _OVERFLOW, value, 0.0, limit, 0, limit, ERANGE);
+        }
+        if (value < -745.1332191019411)
+            return wcrt_math_error("exp", _UNDERFLOW, value, 0.0, 0.0, 0, 0.0, saved_errno);
+    }
+    result = __wcrt_exp_cpp(value);
+    if (result < DBL_MIN) errno = saved_errno;
+    return result;
+}
+
+double __wcrt_ms_x86_pow(double base, double power)
+{
+    if (base < 0.0 && wcrt_is_finite(base) && wcrt_is_finite(power) &&
+        trunc(power) != power) {
+        errno = EDOM;
+        return -wcrt_quiet_nan();
+    }
+    return __wcrt_pow_cpp(base, power);
+}
+#endif
+
 double sinh(double value)
 {
     double magnitude;

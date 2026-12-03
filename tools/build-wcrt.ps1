@@ -142,6 +142,10 @@ $sources = @(
     'src/platform/windows/signal.c', 'src/platform/windows/stat.c',
     'src/platform/windows/utime.c', 'src/platform/windows/wdirent.c'
 ) | ForEach-Object { Join-Path $repoRoot $_ }
+if ($Architecture -eq 'x86') {
+    $sources += @('src/platform/windows/ms_controlfp_x86.c',
+        'src/platform/windows/ms_libm_x86.S') | ForEach-Object { Join-Path $repoRoot $_ }
+}
 
 $dllPath = Join-Path $outputDirectory 'wcrt.dll'
 $definitionPath = Join-Path $outputDirectory 'wcrt.def'

@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0146', 'REQ-0146', 'Microsoft compatibility', 'x86 register math and floating-point control',
+        'tests\\mscompat\\run-tc-0146.ps1'),
     @('TC-0145', 'REQ-0145', 'Microsoft compatibility', 'Microsoft debug heap',
         'tests\\mscompat\\run-tc-0145.ps1'),
     @('TC-0144', 'REQ-0144', 'Microsoft compatibility', 'Microsoft debug reports',
@@ -377,6 +379,7 @@ if ($wcrtDifference.Count -ne 0) {
 }
 
 $results = foreach ($test in $tests) {
+    if ($test[0] -eq 'TC-0146' -and $Architecture -ne 'x86') { continue }
     Write-WspInfo "Running $($test[0]) ($($test[3])) on $Architecture."
     $invocation = Invoke-WcrtTestRunnerWithDiagnostics `
         -TestCase $test[0] -Suite $test[2] -Architecture $Architecture `

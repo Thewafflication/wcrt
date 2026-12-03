@@ -536,9 +536,7 @@ nine floating-point subtypes. ARM64 compiled and linked.
 startup. Native x86 and x64 source, static and DLL consumers passed, and
 ARM64 compiled and linked. The x64 UCRT comparison covered callback
 records, suppression of `errno` updates and function-specific use of
-the replacement result. The controlled Microsoft C runtime import
-matrix now has 130 of 149 x86, 136 of 143 x64 and 135 of 142 ARM64
-names in the WCRT export tables. These counts measure name coverage.
+the replacement result.
 [REQ-0142](req-0142-ms-commode.md) supplies WFC's stream commit default.
 Native x86 and x64 source, static and DLL tests passed, and ARM64 compiled
 and linked. Explicit commit modes matched the installed UCRT on a regular
@@ -561,6 +559,14 @@ imports. The Windows SDK debug UCRT and WCRT matched the tested byte
 fills, reported sizes and allocation failures. Native x86 and x64
 source, static and DLL probes also verified WCRT's ordinary allocator
 interop and the reports for both damaged guards. ARM64 compiled and linked.
+[REQ-0146](req-0146-ms-x86-libm.md) supplies the x86 Microsoft x87 and
+SSE2 math calling conventions and `_controlfp_s`. Source, static and DLL
+x86 probes passed. The installed x86 UCRT comparison matched `errno`
+and results in 22 of 24 math cases. The two finite results differed by
+one binary64 ULP. All 19 tested control-word outcomes matched.
+The x86 Windows 2000 import gate passed. The controlled Microsoft C
+runtime inventory has 148 of 149 x86, 143 of 143 x64 and 142 of 142 ARM64
+names in WCRT's export tables. This measures symbol coverage.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

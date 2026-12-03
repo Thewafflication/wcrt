@@ -47,6 +47,43 @@
 #define DBL_MAX_10_EXP 308
 /** @} */
 
+#if !defined(WCRT_C89) && (defined(__i386__) || defined(_M_IX86))
+/* Microsoft x86 floating-point control masks and settings. */
+#define _MCW_EM 0x0008001fU
+#define _EM_INVALID 0x00000010U
+#define _EM_DENORMAL 0x00080000U
+#define _EM_ZERODIVIDE 0x00000008U
+#define _EM_OVERFLOW 0x00000004U
+#define _EM_UNDERFLOW 0x00000002U
+#define _EM_INEXACT 0x00000001U
+#define _EM_AMBIGUOUS 0x80000000U
+#define _MCW_RC 0x00000300U
+#define _RC_NEAR 0x00000000U
+#define _RC_DOWN 0x00000100U
+#define _RC_UP 0x00000200U
+#define _RC_CHOP 0x00000300U
+#define _MCW_PC 0x00030000U
+#define _PC_64 0x00000000U
+#define _PC_53 0x00010000U
+#define _PC_24 0x00020000U
+#define _MCW_IC 0x00040000U
+#define _IC_PROJECTIVE 0x00000000U
+#define _IC_AFFINE 0x00040000U
+#define _MCW_DN 0x03000000U
+#define _DN_SAVE 0x00000000U
+#define _DN_FLUSH 0x01000000U
+#define _DN_FLUSH_OPERANDS_SAVE_RESULTS 0x02000000U
+#define _DN_SAVE_OPERANDS_FLUSH_RESULTS 0x03000000U
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+int __cdecl _controlfp_s(unsigned int *current, unsigned int value, unsigned int mask);
+#ifdef __cplusplus
+}
+#endif
+#endif
+
 /** @name TinyCC long-double model and limits */
 /** @{ */
 #if defined(_WIN32)

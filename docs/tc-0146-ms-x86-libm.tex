@@ -1,0 +1,18 @@
+% TC-0146 Microsoft x86 math calling conventions.
+\def\TCID{TC-0146}
+\def\TCTitle{Microsoft x86 math register calls and control word}
+\def\TCPurpose{Verify the x86 WFC imports in REQ-0146.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0146}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-libm-x86.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows, an x86 TinyCC and an SSE2-capable processor.}
+\def\TCEnvironment{x86 Windows.}
+\def\TCAssumptions{The probe sets and restores the hardware floating-point controls.}
+\def\TCInputData{Ordinary double operands, special values, invalid masks and diverging control words.}
+\def\TCInitialState{Exceptions are masked.}
+\def\TCProcedure{Call the required entry points through x87 and SSE registers. Read and modify both control words.}
+\def\TCExpectedResult{Results, errors and register state follow the required x86 calling conventions.}
+\def\TCPostConditions{The floating-point controls and parameter handler are restored.}
+\TCTemplate
