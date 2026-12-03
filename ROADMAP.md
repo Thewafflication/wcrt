@@ -28,8 +28,10 @@ initial binary import matrix, toolchain findings, and implementation order.
 The controlled inventory spans x86, x64, and ARM64 Debug and Release builds.
 The nine GNU WFC distribution binaries and WCRT passed the x86 and x64
 Debug and Release import audits. The CLI, launcher, components, and native
-dynamic packages ran with both WCRT configurations. ARM64 native execution
-and compatibility with existing MSVC C++ binaries remain open.
+dynamic packages ran with both WCRT configurations. The GCC compiler probe
+passed on native Windows ARM64. WCRT exports every C runtime name in the
+controlled inventory for the corresponding architecture. The full ARM64
+distribution and compatibility with existing MSVC C++ binaries remain open.
 
 - [ ] Inventory every import required by WFC and its C++ library dependencies,
       recording the required symbols, target architectures, calling conventions,

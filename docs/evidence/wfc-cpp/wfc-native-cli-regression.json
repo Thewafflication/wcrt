@@ -1,0 +1,22 @@
+{
+  "status": "RuntimePass",
+  "wcrtRevision": "a96a0c9e3e17b55e0cd648deb4f6f9e2f26d3b0c",
+  "wcrtBuildRun": "https://github.com/Thewafflication/wcrt/actions/runs/47011098946",
+  "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+  "wcrtConfiguration": "Debug",
+  "testSelection": "^TC-MP000[12]-.*cli$",
+  "results": {
+    "x86": {
+      "testsPassed": 149,
+      "wcrtSha256": "723277440b123c97a9128796080c94463ca02a0e7f8948b9b1d0601cde7dc616",
+      "cliSha256": "110dc7ccdaf242f40ec9c67c78814cf9b408a40361806f6254e5e4f1eb4f6789",
+      "packagedExecutableSha256": "2cf38ff7dafb5213aef2df274ce4fbb20a7b1d76840a094ddc112b20992a4a92"
+    },
+    "x64": {
+      "testsPassed": 149,
+      "wcrtSha256": "ff263f4b8cd026a9ca1188ee2cf96ed6dcd64cffeee60a83d61454cb5e58b775",
+      "cliSha256": "4894e21268b4bfe58b462a36820d55d92da6cf0135cca6854967612f128d2473",
+      "packagedExecutableSha256": "51648674f54ab4e98c36b0bfe58e9d0c90797ae51ff5fa28b4833a3abb9798cc"
+    }
+  }
+}

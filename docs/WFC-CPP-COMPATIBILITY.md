@@ -1,8 +1,8 @@
 # WFC C++ compatibility work plan
 
-Status: x86 and x64 GCC WFC command-line targets, dynamic packages, and
-shared components run against the WCRT DLL. Full WFC compatibility remains
-in progress, 2026-12-02.
+The x86 and x64 GCC WFC command-line targets, dynamic packages, and shared
+components run against the WCRT DLL. The GCC compiler probe also passes on
+native Windows ARM64. Full WFC distribution compatibility remains in progress.
 Work branch: `codex/wfc-cpp-library-compatibility`.
 
 ## Objective
@@ -583,6 +583,9 @@ The GNU WFC runners include WCRT's `<stdlib.h>` before the MinGW Windows
 SDK headers. This establishes C linkage for the invalid-parameter routines
 before `corecrt.h` redeclares them. The rebuilt x86 and x64 component and
 CLI probes ran successfully, and the real ARM64 compiler probe linked.
+With the WCRT debug DLLs from the native architecture workflow, the GCC
+x86 and x64 distributions independently passed all 149 selected CLI tests
+and built and ran a dynamically bundled BASIC program. [CLI and packaging evidence](evidence/wfc-cpp/wfc-native-cli-regression.json)
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot
