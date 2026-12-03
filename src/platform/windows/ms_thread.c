@@ -17,7 +17,8 @@ static DWORD wcrt_option_slots[WCRT_THREAD_OPTION_COUNT] = {
 static struct wcrt_lock wcrt_option_lock;
 static char wcrt_private_locale;
 
-static int wcrt_option_slot(enum wcrt_thread_option option, int allocate, DWORD *index)
+static int wcrt_option_slot(
+    enum wcrt_thread_option option, int allocate, DWORD *index)
 {
     if (__wcrt_lock_acquire(&wcrt_option_lock) != 0) return -1;
     if (allocate && wcrt_option_slots[option] == WCRT_NO_TLS_SLOT) {
@@ -40,7 +41,8 @@ void *__wcrt_get_thread_option(enum wcrt_thread_option option)
     return value;
 }
 
-int __wcrt_exchange_thread_option(enum wcrt_thread_option option, void *value, void **old)
+int __wcrt_exchange_thread_option(
+    enum wcrt_thread_option option, void *value, void **old)
 {
     DWORD saved = GetLastError();
     DWORD index;
@@ -61,9 +63,12 @@ int __cdecl _configthreadlocale(int mode)
      * WCRT has only the C locale, so there is no locale data to synchronize. */
     if (mode == 0 || mode == -1) {
         previous = __wcrt_get_thread_option(WCRT_THREAD_LOCALE);
-    } else if (mode == _ENABLE_PER_THREAD_LOCALE || mode == _DISABLE_PER_THREAD_LOCALE) {
-        void *value = mode == _ENABLE_PER_THREAD_LOCALE ? &wcrt_private_locale : NULL;
-        if (__wcrt_exchange_thread_option(WCRT_THREAD_LOCALE, value, &previous) != 0) {
+    } else if (mode == _ENABLE_PER_THREAD_LOCALE ||
+               mode == _DISABLE_PER_THREAD_LOCALE) {
+        void *value =
+            mode == _ENABLE_PER_THREAD_LOCALE ? &wcrt_private_locale : NULL;
+        if (__wcrt_exchange_thread_option(
+                WCRT_THREAD_LOCALE, value, &previous) != 0) {
             errno = ENOMEM;
             return -1;
         }
@@ -72,7 +77,8 @@ int __cdecl _configthreadlocale(int mode)
         _invalid_parameter_noinfo();
         return -1;
     }
-    return previous == NULL ? _DISABLE_PER_THREAD_LOCALE : _ENABLE_PER_THREAD_LOCALE;
+    return previous == NULL ? _DISABLE_PER_THREAD_LOCALE
+                            : _ENABLE_PER_THREAD_LOCALE;
 }
 
 #if defined(WCRT_DLL_ENTRY)

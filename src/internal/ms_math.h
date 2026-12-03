@@ -2,6 +2,7 @@
 #ifndef WCRT_INTERNAL_MS_MATH_H
 #define WCRT_INTERNAL_MS_MATH_H
 
-double __wcrt_ms_x86_math_exception(char *name, int type, double argument, double result);
+double __wcrt_ms_x86_math_exception(
+    char *name, int type, double argument, double result);
 
 #endif

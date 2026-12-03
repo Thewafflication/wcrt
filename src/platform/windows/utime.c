@@ -75,9 +75,10 @@ static int wcrt_set_times(const void *path, int wide, long long access_time,
         errno = EINVAL;
         return -1;
     }
-    if (!(wide ? GetFileAttributesExW((const wchar_t *)path,
-        GetFileExInfoStandard, &attributes) :
-        GetFileAttributesExA((const char *)path, GetFileExInfoStandard, &attributes))) {
+    if (!(wide ? GetFileAttributesExW(
+                     (const wchar_t *)path, GetFileExInfoStandard, &attributes)
+               : GetFileAttributesExA(
+                     (const char *)path, GetFileExInfoStandard, &attributes))) {
         errno = wcrt_utime_error(GetLastError());
         return -1;
     }
@@ -89,10 +90,11 @@ static int wcrt_set_times(const void *path, int wide, long long access_time,
     if (wcrt_time_values(access_time, modification_time, use_current, maximum,
         &access_value, &modification_value) != 0) return -1;
     file = wide ? CreateFileW((const wchar_t *)path, FILE_WRITE_ATTRIBUTES,
-        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
-        OPEN_EXISTING, 0, NULL) : CreateFileA((const char *)path, FILE_WRITE_ATTRIBUTES,
-            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
-            OPEN_EXISTING, 0, NULL);
+                      FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                      NULL, OPEN_EXISTING, 0, NULL)
+                : CreateFileA((const char *)path, FILE_WRITE_ATTRIBUTES,
+                      FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                      NULL, OPEN_EXISTING, 0, NULL);
     if (file == INVALID_HANDLE_VALUE) {
         errno = wcrt_utime_error(GetLastError());
         return -1;

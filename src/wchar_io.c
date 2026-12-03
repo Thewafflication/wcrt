@@ -140,7 +140,8 @@ wint_t putwchar(wchar_t character)
     return fputwc(character, stdout);
 }
 
-static wchar_t *wcrt_fgetws_unlocked(wchar_t *destination, int capacity, FILE *stream)
+static wchar_t *wcrt_fgetws_unlocked(
+    wchar_t *destination, int capacity, FILE *stream)
 {
     int length = 0;
     wint_t character = WEOF;

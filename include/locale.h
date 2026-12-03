@@ -78,7 +78,8 @@ char *setlocale(int category, const char *locale);
  */
 struct lconv *localeconv(void);
 
-/** @brief Reports the Microsoft CRT code page for the active LC_CTYPE locale. */
+/** @brief Reports the Microsoft CRT code page for the active LC_CTYPE locale.
+ */
 unsigned int __cdecl ___lc_codepage_func(void);
 /** @brief Queries or configures the current thread's Microsoft locale mode. */
 int __cdecl _configthreadlocale(int mode);

@@ -1,4 +1,5 @@
-/** @file debug_heap.c @brief Implements the Microsoft debug allocation entry points. */
+/** @file debug_heap.c @brief Implements the Microsoft debug allocation entry
+ * points. */
 #include <crtdbg.h>
 #include <errno.h>
 
@@ -12,16 +13,20 @@ static void wcrt_report_heap_issue(enum wcrt_debug_heap_issue issue,
             "Incorrect debug heap block type for %p", memory);
         return;
     }
-    _CrtDbgReport(_CRT_ERROR, file, line, NULL, "HEAP CORRUPTION DETECTED: %s block at %p.\n",
+    _CrtDbgReport(_CRT_ERROR, file, line, NULL,
+        "HEAP CORRUPTION DETECTED: %s block at %p.\n",
         issue == WCRT_DEBUG_HEAP_BEFORE_BLOCK ? "before" : "after", memory);
 }
 
-static void *wcrt_debug_allocate(size_t size, int zeroed, int use, const char *file, int line)
+static void *wcrt_debug_allocate(
+    size_t size, int zeroed, int use, const char *file, int line)
 {
     if (use != _NORMAL_BLOCK && use != _IGNORE_BLOCK &&
         _BLOCK_TYPE(use) != _CRT_BLOCK && _BLOCK_TYPE(use) != _CLIENT_BLOCK)
-        _CrtDbgReport(_CRT_ERROR, file, line, NULL, "Error: memory allocation: bad memory block type.\n");
-    return __wcrt_heap_allocate_debug(size, zeroed, use, file, line, wcrt_report_heap_issue);
+        _CrtDbgReport(_CRT_ERROR, file, line, NULL,
+            "Error: memory allocation: bad memory block type.\n");
+    return __wcrt_heap_allocate_debug(
+        size, zeroed, use, file, line, wcrt_report_heap_issue);
 }
 
 void *__cdecl _malloc_dbg(size_t size, int use, const char *file, int line)
@@ -29,7 +34,8 @@ void *__cdecl _malloc_dbg(size_t size, int use, const char *file, int line)
     return wcrt_debug_allocate(size, 0, use, file, line);
 }
 
-void *__cdecl _calloc_dbg(size_t count, size_t size, int use, const char *file, int line)
+void *__cdecl _calloc_dbg(
+    size_t count, size_t size, int use, const char *file, int line)
 {
     if (size != 0 && count > (size_t)-1 / size) {
         errno = ENOMEM;

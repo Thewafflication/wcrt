@@ -1,4 +1,5 @@
-/** @file wfc-component-client.c @brief Exercises WFC DLL exports through their Windows ABI. */
+/** @file wfc-component-client.c @brief Exercises WFC DLL exports through their
+ * Windows ABI. */
 
 #include <stdint.h>
 #include <stdio.h>
@@ -11,7 +12,8 @@
 
 typedef BSTR (WINAPI *reverse_bstr)(const wchar_t *input);
 typedef HRESULT (WINAPI *can_unload)(void);
-typedef HRESULT (WINAPI *get_factory)(REFCLSID class_id, REFIID interface_id, void **factory);
+typedef HRESULT(WINAPI *get_factory)(
+    REFCLSID class_id, REFIID interface_id, void **factory);
 
 static int check_vbrun(HMODULE module)
 {
@@ -33,8 +35,8 @@ static int check_vbrun(HMODULE module)
 
 static int check_type_library(HMODULE module)
 {
-    static const GUID library_id =
-        {0xa5626876, 0x1b8d, 0x53e5, {0x9d, 0x50, 0x95, 0x5e, 0x6a, 0xeb, 0x09, 0x5c}};
+    static const GUID library_id = {0xa5626876, 0x1b8d, 0x53e5,
+        {0x9d, 0x50, 0x95, 0x5e, 0x6a, 0xeb, 0x09, 0x5c}};
     wchar_t path[MAX_PATH];
     DWORD length = GetModuleFileNameW(module, path, MAX_PATH);
     ITypeLib *library = NULL;
@@ -44,8 +46,10 @@ static int check_type_library(HMODULE module)
     if (FAILED(LoadTypeLibEx(path, REGKIND_NONE, &library))) return 11;
     if (SUCCEEDED(ITypeLib_GetLibAttr(library, &attributes))) {
         passed = IsEqualGUID(&attributes->guid, &library_id) &&
-            attributes->wMajorVerNum == 6 && attributes->wMinorVerNum == 1 &&
-            attributes->syskind == (sizeof(void *) == 4 ? SYS_WIN32 : SYS_WIN64);
+                 attributes->wMajorVerNum == 6 &&
+                 attributes->wMinorVerNum == 1 &&
+                 attributes->syskind ==
+                     (sizeof(void *) == 4 ? SYS_WIN32 : SYS_WIN64);
         ITypeLib_ReleaseTLibAttr(library, attributes);
     }
     ITypeLib_Release(library);
@@ -66,7 +70,8 @@ static int check_com(HMODULE module, const char *component)
         {"msado15.dll", L"{2A83196F-06D7-5B78-A8D4-D05306BADCD5}"}
     };
     can_unload unload = (can_unload)GetProcAddress(module, "DllCanUnloadNow");
-    get_factory factory = (get_factory)GetProcAddress(module, "DllGetClassObject");
+    get_factory factory =
+        (get_factory)GetProcAddress(module, "DllGetClassObject");
     void *result = NULL;
     CLSID class_id;
     IClassFactory *class_factory;
@@ -74,16 +79,21 @@ static int check_com(HMODULE module, const char *component)
     size_t index;
     int type_library_status;
     if (unload == NULL || factory == NULL || unload() != S_OK) return 4;
-    if (factory(&absent_id, &absent_id, &result) != CLASS_E_CLASSNOTAVAILABLE || result != NULL) return 5;
+    if (factory(&absent_id, &absent_id, &result) != CLASS_E_CLASSNOTAVAILABLE ||
+        result != NULL)
+        return 5;
     for (index = 0; index < sizeof(classes) / sizeof(classes[0]); ++index) {
         if (strcmp(component, classes[index].module) == 0) break;
     }
     if (index == sizeof(classes) / sizeof(classes[0]) ||
         FAILED(CLSIDFromString(classes[index].class_id, &class_id))) return 6;
-    if (factory(&class_id, &IID_IClassFactory, &result) != S_OK || result == NULL) return 7;
+    if (factory(&class_id, &IID_IClassFactory, &result) != S_OK ||
+        result == NULL)
+        return 7;
     class_factory = (IClassFactory *)result;
     result = NULL;
-    created = IClassFactory_CreateInstance(class_factory, NULL, &IID_IUnknown, &result);
+    created = IClassFactory_CreateInstance(
+        class_factory, NULL, &IID_IUnknown, &result);
     IClassFactory_Release(class_factory);
     if (created != S_OK || result == NULL) return 8;
     IUnknown_Release((IUnknown *)result);
@@ -102,7 +112,8 @@ int main(int argc, char **argv)
     if (argc != 3) return 90;
     module = LoadLibraryA(argv[2]);
     if (module == NULL) return 91;
-    status = strcmp(argv[1], "msvbvm60.dll") == 0 ? check_vbrun(module) : check_com(module, argv[1]);
+    status = strcmp(argv[1], "msvbvm60.dll") == 0 ? check_vbrun(module)
+                                                  : check_com(module, argv[1]);
     if (!FreeLibrary(module)) return 92;
     return status;
 }

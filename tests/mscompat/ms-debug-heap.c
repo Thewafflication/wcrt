@@ -1,3 +1,8 @@
+/**
+ * @file ms-debug-heap.c
+ * @brief Exercises the Microsoft debug heap.
+ */
+
 #include <crtdbg.h>
 #include <errno.h>
 #include <io.h>
@@ -40,9 +45,13 @@ int main(void)
     if (!block || _msize(block) != 0) return 8;
     _free_dbg(block, _NORMAL_BLOCK);
     errno = 0;
-    if (_calloc_dbg((size_t)-1, 3, _NORMAL_BLOCK, NULL, 0) != NULL || errno != ENOMEM) return 9;
+    if (_calloc_dbg((size_t)-1, 3, _NORMAL_BLOCK, NULL, 0) != NULL ||
+        errno != ENOMEM)
+        return 9;
     errno = 0;
-    if (_malloc_dbg((size_t)-1, _NORMAL_BLOCK, NULL, 0) != NULL || errno != ENOMEM) return 10;
+    if (_malloc_dbg((size_t)-1, _NORMAL_BLOCK, NULL, 0) != NULL ||
+        errno != ENOMEM)
+        return 10;
 
     stream = tmpfile();
     if (!stream) return 11;
@@ -60,9 +69,12 @@ int main(void)
     if (fseek(stream, 0, SEEK_SET) != 0) return 13;
     read = fread(messages, 1, sizeof(messages) - 1, stream);
     messages[read] = '\0';
-    if (!strstr(messages, "guard.c(37) : HEAP CORRUPTION DETECTED: before block") ||
-        !strstr(messages, "guard.c(37) : HEAP CORRUPTION DETECTED: after block") ||
-        !strstr(messages, "Assertion failed: Incorrect debug heap block type")) return 14;
+    if (!strstr(
+            messages, "guard.c(37) : HEAP CORRUPTION DETECTED: before block") ||
+        !strstr(
+            messages, "guard.c(37) : HEAP CORRUPTION DETECTED: after block") ||
+        !strstr(messages, "Assertion failed: Incorrect debug heap block type"))
+        return 14;
     _CrtSetReportFile(_CRT_ERROR, _CRTDBG_INVALID_HFILE);
     _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_INVALID_HFILE);
     _CrtSetReportMode(_CRT_ERROR, _CRTDBG_MODE_WNDW);

@@ -1,3 +1,8 @@
+/**
+ * @file ms-matherr.c
+ * @brief Checks Microsoft math error callback dispatch.
+ */
+
 #include <errno.h>
 #include <math.h>
 #include <string.h>

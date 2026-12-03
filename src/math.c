@@ -150,7 +150,8 @@ short __cdecl _fdclass(float value)
     return wcrt_microsoft_fp_class(__wcrt_fpclassifyf(value));
 }
 
-static void wcrt_copy_fp_representation(void *target, const void *source, size_t size)
+static void wcrt_copy_fp_representation(
+    void *target, const void *source, size_t size)
 {
     unsigned char *output = target;
     const unsigned char *input = source;
@@ -601,7 +602,8 @@ long double frexpl(long double value, int *exponent)
     return (long double)frexp((double)value, exponent);
 }
 
-static double wcrt_scale_with_limit(double value, long exponent, double overflow)
+static double wcrt_scale_with_limit(
+    double value, long exponent, double overflow)
 {
     double result = value;
     double factor;
@@ -836,7 +838,8 @@ double sqrt(double value)
      * The partial root and remainder fit in 64 bits.
      */
     for (index = 52; index >= 0; --index) {
-        unsigned long long pair = index >= 26 ? (significand >> (2 * (index - 26))) & 3ULL : 0ULL;
+        unsigned long long pair =
+            index >= 26 ? (significand >> (2 * (index - 26))) & 3ULL : 0ULL;
         unsigned long long trial = (root << 2) | 1ULL;
         remainder = (remainder << 2) | pair;
         root <<= 1;
@@ -905,8 +908,9 @@ static double wcrt_exp_with_limit(double value, double overflow)
         series = (1.0 + reduced * series) / index;
     }
     /* Add the leading one after combining the small terms of the series. */
-    return wcrt_scale_with_limit(1.0 + (high + (reduced * reduced * series - low)),
-        (long)power, overflow);
+    return wcrt_scale_with_limit(
+        1.0 + (high + (reduced * reduced * series - low)), (long)power,
+        overflow);
 }
 
 double exp(double value)
@@ -995,7 +999,8 @@ double log(double value)
 
 double log10(double value)
 {
-    if (value <= 0.0) return wcrt_log_error("log10", value, -HUGE_VAL / WCRT_LN10);
+    if (value <= 0.0)
+        return wcrt_log_error("log10", value, -HUGE_VAL / WCRT_LN10);
     return wcrt_log_core(value) / WCRT_LN10;
 }
 
@@ -1023,12 +1028,14 @@ double log1p(double value)
     return sum;
 }
 
-static double wcrt_small_half_power(double base, int twice_power, double overflow)
+static double wcrt_small_half_power(
+    double base, int twice_power, double overflow)
 {
     int scale;
     double factor = frexp(base, &scale);
     double product = 1.0;
-    unsigned int magnitude = (unsigned int)(twice_power < 0 ? -twice_power : twice_power);
+    unsigned int magnitude =
+        (unsigned int)(twice_power < 0 ? -twice_power : twice_power);
     unsigned int remaining = magnitude / 2;
     long shift = (long)scale * (long)remaining;
     if (magnitude & 1U) {
@@ -1065,7 +1072,8 @@ static double wcrt_power(double base, double power, int cpp_range)
         return 0.0;
     }
     integer_power = modf(power, &integral) == 0.0;
-    negative_result = __wcrt_signbit(base) && integer_power && fmod(fabs(integral), 2.0) == 1.0;
+    negative_result = __wcrt_signbit(base) && integer_power &&
+                      fmod(fabs(integral), 2.0) == 1.0;
     if (base == 0.0) {
         if (power < 0.0) {
             errno = cpp_range ? ERANGE : EDOM;
@@ -1087,7 +1095,8 @@ static double wcrt_power(double base, double power, int cpp_range)
     if (power == 0.5 || power == -0.5) {
         result = sqrt(base);
         if (power < 0.0) result = 1.0 / result;
-    } else if (power >= -32.0 && power <= 32.0 && modf(power * 2.0, &integral) == 0.0) {
+    } else if (power >= -32.0 && power <= 32.0 &&
+               modf(power * 2.0, &integral) == 0.0) {
         result = wcrt_small_half_power(base, (int)integral, overflow);
     } else {
         const double exponent = power * log(base);
@@ -1112,7 +1121,8 @@ double __wcrt_pow_cpp(double base, double power)
 }
 
 #if defined(__i386__)
-double __wcrt_ms_x86_math_exception(char *name, int type, double argument, double result)
+double __wcrt_ms_x86_math_exception(
+    char *name, int type, double argument, double result)
 {
     int error = errno;
     if (type == _DOMAIN) error = EDOM;
@@ -1122,7 +1132,8 @@ double __wcrt_ms_x86_math_exception(char *name, int type, double argument, doubl
 
 /* The x86 MSVC compiler intrinsics use the Microsoft results on errors.
  * Public C89 math continues to use WCRT's historical result conventions. */
-static double wcrt_ms_x86_domain(char *name, double first, double second, int replacement)
+static double wcrt_ms_x86_domain(
+    char *name, double first, double second, int replacement)
 {
     double invalid = -wcrt_quiet_nan();
     return wcrt_math_error(name, _DOMAIN, first, second, invalid,
@@ -1131,22 +1142,26 @@ static double wcrt_ms_x86_domain(char *name, double first, double second, int re
 
 double __wcrt_ms_x86_cos(double value)
 {
-    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("cos", value, 0.0, 0) : cos(value);
+    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("cos", value, 0.0, 0)
+                                   : cos(value);
 }
 
 double __wcrt_ms_x86_sin(double value)
 {
-    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("sin", value, 0.0, 0) : sin(value);
+    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("sin", value, 0.0, 0)
+                                   : sin(value);
 }
 
 double __wcrt_ms_x86_tan(double value)
 {
-    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("tan", value, 0.0, 0) : tan(value);
+    return wcrt_is_infinite(value) ? wcrt_ms_x86_domain("tan", value, 0.0, 0)
+                                   : tan(value);
 }
 
 double __wcrt_ms_x86_sqrt(double value)
 {
-    return value < 0.0 ? wcrt_ms_x86_domain("sqrt", value, 0.0, 1) : sqrt(value);
+    return value < 0.0 ? wcrt_ms_x86_domain("sqrt", value, 0.0, 1)
+                       : sqrt(value);
 }
 
 double __wcrt_ms_x86_fmod(double first, double second)
@@ -1162,7 +1177,8 @@ static double wcrt_ms_x86_logarithm(double value, char *name, double scale)
     if (value < 0.0) return wcrt_ms_x86_domain(name, value, 0.0, 0);
     if (value == 0.0) {
         double singular = -wcrt_infinity();
-        return wcrt_math_error(name, _SING, value, 0.0, singular, 0, singular, ERANGE);
+        return wcrt_math_error(
+            name, _SING, value, 0.0, singular, 0, singular, ERANGE);
     }
     return wcrt_log_core(value) / scale;
 }
@@ -1184,10 +1200,12 @@ double __wcrt_ms_x86_exp(double value)
     if (wcrt_is_finite(value)) {
         if (value > 709.782712893384) {
             double limit = wcrt_infinity();
-            return wcrt_math_error("exp", _OVERFLOW, value, 0.0, limit, 0, limit, ERANGE);
+            return wcrt_math_error(
+                "exp", _OVERFLOW, value, 0.0, limit, 0, limit, ERANGE);
         }
         if (value < -745.1332191019411)
-            return wcrt_math_error("exp", _UNDERFLOW, value, 0.0, 0.0, 0, 0.0, saved_errno);
+            return wcrt_math_error(
+                "exp", _UNDERFLOW, value, 0.0, 0.0, 0, 0.0, saved_errno);
     }
     result = __wcrt_exp_cpp(value);
     if (result < DBL_MIN) errno = saved_errno;
@@ -1215,7 +1233,8 @@ double sinh(double value)
     magnitude = fabs(value);
     if (magnitude > 710.4758600739439)
         return wcrt_math_error("sinh", _OVERFLOW, value, 0.0,
-            copysign(wcrt_infinity(), value), 1, copysign(0.5 * HUGE_VAL, value), ERANGE);
+            copysign(wcrt_infinity(), value), 1,
+            copysign(0.5 * HUGE_VAL, value), ERANGE);
     positive = wcrt_exp_with_limit(magnitude, HUGE_VAL);
     negative = 1.0 / positive;
     return copysign(0.5 * (positive - negative), value);

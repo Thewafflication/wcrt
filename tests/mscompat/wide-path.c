@@ -18,7 +18,8 @@
 #endif
 
 __declspec(dllimport) int WCRT_TEST_WINAPI DeleteFileW(const wchar_t *path);
-__declspec(dllimport) int WCRT_TEST_WINAPI RemoveDirectoryW(const wchar_t *path);
+__declspec(dllimport) int WCRT_TEST_WINAPI RemoveDirectoryW(
+    const wchar_t *path);
 
 static const wchar_t directory[] = L"wcrt-\x6c34";
 static const wchar_t filename[] = L"stream-\xd83d\xde80.bin";
@@ -58,10 +59,12 @@ static int check_descriptor(void)
 
     if (_wstat64(filename, &status) != 0 || status.st_size != 3 ||
         (status.st_mode & _S_IFREG) == 0) return 19;
-    if (_wchmod(filename, _S_IREAD) != 0 ||
-        _wstat64(filename, &status) != 0 || (status.st_mode & _S_IWRITE)) return 20;
+    if (_wchmod(filename, _S_IREAD) != 0 || _wstat64(filename, &status) != 0 ||
+        (status.st_mode & _S_IWRITE))
+        return 20;
     if (_wchmod(filename, _S_IREAD | _S_IWRITE) != 0 ||
-        _wstat64(filename, &status) != 0 || !(status.st_mode & _S_IWRITE)) return 21;
+        _wstat64(filename, &status) != 0 || !(status.st_mode & _S_IWRITE))
+        return 21;
     if (_wopen(filename, _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY,
         _S_IREAD | _S_IWRITE) != -1 || errno != EEXIST) return 22;
     fd = _wopen(filename, _O_RDONLY | _O_BINARY);

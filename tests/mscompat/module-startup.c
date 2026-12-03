@@ -1,4 +1,5 @@
-/** @file module-startup.c @brief Exercises MSVC initializer and module exit tables. */
+/** @file module-startup.c @brief Exercises MSVC initializer and module exit
+ * tables. */
 
 #include <process.h>
 #include <stddef.h>
@@ -9,8 +10,10 @@
 #define TEST_WINAPI __stdcall
 #endif
 
-__declspec(dllimport) unsigned long TEST_WINAPI WaitForSingleObject(void *handle, unsigned long timeout);
-__declspec(dllimport) int TEST_WINAPI GetExitCodeThread(void *handle, unsigned long *status);
+__declspec(dllimport) unsigned long TEST_WINAPI WaitForSingleObject(
+    void *handle, unsigned long timeout);
+__declspec(dllimport) int TEST_WINAPI GetExitCodeThread(
+    void *handle, unsigned long *status);
 __declspec(dllimport) int TEST_WINAPI CloseHandle(void *handle);
 
 static _onexit_table_t first_module;
@@ -45,8 +48,10 @@ static unsigned int TEST_WINAPI register_many(void *argument)
 
 int main(void)
 {
-    _PVFV void_initializers[] = {NULL, initialize_first, initialize_second, initialize_first};
-    _PIFV checked_initializers[] = {NULL, initialize_ok, initialize_failure, initialize_ok};
+    _PVFV void_initializers[] = {
+        NULL, initialize_first, initialize_second, initialize_first};
+    _PIFV checked_initializers[] = {
+        NULL, initialize_ok, initialize_failure, initialize_ok};
     void *threads[4];
     unsigned int index;
     unsigned long status;
@@ -59,8 +64,10 @@ int main(void)
     if (_initterm_e(checked_initializers, checked_initializers + 2) != 0 ||
         order != 121) return 3;
     order = 0;
-    if (_initialize_onexit_table(NULL) != -1 || _register_onexit_function(NULL, NULL) != -1 ||
-        _execute_onexit_table(NULL) != -1) return 4;
+    if (_initialize_onexit_table(NULL) != -1 ||
+        _register_onexit_function(NULL, NULL) != -1 ||
+        _execute_onexit_table(NULL) != -1)
+        return 4;
     if (_initialize_onexit_table(&first_module) != 0 ||
         _initialize_onexit_table(&second_module) != 0) return 5;
     if (_register_onexit_function(&first_module, record_first) != 0 ||
@@ -74,7 +81,8 @@ int main(void)
 
     if (_initialize_onexit_table(&first_module) != 0) return 10;
     for (index = 0; index < 4; ++index) {
-        threads[index] = (void *)_beginthreadex(NULL, 0, register_many, &first_module, 0, NULL);
+        threads[index] = (void *)_beginthreadex(
+            NULL, 0, register_many, &first_module, 0, NULL);
         if (threads[index] == NULL) return 11;
     }
     for (index = 0; index < 4; ++index) {

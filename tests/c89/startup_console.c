@@ -26,9 +26,8 @@ static void startup_exit_callback(void)
 
 /**
  * @brief Checks arguments, return propagation, and normal termination.
- * @param argument_count Number of command-line arguments.
- * @param argument_values Null-terminated command-line argument vector.
- * @return Controlled test status.
+ * @details Checks the argument count and null-terminated vector and returns
+ * a test result code.
  */
 int main(int argument_count, char **argument_values)
 {

@@ -38,7 +38,8 @@ void _makepath(char *path, const char *drive, const char *directory,
     if (directory != NULL && *directory != '\0') {
         start = directory;
         while (*directory != '\0') *cursor++ = *directory++;
-        if (directory > start && !wcrt_path_separator(directory[-1])) *cursor++ = '\\';
+        if (directory > start && !wcrt_path_separator(directory[-1]))
+            *cursor++ = '\\';
     }
     if (filename != NULL) {
         while (*filename != '\0') *cursor++ = *filename++;
@@ -106,8 +107,9 @@ static size_t wcrt_wide_path_length(const wchar_t *text, size_t limit)
     return length;
 }
 
-errno_t __cdecl _wmakepath_s(wchar_t *path, size_t capacity, const wchar_t *drive,
-    const wchar_t *directory, const wchar_t *filename, const wchar_t *extension)
+errno_t __cdecl _wmakepath_s(wchar_t *path, size_t capacity,
+    const wchar_t *drive, const wchar_t *directory, const wchar_t *filename,
+    const wchar_t *extension)
 {
     wchar_t volume[2];
     wchar_t *cursor = path;
@@ -122,19 +124,24 @@ errno_t __cdecl _wmakepath_s(wchar_t *path, size_t capacity, const wchar_t *driv
     if (drive != NULL && *drive != L'\0') {
         volume[0] = *drive;
         volume[1] = L':';
-        if (!wcrt_append_path_span(&cursor, &remaining, volume, 2)) goto too_short;
+        if (!wcrt_append_path_span(&cursor, &remaining, volume, 2))
+            goto too_short;
     }
     length = wcrt_wide_path_length(directory, remaining + 1);
-    if (!wcrt_append_path_span(&cursor, &remaining, directory, length)) goto too_short;
+    if (!wcrt_append_path_span(&cursor, &remaining, directory, length))
+        goto too_short;
     if (length != 0 && !wcrt_path_separator(directory[length - 1]) &&
         !wcrt_append_path_span(&cursor, &remaining, L"\\", 1)) goto too_short;
     length = wcrt_wide_path_length(filename, remaining + 1);
-    if (!wcrt_append_path_span(&cursor, &remaining, filename, length)) goto too_short;
+    if (!wcrt_append_path_span(&cursor, &remaining, filename, length))
+        goto too_short;
     if (extension != NULL && *extension != L'\0') {
         if (*extension != L'.' &&
-            !wcrt_append_path_span(&cursor, &remaining, L".", 1)) goto too_short;
+            !wcrt_append_path_span(&cursor, &remaining, L".", 1))
+            goto too_short;
         length = wcrt_wide_path_length(extension, remaining + 1);
-        if (!wcrt_append_path_span(&cursor, &remaining, extension, length)) goto too_short;
+        if (!wcrt_append_path_span(&cursor, &remaining, extension, length))
+            goto too_short;
     }
     *cursor = L'\0';
     return 0;
@@ -145,12 +152,14 @@ too_short:
     return ERANGE;
 }
 
-errno_t __cdecl _wsplitpath_s(const wchar_t *path, wchar_t *drive, size_t drive_capacity,
-    wchar_t *directory, size_t directory_capacity, wchar_t *filename, size_t filename_capacity,
-    wchar_t *extension, size_t extension_capacity)
+errno_t __cdecl _wsplitpath_s(const wchar_t *path, wchar_t *drive,
+    size_t drive_capacity, wchar_t *directory, size_t directory_capacity,
+    wchar_t *filename, size_t filename_capacity, wchar_t *extension,
+    size_t extension_capacity)
 {
     wchar_t *outputs[] = {drive, directory, filename, extension};
-    size_t capacities[] = {drive_capacity, directory_capacity, filename_capacity, extension_capacity};
+    size_t capacities[] = {drive_capacity, directory_capacity,
+        filename_capacity, extension_capacity};
     const wchar_t *boundaries[5];
     const wchar_t *cursor;
     size_t index;
@@ -192,7 +201,8 @@ errno_t __cdecl _wsplitpath_s(const wchar_t *path, wchar_t *drive, size_t drive_
 
 failure:
     for (index = 0; index < 4; ++index) {
-        if (outputs[index] != NULL && capacities[index] != 0) *outputs[index] = L'\0';
+        if (outputs[index] != NULL && capacities[index] != 0)
+            *outputs[index] = L'\0';
     }
     errno = error;
     return error;

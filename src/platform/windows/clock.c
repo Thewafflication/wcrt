@@ -36,7 +36,8 @@ struct wcrt_system_time {
     unsigned short milliseconds;
 };
 
-/** @brief Standard and daylight offsets returned by the Windows timezone API. */
+/** @brief Standard and daylight offsets returned by the Windows timezone API.
+ */
 struct wcrt_time_zone {
     long bias;
     wchar_t standard_name[32];
@@ -142,15 +143,17 @@ int __wcrt_utc_to_local_calendar(time_t utc, time_t *local, int *daylight)
     struct wcrt_system_time local_fields;
     struct wcrt_time_zone zone;
 
-    wcrt_store_ticks(&file, (unsigned long long)utc * 10000000ULL + WCRT_EPOCH_TICKS);
+    wcrt_store_ticks(
+        &file, (unsigned long long)utc * 10000000ULL + WCRT_EPOCH_TICKS);
     if (!FileTimeToSystemTime(&file, &utc_fields) ||
         GetTimeZoneInformation(&zone) == 0xffffffffUL ||
         !SystemTimeToTzSpecificLocalTime(&zone, &utc_fields, &local_fields) ||
         !SystemTimeToFileTime(&local_fields, &file)) return 0;
     *local = (time_t)(wcrt_file_ticks(&file) / 10000000ULL) - 11644473600LL;
-    *daylight = zone.standard_date.month != 0 && zone.daylight_date.month != 0 &&
-        zone.standard_bias != zone.daylight_bias &&
-        utc - *local == ((time_t)zone.bias + zone.daylight_bias) * 60;
+    *daylight = zone.standard_date.month != 0 &&
+                zone.daylight_date.month != 0 &&
+                zone.standard_bias != zone.daylight_bias &&
+                utc - *local == ((time_t)zone.bias + zone.daylight_bias) * 60;
     return 1;
 }
 

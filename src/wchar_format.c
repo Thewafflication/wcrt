@@ -54,12 +54,14 @@ static void wcrt_wemit(struct wcrt_woutput *output, wchar_t character)
     if (output->failed) return;
     if (output->stream != (FILE *)0) {
         if (fputwc(character, output->stream) == WEOF) output->failed = 1;
-    } else if (output->string != NULL && (output->ms == NULL ?
-        output->count + 1 < output->capacity : output->count < output->capacity)) {
+    } else if (output->string != NULL &&
+               (output->ms == NULL ? output->count + 1 < output->capacity
+                                   : output->count < output->capacity)) {
         output->string[output->count] = character;
     } else if (output->string != NULL || output->ms == NULL) {
         output->overflow = 1;
-        if (output->ms != NULL && !(output->ms->flags & WCRT_PRINTF_STANDARD_COUNT)) {
+        if (output->ms != NULL &&
+            !(output->ms->flags & WCRT_PRINTF_STANDARD_COUNT)) {
             output->failed = 1;
             return;
         }
@@ -162,27 +164,34 @@ static int wcrt_emit_narrow_result(struct wcrt_woutput *output,
     int written;
     char *text;
 
-    if (kind == 1) length = wcrt_wformat_narrow(output->ms, NULL, 0, format, signed_value);
+    if (kind == 1)
+        length = wcrt_wformat_narrow(output->ms, NULL, 0, format, signed_value);
     else if (kind == 2) {
-        length = wcrt_wformat_narrow(output->ms, NULL, 0, format, unsigned_value);
+        length =
+            wcrt_wformat_narrow(output->ms, NULL, 0, format, unsigned_value);
     } else if (kind == 3) {
         length = wcrt_wformat_narrow(output->ms, NULL, 0, format, pointer);
     } else if (kind == 4) {
-        length = wcrt_wformat_narrow(output->ms, NULL, 0, format, (double)real_value);
+        length = wcrt_wformat_narrow(
+            output->ms, NULL, 0, format, (double)real_value);
     } else {
         length = wcrt_wformat_narrow(output->ms, NULL, 0, format, real_value);
     }
     if (length < 0 || (size_t)length == (size_t)-1) return -1;
     text = (char *)malloc((size_t)length + 1U);
     if (text == (char *)0) return -1;
-    if (kind == 1) written = wcrt_wformat_narrow(output->ms, text, (size_t)length + 1U,
-        format, signed_value);
-    else if (kind == 2) written = wcrt_wformat_narrow(output->ms, text, (size_t)length + 1U,
-        format, unsigned_value);
-    else if (kind == 3) written = wcrt_wformat_narrow(output->ms, text, (size_t)length + 1U,
-        format, pointer);
-    else if (kind == 4) written = wcrt_wformat_narrow(output->ms, text, (size_t)length + 1U,
-        format, (double)real_value);
+    if (kind == 1)
+        written = wcrt_wformat_narrow(
+            output->ms, text, (size_t)length + 1U, format, signed_value);
+    else if (kind == 2)
+        written = wcrt_wformat_narrow(
+            output->ms, text, (size_t)length + 1U, format, unsigned_value);
+    else if (kind == 3)
+        written = wcrt_wformat_narrow(
+            output->ms, text, (size_t)length + 1U, format, pointer);
+    else if (kind == 4)
+        written = wcrt_wformat_narrow(
+            output->ms, text, (size_t)length + 1U, format, (double)real_value);
     else written = wcrt_wformat_narrow(output->ms, text, (size_t)length + 1U,
         format, real_value);
     if (written == length) {
@@ -295,14 +304,17 @@ static int wcrt_wformat_string(struct wcrt_woutput *output,
 }
 
 static void wcrt_wformat_counted(struct wcrt_woutput *output,
-    const struct wcrt_wformat_spec *spec, const struct wcrt_ms_counted_string *value)
+    const struct wcrt_wformat_spec *spec,
+    const struct wcrt_ms_counted_string *value)
 {
     int wide = spec->length == WCRT_WFORMAT_L ||
-        (spec->length != WCRT_WFORMAT_H && !(output->ms->flags & WCRT_PRINTF_LEGACY_WIDE));
+               (spec->length != WCRT_WFORMAT_H &&
+                   !(output->ms->flags & WCRT_PRINTF_LEGACY_WIDE));
     if (value == NULL || value->buffer == NULL) {
         wcrt_wwide_field(output, L"(null)", 6, spec);
     } else if (wide) {
-        wcrt_wwide_field(output, value->buffer, value->length / sizeof(wchar_t), spec);
+        wcrt_wwide_field(
+            output, value->buffer, value->length / sizeof(wchar_t), spec);
     } else {
         const unsigned char *text = value->buffer;
         int length = value->length;
@@ -332,7 +344,8 @@ static int wcrt_wformat_conversion(struct wcrt_woutput *output,
         return 0;
     }
     if (spec->conversion == L'n') {
-        if (output->ms != NULL && (output->ms->secure || !output->ms->count_enabled)) {
+        if (output->ms != NULL &&
+            (output->ms->secure || !output->ms->count_enabled)) {
             output->invalid = 1;
             return -1;
         }
@@ -497,11 +510,14 @@ static int wcrt_wformat(struct wcrt_woutput *output, const wchar_t *format,
         !output->failed && !output->overflow) {
         output->string[output->count] = 0;
     }
-    return output->failed || (ms == NULL && output->overflow) ? -1 : (int)output->count;
+    return output->failed || (ms == NULL && output->overflow)
+               ? -1
+               : (int)output->count;
 }
 
 int __wcrt_vformat_ms_wide(struct wcrt_ms_format_output *destination,
-    const struct wcrt_ms_format *options, const wchar_t *format, va_list arguments)
+    const struct wcrt_ms_format *options, const wchar_t *format,
+    va_list arguments)
 {
     struct wcrt_woutput output = {0};
     int result;
@@ -509,13 +525,15 @@ int __wcrt_vformat_ms_wide(struct wcrt_ms_format_output *destination,
     output.capacity = destination->capacity;
     output.ms = options;
     result = wcrt_wformat(&output, format, arguments);
-    destination->used = output.count < output.capacity ? output.count : output.capacity;
+    destination->used =
+        output.count < output.capacity ? output.count : output.capacity;
     destination->overflow = output.overflow;
     destination->invalid = output.invalid;
     return result;
 }
 
-static int wcrt_vfwprintf_unlocked(FILE *stream, const wchar_t *format, va_list arguments)
+static int wcrt_vfwprintf_unlocked(
+    FILE *stream, const wchar_t *format, va_list arguments)
 {
     struct wcrt_woutput output = {0};
     if (stream == (FILE *)0 || format == (const wchar_t *)0) return -1;

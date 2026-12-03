@@ -46,8 +46,8 @@ union wcrt_format_double {
     double value;
 };
 
-static const char *wcrt_special_number(unsigned long long magnitude, int negative,
-    int upper, const struct wcrt_ms_format *ms)
+static const char *wcrt_special_number(unsigned long long magnitude,
+    int negative, int upper, const struct wcrt_ms_format *ms)
 {
     const unsigned long long quiet_bit = 1ULL << 51;
     unsigned long long fraction = magnitude & 0xfffffffffffffULL;
@@ -58,7 +58,8 @@ static const char *wcrt_special_number(unsigned long long magnitude, int negativ
     }
     if (fraction == 0) return upper ? "INF" : "inf";
     if (ms != NULL) {
-        if (negative && fraction == quiet_bit) return upper ? "NAN(IND)" : "nan(ind)";
+        if (negative && fraction == quiet_bit)
+            return upper ? "NAN(IND)" : "nan(ind)";
         if (!(fraction & quiet_bit)) return upper ? "NAN(SNAN)" : "nan(snan)";
     }
     return upper ? "NAN" : "nan";
@@ -136,7 +137,8 @@ static int wcrt_unsigned(char *result, unsigned long long value, int base,
 }
 
 /** @brief Appends a signed decimal exponent with at least two digits. */
-static int wcrt_exponent(char *result, int exponent, int upper, int minimum_digits)
+static int wcrt_exponent(
+    char *result, int exponent, int upper, int minimum_digits)
 {
     char digits[16];
     int count;
@@ -203,7 +205,8 @@ static void wcrt_decimal_expand(struct wcrt_decimal *decimal,
             --power;
         }
         for (index = 0; index < word_count; ++index) {
-            unsigned long long product = (unsigned long long)words[index] * factor + carry;
+            unsigned long long product =
+                (unsigned long long)words[index] * factor + carry;
             words[index] = (unsigned long)(product % WCRT_DECIMAL_BASE);
             carry = product / WCRT_DECIMAL_BASE;
         }
@@ -238,9 +241,11 @@ static void wcrt_decimal_round(struct wcrt_decimal *decimal, int keep,
         round_up = decimal->digits[keep] > '5';
         if (decimal->digits[keep] == '5') {
             index = keep + 1;
-            while (index < decimal->count && decimal->digits[index] == '0') ++index;
-            round_up = rounding == WCRT_FORMAT_HALF_UP || index < decimal->count ||
-                (keep > 0 && ((decimal->digits[keep - 1] - '0') & 1));
+            while (index < decimal->count && decimal->digits[index] == '0')
+                ++index;
+            round_up = rounding == WCRT_FORMAT_HALF_UP ||
+                       index < decimal->count ||
+                       (keep > 0 && ((decimal->digits[keep - 1] - '0') & 1));
         }
     }
     if (keep <= 0) {
@@ -291,11 +296,13 @@ static int wcrt_decimal_write(char *result, const struct wcrt_decimal *decimal,
         result[position++] = wcrt_decimal_at(decimal, power);
     }
     if (trim && !alternate && position > decimal_position) {
-        while (position > decimal_position + 1 && result[position - 1] == '0') --position;
+        while (position > decimal_position + 1 && result[position - 1] == '0')
+            --position;
         if (position == decimal_position + 1) --position;
     }
     if (scientific) {
-        position += wcrt_exponent(result + position, decimal->exponent, upper, exponent_digits);
+        position += wcrt_exponent(
+            result + position, decimal->exponent, upper, exponent_digits);
     }
     result[position] = '\0';
     return position;
@@ -304,7 +311,8 @@ static int wcrt_decimal_write(char *result, const struct wcrt_decimal *decimal,
 /** @brief Formats finite or special decimal floating output. */
 static int wcrt_decimal_float(char *result, unsigned long long magnitude,
     int precision, int alternate, int upper, char conversion,
-    enum wcrt_format_rounding rounding, int negative, const struct wcrt_ms_format *ms)
+    enum wcrt_format_rounding rounding, int negative,
+    const struct wcrt_ms_format *ms)
 {
     struct wcrt_decimal decimal;
     int trim = conversion == 'g' || conversion == 'G';
@@ -330,11 +338,11 @@ static int wcrt_decimal_float(char *result, unsigned long long magnitude,
         scientific = decimal.exponent < -4 || decimal.exponent >= precision;
         precision -= scientific ? 1 : decimal.exponent + 1;
     } else {
-        wcrt_decimal_round(&decimal, precision + (scientific ? 0 : decimal.exponent) + 1,
-            rounding);
+        wcrt_decimal_round(&decimal,
+            precision + (scientific ? 0 : decimal.exponent) + 1, rounding);
     }
-    return wcrt_decimal_write(result, &decimal, precision, alternate, upper, trim,
-        scientific, exponent_digits);
+    return wcrt_decimal_write(result, &decimal, precision, alternate, upper,
+        trim, scientific, exponent_digits);
 }
 
 /** @brief Formats exact hexadecimal floating output. */
@@ -361,14 +369,15 @@ static int wcrt_hexadecimal_float(char *result, double value, int precision,
             char *exponent_marker;
             result[0] = '0';
             result[1] = upper ? 'X' : 'x';
-            wcrt_decimal_float(result + 2, magnitude, requested, alternate, 0, 'e',
-                rounding, negative, ms);
+            wcrt_decimal_float(result + 2, magnitude, requested, alternate, 0,
+                'e', rounding, negative, ms);
             exponent_marker = strrchr(result + 2, 'e');
             *exponent_marker = upper ? 'P' : 'p';
             exponent_marker[3] = '\0';
             return (int)(exponent_marker + 3 - result);
         } else {
-            const char *word = wcrt_special_number(magnitude, negative, upper, ms);
+            const char *word =
+                wcrt_special_number(magnitude, negative, upper, ms);
             strcpy(result, word);
             return (int)strlen(word);
         }
@@ -684,9 +693,12 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
             } else {
                 number = wcrt_unsigned_argument(&arguments, length);
             }
-            digit_count = number == 0 && precision == 0 ? 0 :
-                wcrt_unsigned(digits, number, base, conversion == 'X' || ms_pointer);
-            if (!ms_pointer && (conversion == 'p' || (alternate && number != 0)) &&
+            digit_count = number == 0 && precision == 0
+                              ? 0
+                              : wcrt_unsigned(digits, number, base,
+                                    conversion == 'X' || ms_pointer);
+            if (!ms_pointer &&
+                (conversion == 'p' || (alternate && number != 0)) &&
                 base == 16) {
                 field_value[value_length++] = '0';
                 field_value[value_length++] = conversion == 'X' ? 'X' : 'x';
@@ -716,8 +728,8 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
         } else if (ms != NULL && conversion == 'Z') {
             const struct wcrt_ms_counted_string *counted =
                 va_arg(arguments, const struct wcrt_ms_counted_string *);
-            wcrt_emit_ms_counted_string(output, counted, length != WCRT_LENGTH_H,
-                width, left);
+            wcrt_emit_ms_counted_string(
+                output, counted, length != WCRT_LENGTH_H, width, left);
             continue;
         } else if (conversion == 's') {
             if (length == WCRT_LENGTH_L) {
@@ -754,7 +766,8 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
                 if (precision < 0) string_length = strlen(string);
                 else {
                     string_length = 0;
-                    while (string_length < (size_t)precision && string[string_length] != '\0') {
+                    while (string_length < (size_t)precision &&
+                           string[string_length] != '\0') {
                         ++string_length;
                     }
                 }
@@ -774,8 +787,8 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
             unsigned long long magnitude;
             int upper = conversion == 'F' || conversion == 'E' ||
                 conversion == 'G' || conversion == 'A';
-            enum wcrt_format_rounding rounding = ms == NULL ? WCRT_FORMAT_HALF_EVEN :
-                ms->rounding;
+            enum wcrt_format_rounding rounding =
+                ms == NULL ? WCRT_FORMAT_HALF_EVEN : ms->rounding;
             int negative;
             size_t capacity;
             represented.value = number;
@@ -798,10 +811,12 @@ static int wcrt_format(struct wcrt_output *output, const char *format,
                 0x7ff0000000000000ULL) {
                 zero = 0;
             }
-            if (rounding == WCRT_FORMAT_DOWNWARD || rounding == WCRT_FORMAT_UPWARD) {
+            if (rounding == WCRT_FORMAT_DOWNWARD ||
+                rounding == WCRT_FORMAT_UPWARD) {
                 int away_from_zero = rounding == (negative ?
                     WCRT_FORMAT_DOWNWARD : WCRT_FORMAT_UPWARD);
-                rounding = away_from_zero ? WCRT_FORMAT_UPWARD : WCRT_FORMAT_TOWARD_ZERO;
+                rounding = away_from_zero ? WCRT_FORMAT_UPWARD
+                                          : WCRT_FORMAT_TOWARD_ZERO;
             }
             if (conversion == 'a' || conversion == 'A') {
                 value_length += wcrt_hexadecimal_float(
@@ -852,10 +867,12 @@ int __wcrt_vformat_ms_narrow(struct wcrt_ms_format_output *destination,
     output.limit = destination->capacity;
     output.bounded = 1;
     output.ms = options;
-    if (output.stream != NULL && __wcrt_lock_stream(output.stream) != 0) return -1;
+    if (output.stream != NULL && __wcrt_lock_stream(output.stream) != 0)
+        return -1;
     result = wcrt_format(&output, format, arguments);
     if (output.stream != NULL) __wcrt_unlock_stream(output.stream);
-    destination->used = output.count < output.limit ? output.count : output.limit;
+    destination->used =
+        output.count < output.limit ? output.count : output.limit;
     destination->overflow = output.overflow;
     destination->invalid = output.invalid;
     return result;

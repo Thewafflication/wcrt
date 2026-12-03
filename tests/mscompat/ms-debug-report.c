@@ -1,3 +1,8 @@
+/**
+ * @file ms-debug-report.c
+ * @brief Checks narrow and wide debug reports.
+ */
+
 #include <crtdbg.h>
 #include <errno.h>
 #include <io.h>
@@ -30,17 +35,22 @@ int main(void)
             _CrtSetReportFile(type, target) != _CRTDBG_INVALID_HFILE ||
             _CrtSetReportFile(type, _CRTDBG_REPORT_FILE) != target) return 3;
     }
-    if (_CrtDbgReport(_CRT_WARN, "report.c", 12, NULL, "test %s %d\n", "narrow", 5) ||
-        _CrtDbgReportW(_CRT_ERROR, L"report-w.c", 27, NULL, L"test %s %d\n", L"wide", 7) ||
+    if (_CrtDbgReport(
+            _CRT_WARN, "report.c", 12, NULL, "test %s %d\n", "narrow", 5) ||
+        _CrtDbgReportW(
+            _CRT_ERROR, L"report-w.c", 27, NULL, L"test %s %d\n", L"wide", 7) ||
         _CrtDbgReport(_CRT_ASSERT, NULL, 0, NULL, "count %d", 2) ||
         _CrtDbgReportW(_CRT_ASSERT, NULL, 0, NULL, NULL) ||
-        _CrtDbgReportW(_CRT_WARN, NULL, 0, NULL, L"chandr\x0101")) return 4;
+        _CrtDbgReportW(_CRT_WARN, NULL, 0, NULL, L"chandr\x0101"))
+        return 4;
     memset(oversized, 'z', sizeof(oversized) - 1);
     oversized[sizeof(oversized) - 1] = '\0';
     if (_CrtDbgReport(_CRT_WARN, NULL, 0, NULL, "%s", oversized)) return 5;
     errno = EINVAL;
     if (_CrtDbgReport(-1, NULL, 0, NULL, NULL) != -1 ||
-        _CrtDbgReportW(_CRT_ERRCNT, NULL, 0, NULL, NULL) != -1 || errno != EINVAL) return 6;
+        _CrtDbgReportW(_CRT_ERRCNT, NULL, 0, NULL, NULL) != -1 ||
+        errno != EINVAL)
+        return 6;
     if (fseek(stream, 0, SEEK_SET) != 0 ||
         fread(observed, 1, sizeof(observed), stream) != sizeof(expected) - 1 ||
         memcmp(observed, expected, sizeof(expected) - 1)) return 7;

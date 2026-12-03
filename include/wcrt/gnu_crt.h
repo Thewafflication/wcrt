@@ -1,4 +1,5 @@
-/** @file gnu_crt.h @brief Selected C ABI entry points used by GNU runtime archives. */
+/** @file gnu_crt.h @brief Selected C ABI entry points used by GNU runtime
+ * archives. */
 #ifndef WCRT_GNU_CRT_H
 #define WCRT_GNU_CRT_H
 
@@ -55,7 +56,8 @@ size_t __cdecl wcsnlen(const wchar_t *text, size_t capacity);
 int __cdecl __ms_vsnprintf(char *destination, size_t count,
     const char *format, va_list arguments);
 
-void __cdecl _assert(const char *expression, const char *file, unsigned int line);
+void __cdecl _assert(
+    const char *expression, const char *file, unsigned int line);
 
 #ifdef __cplusplus
 }

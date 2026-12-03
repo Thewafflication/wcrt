@@ -1,4 +1,5 @@
-/** @file ms_except_x86.c @brief Implements the Microsoft x87 unary math exception bridge. */
+/** @file ms_except_x86.c @brief Implements the Microsoft x87 unary math
+ * exception bridge. */
 #if defined(__i386__)
 
 #include <fenv.h>
@@ -86,8 +87,10 @@ static double wcrt_masked_overflow(double result, unsigned int control)
     int finite;
     rounded.value = result;
     sign = rounded.bits & WCRT_BINARY64_SIGN;
-    finite = round == 0x0c00U || (round == 0x0400U && !sign) || (round == 0x0800U && sign);
-    rounded.bits = sign | (finite ? 0x7fefffffffffffffULL : 0x7ff0000000000000ULL);
+    finite = round == 0x0c00U || (round == 0x0400U && !sign) ||
+             (round == 0x0800U && sign);
+    rounded.bits =
+        sign | (finite ? 0x7fefffffffffffffULL : 0x7ff0000000000000ULL);
     return rounded.value;
 }
 
@@ -115,7 +118,8 @@ static double wcrt_masked_underflow(double result, unsigned int *pending)
     }
     shift = 1 - exponent;
     shortened = shift < 53 ? fraction >> shift : 0;
-    if ((shift >= 53 || (shortened << shift) != fraction) || (*pending & FE_INEXACT))
+    if ((shift >= 53 || (shortened << shift) != fraction) ||
+        (*pending & FE_INEXACT))
         *pending |= FE_UNDERFLOW | FE_INEXACT;
     else
         *pending &= ~FE_UNDERFLOW;
@@ -176,7 +180,9 @@ double __cdecl _except1(unsigned int flags, int operation, double argument,
         }
     }
     if (pending) feraiseexcept((int)pending);
-    if (unmasked) result = wcrt_ieee_raise(floating, unmasked, operation, argument, result, control);
+    if (unmasked)
+        result = wcrt_ieee_raise(
+            floating, unmasked, operation, argument, result, control);
 
     if (flags & WCRT_EXCEPT_TOTAL_LOSS) type = _TLOSS;
     else if (flags & WCRT_EXCEPT_INVALID) type = _DOMAIN;
@@ -184,8 +190,10 @@ double __cdecl _except1(unsigned int flags, int operation, double argument,
     else if (flags & WCRT_EXCEPT_OVERFLOW) type = _OVERFLOW;
     else if (flags & WCRT_EXCEPT_UNDERFLOW) type = _UNDERFLOW;
     if (type) {
-        if ((unsigned int)operation >= sizeof(names) / sizeof(names[0])) operation = 0;
-        result = __wcrt_ms_x86_math_exception(names[operation], type, argument, result);
+        if ((unsigned int)operation >= sizeof(names) / sizeof(names[0]))
+            operation = 0;
+        result = __wcrt_ms_x86_math_exception(
+            names[operation], type, argument, result);
     }
     __asm__ volatile ("fldcw %0" : : "m" (control));
     return result;

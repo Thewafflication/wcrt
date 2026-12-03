@@ -1,4 +1,5 @@
-/** @file rand-s.c @brief Checks secure random status and rand state isolation. */
+/** @file rand-s.c @brief Checks secure random status and rand state isolation.
+ */
 #define _CRT_RAND_S 1
 #define WCRT_MS_ERRNO 1
 #include <stdlib.h>

@@ -98,7 +98,8 @@ struct tm *__cdecl wcrt_localtime32(const long *timer);
 /** @brief Writes local calendar fields into caller-owned storage. */
 errno_t __cdecl _localtime32_s(struct tm *destination, const long *timer);
 /** @brief Writes local calendar fields for a signed 64-bit timestamp. */
-errno_t __cdecl _localtime64_s(struct tm *destination, const wcrt_ms_int64 *timer);
+errno_t __cdecl _localtime64_s(
+    struct tm *destination, const wcrt_ms_int64 *timer);
 /** @brief Returns current calendar time through the Microsoft 64-bit ABI. */
 wcrt_ms_int64 __cdecl _time64(wcrt_ms_int64 *destination);
 /** @brief Formats a narrow timestamp into the existing shared text buffer. */

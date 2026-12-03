@@ -19,9 +19,9 @@ static void record_signal(int signal_number)
 
 /**
  * @brief Tests registration, delivery, reset, ignore, and invalid requests.
- * @param argument_count Number of command-line arguments.
- * @param arguments Command-line arguments; one extra requires reset-to-default.
- * @return Zero on success or a test-specific failure code.
+ * @details An extra command-line argument selects the reset-to-default case.
+ * The successful case exits with zero and other results identify a failed
+ * check.
  */
 int main(int argument_count, char **arguments)
 {

@@ -36,23 +36,37 @@ int main(void)
     size_t index;
 
     if (_seh_filter_exe(0xe06d7363UL, &pointers) != EXCEPTION_CONTINUE_SEARCH ||
-        _seh_filter_exe(EXCEPTION_INT_DIVIDE_BY_ZERO, &pointers) != EXCEPTION_CONTINUE_SEARCH ||
-        _seh_filter_exe(EXCEPTION_ACCESS_VIOLATION, &pointers) != EXCEPTION_CONTINUE_SEARCH) return 1;
+        _seh_filter_exe(EXCEPTION_INT_DIVIDE_BY_ZERO, &pointers) !=
+            EXCEPTION_CONTINUE_SEARCH ||
+        _seh_filter_exe(EXCEPTION_ACCESS_VIOLATION, &pointers) !=
+            EXCEPTION_CONTINUE_SEARCH)
+        return 1;
     if (signal(SIGSEGV, record_signal) != SIG_DFL) return 2;
-    if (_seh_filter_exe(EXCEPTION_ACCESS_VIOLATION, &pointers) != EXCEPTION_CONTINUE_EXECUTION ||
+    if (_seh_filter_exe(EXCEPTION_ACCESS_VIOLATION, &pointers) !=
+            EXCEPTION_CONTINUE_EXECUTION ||
         last_signal != SIGSEGV || calls != 1 ||
-        _seh_filter_exe(EXCEPTION_ACCESS_VIOLATION, &pointers) != EXCEPTION_CONTINUE_SEARCH) return 3;
+        _seh_filter_exe(EXCEPTION_ACCESS_VIOLATION, &pointers) !=
+            EXCEPTION_CONTINUE_SEARCH)
+        return 3;
     if (signal(SIGILL, SIG_IGN) != SIG_DFL ||
-        _seh_filter_exe(EXCEPTION_PRIV_INSTRUCTION, &pointers) != EXCEPTION_CONTINUE_EXECUTION ||
-        _seh_filter_exe(EXCEPTION_ILLEGAL_INSTRUCTION, &pointers) != EXCEPTION_CONTINUE_EXECUTION ||
-        signal(SIGILL, SIG_DFL) != SIG_IGN || calls != 1) return 4;
+        _seh_filter_exe(EXCEPTION_PRIV_INSTRUCTION, &pointers) !=
+            EXCEPTION_CONTINUE_EXECUTION ||
+        _seh_filter_exe(EXCEPTION_ILLEGAL_INSTRUCTION, &pointers) !=
+            EXCEPTION_CONTINUE_EXECUTION ||
+        signal(SIGILL, SIG_DFL) != SIG_IGN || calls != 1)
+        return 4;
     for (index = 0; index < sizeof(floating) / sizeof(floating[0]); ++index) {
         record.ExceptionCode = floating[index].code;
-        if (signal(SIGFPE, (void (*)(int))record_floating_signal) != SIG_DFL) return 5;
-        if (_seh_filter_exe(floating[index].code, &pointers) != EXCEPTION_CONTINUE_EXECUTION ||
+        if (signal(SIGFPE, (void (*)(int))record_floating_signal) != SIG_DFL)
+            return 5;
+        if (_seh_filter_exe(floating[index].code, &pointers) !=
+                EXCEPTION_CONTINUE_EXECUTION ||
             last_signal != SIGFPE || last_subtype != floating[index].subtype ||
-            calls != (int)index + 2) return 6;
-        if (_seh_filter_exe(0xc000008eUL, &pointers) != EXCEPTION_CONTINUE_SEARCH) return 7;
+            calls != (int)index + 2)
+            return 6;
+        if (_seh_filter_exe(0xc000008eUL, &pointers) !=
+            EXCEPTION_CONTINUE_SEARCH)
+            return 7;
     }
     return 0;
 }

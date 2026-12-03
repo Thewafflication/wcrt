@@ -38,7 +38,9 @@ struct wcrt_debug_block {
 
 /* Round up the metadata and leading guard together so a debug allocation
  * keeps the alignment supplied by the Windows heap. */
-#define WCRT_DEBUG_PREFIX ((sizeof(struct wcrt_debug_block) + WCRT_DEBUG_GUARD_SIZE + 15U) & ~(size_t)15U)
+#define WCRT_DEBUG_PREFIX                                                      \
+    ((sizeof(struct wcrt_debug_block) + WCRT_DEBUG_GUARD_SIZE + 15U) &         \
+        ~(size_t)15U)
 static struct wcrt_lock wcrt_debug_heap_lock;
 static struct wcrt_debug_block *wcrt_debug_blocks[WCRT_DEBUG_BUCKETS];
 
@@ -50,7 +52,8 @@ __declspec(dllimport) int WCRT_WINAPI HeapFree(void *heap,
 __declspec(dllimport) void *WCRT_WINAPI HeapReAlloc(void *heap,
     unsigned long flags, void *memory, size_t size);
 __declspec(dllimport) void *WCRT_WINAPI GetModuleHandleA(const char *name);
-__declspec(dllimport) void *WCRT_WINAPI GetProcAddress(void *module, const char *name);
+__declspec(dllimport) void *WCRT_WINAPI GetProcAddress(
+    void *module, const char *name);
 
 _PNH __cdecl _set_new_handler(_PNH handler)
 {
@@ -141,15 +144,19 @@ static unsigned char *wcrt_debug_payload(struct wcrt_debug_block *block)
 static unsigned int wcrt_debug_bucket(const void *memory)
 {
     uintptr_t address = (uintptr_t)memory;
-    return (unsigned int)((address >> 4) ^ (address >> 10)) & (WCRT_DEBUG_BUCKETS - 1U);
+    return (unsigned int)((address >> 4) ^ (address >> 10)) &
+           (WCRT_DEBUG_BUCKETS - 1U);
 }
 
-static struct wcrt_debug_block *wcrt_find_debug_block(const void *memory, int remove)
+static struct wcrt_debug_block *wcrt_find_debug_block(
+    const void *memory, int remove)
 {
     struct wcrt_debug_block *found = NULL;
     if (__wcrt_lock_acquire(&wcrt_debug_heap_lock) == 0) {
-        struct wcrt_debug_block **link = &wcrt_debug_blocks[wcrt_debug_bucket(memory)];
-        while (*link && wcrt_debug_payload(*link) != memory) link = &(*link)->next;
+        struct wcrt_debug_block **link =
+            &wcrt_debug_blocks[wcrt_debug_bucket(memory)];
+        while (*link && wcrt_debug_payload(*link) != memory)
+            link = &(*link)->next;
         found = *link;
         if (remove && found) *link = found->next;
         __wcrt_lock_release(&wcrt_debug_heap_lock);
@@ -167,7 +174,8 @@ void *__wcrt_heap_allocate_debug(size_t size, int zeroed, int use,
         errno = ENOMEM;
         return NULL;
     }
-    block = wcrt_allocate_heap_block(WCRT_DEBUG_PREFIX + size + WCRT_DEBUG_GUARD_SIZE, 0, size);
+    block = wcrt_allocate_heap_block(
+        WCRT_DEBUG_PREFIX + size + WCRT_DEBUG_GUARD_SIZE, 0, size);
     if (!block) return NULL;
     block->size = size;
     block->file = file;
@@ -175,7 +183,8 @@ void *__wcrt_heap_allocate_debug(size_t size, int zeroed, int use,
     block->line = line;
     block->use = use;
     payload = wcrt_debug_payload(block);
-    memset(payload - WCRT_DEBUG_GUARD_SIZE, WCRT_DEBUG_GUARD_BYTE, WCRT_DEBUG_GUARD_SIZE);
+    memset(payload - WCRT_DEBUG_GUARD_SIZE, WCRT_DEBUG_GUARD_BYTE,
+        WCRT_DEBUG_GUARD_SIZE);
     memset(payload, zeroed ? 0 : 0xcd, size);
     memset(payload + size, WCRT_DEBUG_GUARD_BYTE, WCRT_DEBUG_GUARD_SIZE);
 
@@ -212,12 +221,16 @@ void __wcrt_heap_free_debug(void *memory, int use)
     }
     payload = wcrt_debug_payload(block);
     if (!wcrt_debug_guard_intact(payload - WCRT_DEBUG_GUARD_SIZE))
-        block->report(WCRT_DEBUG_HEAP_BEFORE_BLOCK, memory, block->file, block->line);
+        block->report(
+            WCRT_DEBUG_HEAP_BEFORE_BLOCK, memory, block->file, block->line);
     if (!wcrt_debug_guard_intact(payload + block->size))
-        block->report(WCRT_DEBUG_HEAP_AFTER_BLOCK, memory, block->file, block->line);
-    if (use != _UNKNOWN_BLOCK && block->use != _IGNORE_BLOCK && block->use != use &&
+        block->report(
+            WCRT_DEBUG_HEAP_AFTER_BLOCK, memory, block->file, block->line);
+    if (use != _UNKNOWN_BLOCK && block->use != _IGNORE_BLOCK &&
+        block->use != use &&
         !(_BLOCK_TYPE(block->use) == _CRT_BLOCK && use == _NORMAL_BLOCK))
-        block->report(WCRT_DEBUG_HEAP_BLOCK_TYPE, memory, block->file, block->line);
+        block->report(
+            WCRT_DEBUG_HEAP_BLOCK_TYPE, memory, block->file, block->line);
     memset(payload, 0xdd, block->size);
     HeapFree(GetProcessHeap(), 0, block);
 }
@@ -240,7 +253,8 @@ void *__wcrt_heap_reallocate(void *memory, size_t size)
         return resized;
     }
     do {
-        resized = HeapReAlloc(GetProcessHeap(), 0, memory, size == 0 ? 1 : size);
+        resized =
+            HeapReAlloc(GetProcessHeap(), 0, memory, size == 0 ? 1 : size);
     } while (resized == NULL && wcrt_retry_heap_allocation(size));
     if (resized == NULL) errno = ENOMEM;
     return resized;
@@ -253,7 +267,8 @@ void __wcrt_heap_free(void *memory)
 
 size_t __cdecl _msize(void *memory)
 {
-    typedef size_t (WCRT_WINAPI *heap_size_function)(void *, unsigned long, const void *);
+    typedef size_t(WCRT_WINAPI * heap_size_function)(
+        void *, unsigned long, const void *);
     size_t result = (size_t)-1;
     if (memory != NULL) {
         struct wcrt_debug_block *block = wcrt_find_debug_block(memory, 0);

@@ -1,4 +1,5 @@
-/** @file ms_stdio.c @brief Implements Microsoft formatted-output entry points. */
+/** @file ms_stdio.c @brief Implements Microsoft formatted-output entry points.
+ */
 
 #include <errno.h>
 #include <fenv.h>
@@ -73,7 +74,8 @@ int __cdecl __stdio_common_vfprintf(wcrt_ms_uint64 flags, FILE *stream,
     struct wcrt_ms_format_output output = {0};
     int result;
     (void)locale; /* WCRT's supported locale is C. */
-    if (stream == NULL || format == NULL) return wcrt_printf_parameter_error(EINVAL);
+    if (stream == NULL || format == NULL)
+        return wcrt_printf_parameter_error(EINVAL);
     output.stream = stream;
     result = __wcrt_vformat_ms_narrow(&output, &options, format, arguments);
     return output.invalid ? wcrt_printf_parameter_error(EINVAL) : result;
@@ -94,8 +96,10 @@ static int wcrt_finish_ms_buffer(struct wcrt_ms_format_output *output,
 
     if (flags & WCRT_PRINTF_LEGACY_NULL) {
         if (capacity == 0) return result == 0 ? 0 : -1;
-        if (output->used < capacity) wcrt_finish_ms_character(buffer, output->used, wide);
-        else if (output->overflow || (result >= 0 && (size_t)result > capacity)) return -1;
+        if (output->used < capacity)
+            wcrt_finish_ms_character(buffer, output->used, wide);
+        else if (output->overflow || (result >= 0 && (size_t)result > capacity))
+            return -1;
     } else if (flags & WCRT_PRINTF_STANDARD_COUNT) {
         if (capacity != 0) {
             size_t end = output->used < capacity ? output->used : capacity - 1;
@@ -153,8 +157,8 @@ int __cdecl __stdio_common_vsprintf_s(wcrt_ms_uint64 flags, char *buffer,
 }
 
 int __cdecl __stdio_common_vswprintf(wcrt_ms_uint64 flags, wchar_t *buffer,
-    size_t capacity, const wchar_t *format, struct __crt_locale_pointers *locale,
-    va_list arguments)
+    size_t capacity, const wchar_t *format,
+    struct __crt_locale_pointers *locale, va_list arguments)
 {
     struct wcrt_ms_format options = {flags, wcrt_printf_rounding(flags),
         0, _get_printf_count_output()};

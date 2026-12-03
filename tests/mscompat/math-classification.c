@@ -1,4 +1,5 @@
-/** @file math-classification.c @brief Checks MSVCRT binary32 and binary64 classifiers. */
+/** @file math-classification.c @brief Checks MSVCRT binary32 and binary64
+ * classifiers. */
 
 #include <errno.h>
 #include <math.h>

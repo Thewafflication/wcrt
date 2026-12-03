@@ -64,7 +64,8 @@ wcrt_signal_handler __wcrt_take_signal_handler(int signal_number)
         return SIG_ERR;
     }
     handler = wcrt_handlers[index];
-    if (handler != SIG_DFL && handler != SIG_IGN) wcrt_handlers[index] = SIG_DFL;
+    if (handler != SIG_DFL && handler != SIG_IGN)
+        wcrt_handlers[index] = SIG_DFL;
     __wcrt_lock_release(&wcrt_signal_lock);
     return handler;
 }

@@ -1,4 +1,5 @@
-/** @file ms_stdio.h @brief Options shared by the Microsoft stdio entry points. */
+/** @file ms_stdio.h @brief Options shared by the Microsoft stdio entry points.
+ */
 #ifndef WCRT_INTERNAL_MS_STDIO_H
 #define WCRT_INTERNAL_MS_STDIO_H
 
@@ -43,8 +44,10 @@ struct wcrt_ms_counted_string {
 };
 
 int __wcrt_vformat_ms_narrow(struct wcrt_ms_format_output *destination,
-    const struct wcrt_ms_format *options, const char *format, va_list arguments);
+    const struct wcrt_ms_format *options, const char *format,
+    va_list arguments);
 int __wcrt_vformat_ms_wide(struct wcrt_ms_format_output *destination,
-    const struct wcrt_ms_format *options, const wchar_t *format, va_list arguments);
+    const struct wcrt_ms_format *options, const wchar_t *format,
+    va_list arguments);
 
 #endif

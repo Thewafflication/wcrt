@@ -9,7 +9,8 @@
 #define TEST_WINAPI __stdcall
 #endif
 
-__declspec(dllimport) int TEST_WINAPI SetEnvironmentVariableA(const char *, const char *);
+__declspec(dllimport) int TEST_WINAPI SetEnvironmentVariableA(
+    const char *, const char *);
 
 int main(void)
 {
@@ -36,8 +37,9 @@ int main(void)
     if (_dupenv_s(&value, &count, "wcrt_tc_0111_env") != 0 || value == NULL ||
         count != sizeof(large) || memcmp(value, large, count) != 0) return 7;
     value[0] = 'R';
-    if (_dupenv_s(&second, NULL, name) != 0 || second == NULL || second == value ||
-        strcmp(second, large) != 0) return 8;
+    if (_dupenv_s(&second, NULL, name) != 0 || second == NULL ||
+        second == value || strcmp(second, large) != 0)
+        return 8;
     if (!SetEnvironmentVariableA(name, "new") || value[0] != 'R' ||
         strcmp(second, large) != 0) return 9;
     free(second);

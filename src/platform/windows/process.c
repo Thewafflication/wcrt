@@ -144,7 +144,8 @@ errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name)
             if (error != 0) {
                 free(copy);
                 if (error == WCRT_ERROR_ENVVAR_NOT_FOUND) return 0;
-                if (error == WCRT_ERROR_NOT_ENOUGH_MEMORY || error == WCRT_ERROR_OUTOFMEMORY)
+                if (error == WCRT_ERROR_NOT_ENOUGH_MEMORY ||
+                    error == WCRT_ERROR_OUTOFMEMORY)
                     return errno = ENOMEM;
                 return errno = EIO;
             }

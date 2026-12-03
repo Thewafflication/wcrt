@@ -1,4 +1,5 @@
-/** @file ms-termination.c @brief Exercises WFC startup and termination imports. */
+/** @file ms-termination.c @brief Exercises WFC startup and termination imports.
+ */
 
 #define WIN32_LEAN_AND_MEAN
 #include <process.h>
@@ -12,11 +13,13 @@ static wcrt_terminate_handler_t expected_default;
 
 static void WINAPI tls_exit(void *module, unsigned long reason, void *reserved)
 {
-    if (module != NULL || reason != DLL_PROCESS_DETACH || reserved != NULL) _exit(81);
+    if (module != NULL || reason != DLL_PROCESS_DETACH || reserved != NULL)
+        _exit(81);
     order = order * 10 + 1;
 }
 
-static void WINAPI forbidden_tls_exit(void *module, unsigned long reason, void *reserved)
+static void WINAPI forbidden_tls_exit(
+    void *module, unsigned long reason, void *reserved)
 {
     (void)module;
     (void)reason;
@@ -30,7 +33,9 @@ static void custom_terminate(void) { _exit(42); }
 static DWORD WINAPI check_worker(void *unused)
 {
     (void)unused;
-    if (_get_terminate() != expected_default || _query_app_type() != _crt_gui_app) return 1;
+    if (_get_terminate() != expected_default ||
+        _query_app_type() != _crt_gui_app)
+        return 1;
     if (set_terminate(custom_terminate) != expected_default ||
         _get_terminate() != custom_terminate) return 2;
     return 0;
@@ -40,7 +45,8 @@ static int check_state(const char *entry)
 {
     DWORD thread_status;
     HANDLE worker;
-    _crt_app_type initial = strcmp(entry, "console") == 0 ? _crt_console_app : _crt_unknown_app;
+    _crt_app_type initial =
+        strcmp(entry, "console") == 0 ? _crt_console_app : _crt_unknown_app;
 #if defined(WCRT_DLL)
     HMODULE runtime = GetModuleHandleA("wcrt.dll");
     expected_default = runtime == NULL ? NULL :
@@ -57,7 +63,9 @@ static int check_state(const char *entry)
         !GetExitCodeThread(worker, &thread_status) || thread_status != 0 ||
         !CloseHandle(worker) || _get_terminate() != expected_default) return 3;
     if (set_terminate(custom_terminate) != expected_default ||
-        set_terminate(NULL) != custom_terminate || _get_terminate() != expected_default) return 4;
+        set_terminate(NULL) != custom_terminate ||
+        _get_terminate() != expected_default)
+        return 4;
     _set_app_type(initial);
 
     _register_thread_local_exe_atexit_callback(NULL);

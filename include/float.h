@@ -78,7 +78,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int __cdecl _controlfp_s(unsigned int *current, unsigned int value, unsigned int mask);
+int __cdecl _controlfp_s(
+    unsigned int *current, unsigned int value, unsigned int mask);
 #ifdef __cplusplus
 }
 #endif

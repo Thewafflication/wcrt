@@ -116,7 +116,8 @@ void __wcrt_assert_fail_c99(const char *expression, const char *file,
     wcrt_assert_fail_impl(expression, file, line, function);
 }
 
-void __cdecl _assert(const char *expression, const char *file, unsigned int line)
+void __cdecl _assert(
+    const char *expression, const char *file, unsigned int line)
 {
     wcrt_assert_fail_impl(expression != (const char *)0 ? expression : "(null)",
         file != (const char *)0 ? file : "(null)", line, (const char *)0);

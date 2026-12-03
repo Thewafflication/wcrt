@@ -1,4 +1,5 @@
-/** @file thread-ex.c @brief Checks Microsoft-compatible thread startup and exit. */
+/** @file thread-ex.c @brief Checks Microsoft-compatible thread startup and
+ * exit. */
 #include <errno.h>
 #include <process.h>
 #include <stddef.h>
@@ -58,12 +59,14 @@ static int run_thread(unsigned int flags, int explicit_exit)
     }
     if (WaitForSingleObject(handle, 10000UL) != 0) {
         CloseHandle(handle);
-        /* Keep input valid until the process exits, even if the thread is hung. */
+        /* Keep input valid until the process exits, even if the thread is hung.
+         */
         return 4;
     }
     if (!GetExitCodeThread(handle, &exit_code) || exit_code != input.code)
         result = 5;
-    if (input.identifier == 0 || (!explicit_exit && identifier != input.identifier))
+    if (input.identifier == 0 ||
+        (!explicit_exit && identifier != input.identifier))
         result = 6;
     if (!CloseHandle(handle)) result = 7;
     return result;

@@ -1,4 +1,5 @@
-/** @file process.h @brief Selected Microsoft-compatible process and startup entry points. */
+/** @file process.h @brief Selected Microsoft-compatible process and startup
+ * entry points. */
 #ifndef WCRT_PROCESS_H
 #define WCRT_PROCESS_H
 
@@ -69,12 +70,15 @@ void __cdecl _c_exit(void);
 errno_t __cdecl _configure_narrow_argv(_crt_argv_mode mode);
 void __cdecl _set_app_type(_crt_app_type type);
 _crt_app_type __cdecl _query_app_type(void);
-void __cdecl _register_thread_local_exe_atexit_callback(_tls_callback_type callback);
+void __cdecl _register_thread_local_exe_atexit_callback(
+    _tls_callback_type callback);
 struct _EXCEPTION_POINTERS;
 /** @brief Returns the C runtime's DLL startup exception disposition. */
-int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exception);
+int __cdecl _seh_filter_dll(
+    unsigned long code, struct _EXCEPTION_POINTERS *exception);
 /** @brief Dispatches application exceptions through the C signal table. */
-int __cdecl _seh_filter_exe(unsigned long code, struct _EXCEPTION_POINTERS *exception);
+int __cdecl _seh_filter_exe(
+    unsigned long code, struct _EXCEPTION_POINTERS *exception);
 /** @brief Registers a callback for normal process termination. */
 int __cdecl _crt_atexit(_PVFV function);
 /** @brief Registers a callback for quick process termination. */
@@ -88,16 +92,17 @@ int __cdecl _initterm_e(_PIFV *first, _PIFV *last);
 /** @brief Prepares a zero-initialized or drained module exit table. */
 int __cdecl _initialize_onexit_table(_onexit_table_t *table);
 /** @brief Appends a callback to the specified module exit table. */
-int __cdecl _register_onexit_function(_onexit_table_t *table, _onexit_t function);
+int __cdecl _register_onexit_function(
+    _onexit_table_t *table, _onexit_t function);
 /** @brief Runs and clears the specified module exit table in reverse order. */
 int __cdecl _execute_onexit_table(_onexit_table_t *table);
 
 #if defined(WCRT_DLL)
 __declspec(dllimport)
 #endif
-wcrt_thread_handle_t __cdecl _beginthreadex(void *security, unsigned int stack_size,
-    wcrt_thread_entry_t start, void *argument, unsigned int flags,
-    unsigned int *thread_id);
+wcrt_thread_handle_t __cdecl _beginthreadex(void *security,
+    unsigned int stack_size, wcrt_thread_entry_t start, void *argument,
+    unsigned int flags, unsigned int *thread_id);
 
 #if defined(WCRT_DLL)
 __declspec(dllimport)

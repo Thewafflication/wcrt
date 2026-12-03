@@ -12,7 +12,7 @@ int main(int argument_count, char **argument_values);
 
 /**
  * @brief Starts a console application and terminates it normally.
- * @return This function does not return.
+ * @details This function ends the process after the application returns.
  * @note This definition must remain the first function in the startup object.
  */
 void _start(void)

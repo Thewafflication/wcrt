@@ -1,3 +1,8 @@
+/**
+ * @file ms-commode.c
+ * @brief Exercises Microsoft stream commit mode.
+ */
+
 #include <errno.h>
 #include <fcntl.h>
 #include <io.h>
@@ -41,8 +46,9 @@ int main(void)
     descriptor = _open("NUL", _O_WRONLY | _O_BINARY);
     if (descriptor < 0) return 7;
     committing = _fdopen(descriptor, "wbc");
-    if (committing == NULL || !flush_fails(committing) ||
-        !flush_fails(NULL) || fclose(committing) != 0 || fflush(NULL) != 0) return 8;
+    if (committing == NULL || !flush_fails(committing) || !flush_fails(NULL) ||
+        fclose(committing) != 0 || fflush(NULL) != 0)
+        return 8;
     if (fclose(ordinary) != 0) return 9;
 
     if (tmpnam(path) == NULL) return 10;

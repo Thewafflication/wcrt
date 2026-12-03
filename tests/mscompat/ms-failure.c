@@ -1,4 +1,5 @@
-/** @file ms-failure.c @brief Checks WFC failure entry points and process exit. */
+/** @file ms-failure.c @brief Checks WFC failure entry points and process exit.
+ */
 
 #define WIN32_LEAN_AND_MEAN
 #include <process.h>
@@ -33,11 +34,15 @@ int main(int argc, char **argv)
         _invoke_watson(L"condition", L"test", L"ms-failure.c", __LINE__, 0);
         return 3;
     }
-    if (strcmp(argv[1], "filter") != 0 || signal(SIGSEGV, unexpected_signal) == SIG_ERR ||
-        signal(SIGFPE, unexpected_signal) == SIG_ERR) return 4;
+    if (strcmp(argv[1], "filter") != 0 ||
+        signal(SIGSEGV, unexpected_signal) == SIG_ERR ||
+        signal(SIGFPE, unexpected_signal) == SIG_ERR)
+        return 4;
     for (index = 0; index < sizeof(cases) / sizeof(cases[0]); ++index) {
         record.ExceptionCode = cases[index];
-        if (_seh_filter_dll(cases[index], &pointers) != EXCEPTION_CONTINUE_SEARCH) return 5;
+        if (_seh_filter_dll(cases[index], &pointers) !=
+            EXCEPTION_CONTINUE_SEARCH)
+            return 5;
     }
     return 0;
 }

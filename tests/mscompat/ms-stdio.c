@@ -1,4 +1,5 @@
-/** @file ms-stdio.c @brief Checks the WFC Microsoft formatted output imports. */
+/** @file ms-stdio.c @brief Checks the WFC Microsoft formatted output imports.
+ */
 
 #include <errno.h>
 #include <fenv.h>
@@ -24,7 +25,8 @@ struct counted_string {
 static int bad_parameters;
 
 static void __cdecl check_bad_parameter(const wchar_t *expression,
-    const wchar_t *function, const wchar_t *file, unsigned int line, size_t reserved)
+    const wchar_t *function, const wchar_t *file, unsigned int line,
+    size_t reserved)
 {
     if (!expression && !function && !file && line == 0 && reserved == 0) {
         ++bad_parameters;
@@ -37,8 +39,10 @@ static int format_narrow(int secure, wcrt_ms_uint64 flags, char *buffer,
     va_list args;
     int result;
     va_start(args, format);
-    result = secure ? __stdio_common_vsprintf_s(flags, buffer, capacity, format, NULL, args) :
-        __stdio_common_vsprintf(flags, buffer, capacity, format, NULL, args);
+    result = secure ? __stdio_common_vsprintf_s(
+                          flags, buffer, capacity, format, NULL, args)
+                    : __stdio_common_vsprintf(
+                          flags, buffer, capacity, format, NULL, args);
     va_end(args);
     return result;
 }
@@ -49,7 +53,8 @@ static int format_wide(wcrt_ms_uint64 flags, wchar_t *buffer,
     va_list args;
     int result;
     va_start(args, format);
-    result = __stdio_common_vswprintf(flags, buffer, capacity, format, NULL, args);
+    result =
+        __stdio_common_vswprintf(flags, buffer, capacity, format, NULL, args);
     va_end(args);
     return result;
 }
@@ -59,7 +64,8 @@ static int format_stream(FILE *stream, const char *format, ...)
     va_list args;
     int result;
     va_start(args, format);
-    result = __stdio_common_vfprintf(STANDARD_ROUNDING, stream, format, NULL, args);
+    result =
+        __stdio_common_vfprintf(STANDARD_ROUNDING, stream, format, NULL, args);
     va_end(args);
     return result;
 }
@@ -75,8 +81,10 @@ static int check_buffers(void)
         memcmp(buffer, "abcG", 4) != 0) return 2;
     if (format_narrow(0, STANDARD_COUNT, buffer, 3, "abcde") != 5 ||
         memcmp(buffer, "ab\0G", 4) != 0) return 3;
-    if (format_narrow(0, STANDARD_COUNT | LEGACY_NULL, buffer, 3, "abcde") != -1 ||
-        memcmp(buffer, "abcG", 4) != 0) return 4;
+    if (format_narrow(0, STANDARD_COUNT | LEGACY_NULL, buffer, 3, "abcde") !=
+            -1 ||
+        memcmp(buffer, "abcG", 4) != 0)
+        return 4;
     if (format_narrow(0, 0, NULL, 0, "%s", "abcde") != 5 ||
         format_narrow(0, LEGACY_NULL, buffer, 0, "") != 0) return 5;
 
@@ -102,7 +110,8 @@ static int check_validation(void)
         buffer[0] != '\0' || errno != EINVAL || bad_parameters != 2) return 12;
     if (_get_printf_count_output() != 0 ||
         format_narrow(0, 0, buffer, sizeof(buffer), "a%nb", &stored) != -1 ||
-        stored != 17 || bad_parameters != 3 || strcmp(buffer, "a") != 0) return 13;
+        stored != 17 || bad_parameters != 3 || strcmp(buffer, "a") != 0)
+        return 13;
     if (_set_printf_count_output(1) != 0 || _get_printf_count_output() != 1 ||
         format_narrow(0, 0, buffer, sizeof(buffer), "a%nb", &stored) != 2 ||
         stored != 1 || strcmp(buffer, "ab") != 0) return 14;
@@ -128,8 +137,10 @@ static int check_formats(void)
         strcmp(buffer, "abc/XYZ/-47") != 0) return 20;
     if (format_wide(0, wide, 72, L"%s %S %Z", "n", L"w", &unicode) != 7 ||
         wcscmp(wide, L"n w XYZ") != 0) return 21;
-    if (format_wide(LEGACY_WIDE, wide, 72, L"%s %S %Z", L"w", "n", &ansi) != 7 ||
-        wcscmp(wide, L"w n abc") != 0) return 22;
+    if (format_wide(LEGACY_WIDE, wide, 72, L"%s %S %Z", L"w", "n", &ansi) !=
+            7 ||
+        wcscmp(wide, L"w n abc") != 0)
+        return 22;
     if (format_narrow(0, LEGACY_MS | THREE_DIGIT_EXPONENT, buffer,
         sizeof(buffer), "%.3e", infinity.value) != 10 ||
         strcmp(buffer, "1.#IOe+000") != 0) return 23;
@@ -149,9 +160,11 @@ static int check_stream(void)
 {
     char bytes[8];
     FILE *stream = tmpfile();
-    if (stream == NULL || format_stream(stream, "%s:%03d", "W", 7) != 5) return 30;
+    if (stream == NULL || format_stream(stream, "%s:%03d", "W", 7) != 5)
+        return 30;
     rewind(stream);
-    if (fread(bytes, 1, 5, stream) != 5 || memcmp(bytes, "W:007", 5) != 0) return 31;
+    if (fread(bytes, 1, 5, stream) != 5 || memcmp(bytes, "W:007", 5) != 0)
+        return 31;
     return fclose(stream) == 0 ? 0 : 32;
 }
 

@@ -1,4 +1,5 @@
-/** @file environment.c @brief Provides the Microsoft narrow environment vector. */
+/** @file environment.c @brief Provides the Microsoft narrow environment vector.
+ */
 
 #define WCRT_POSIX 1
 
@@ -19,15 +20,17 @@
 
 __declspec(dllimport) wchar_t *WCRT_WINAPI GetEnvironmentStringsW(void);
 __declspec(dllimport) int WCRT_WINAPI FreeEnvironmentStringsW(wchar_t *block);
-__declspec(dllimport) int WCRT_WINAPI WideCharToMultiByte(unsigned int code_page,
-    unsigned long flags, const wchar_t *wide, int wide_count, char *narrow,
-    int capacity, const char *replacement, int *used_replacement);
+__declspec(dllimport) int WCRT_WINAPI WideCharToMultiByte(
+    unsigned int code_page, unsigned long flags, const wchar_t *wide,
+    int wide_count, char *narrow, int capacity, const char *replacement,
+    int *used_replacement);
 
 static struct wcrt_lock wcrt_environment_lock;
 static char **wcrt_initial_environment;
 static char **wcrt_environment;
 
-/** @brief Converts an owned UTF-16 environment block to an ACP pointer vector. */
+/** @brief Converts an owned UTF-16 environment block to an ACP pointer vector.
+ */
 static int wcrt_capture_environment(wchar_t *block, char ***result)
 {
     const wchar_t *cursor = block;
@@ -45,13 +48,16 @@ static int wcrt_capture_environment(wchar_t *block, char ***result)
     }
     if (cursor - block >= INT_MAX) return ENOMEM;
     wide_count = (int)(cursor - block) + 1;
-    bytes = WideCharToMultiByte(WCRT_CP_ACP, 0, block, wide_count, NULL, 0, NULL, NULL);
+    bytes = WideCharToMultiByte(
+        WCRT_CP_ACP, 0, block, wide_count, NULL, 0, NULL, NULL);
     if (bytes <= 0) return EIO;
-    if (count + 1 > ((size_t)-1 - (size_t)bytes) / sizeof(*entries)) return ENOMEM;
+    if (count + 1 > ((size_t)-1 - (size_t)bytes) / sizeof(*entries))
+        return ENOMEM;
     entries = (char **)malloc((count + 1) * sizeof(*entries) + (size_t)bytes);
     if (entries == NULL) return ENOMEM;
     text = (char *)(entries + count + 1);
-    if (!WideCharToMultiByte(WCRT_CP_ACP, 0, block, wide_count, text, bytes, NULL, NULL)) {
+    if (!WideCharToMultiByte(
+            WCRT_CP_ACP, 0, block, wide_count, text, bytes, NULL, NULL)) {
         free(entries);
         return EIO;
     }

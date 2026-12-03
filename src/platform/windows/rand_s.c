@@ -40,7 +40,8 @@ errno_t rand_s(unsigned int *random_value)
     }
     *random_value = 0;
     length = GetSystemDirectoryW(path, _MAX_PATH);
-    if (length != 0 && length <= _MAX_PATH - sizeof(suffix) / sizeof(suffix[0])) {
+    if (length != 0 &&
+        length <= _MAX_PATH - sizeof(suffix) / sizeof(suffix[0])) {
         for (index = 0; index < sizeof(suffix) / sizeof(suffix[0]); ++index) {
             path[length + index] = suffix[index];
         }

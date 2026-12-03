@@ -9,7 +9,8 @@ extern "C" {
 #endif
 
 wcrt_terminate_handler_t __cdecl _get_terminate(void);
-wcrt_terminate_handler_t __cdecl set_terminate(wcrt_terminate_handler_t handler);
+wcrt_terminate_handler_t __cdecl set_terminate(
+    wcrt_terminate_handler_t handler);
 void __cdecl terminate(void);
 
 #ifdef __cplusplus

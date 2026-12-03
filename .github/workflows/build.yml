@@ -80,7 +80,10 @@ jobs:
             }
           }
           $result | ConvertTo-Json -Depth 4 | Set-Content output/test-results/source-quality/tc-0016.json -Encoding utf8NoBOM
-          if ($result.Status -ne 'Pass') { exit 1 }
+          if ($result.Status -ne 'Pass') {
+            Write-Host $result.Output
+            exit 1
+          }
 
       - name: Publish source-quality summary
         if: always()

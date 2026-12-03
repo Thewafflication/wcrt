@@ -23,9 +23,8 @@ static int wcrt_enabled_probe(void)
 
 /**
  * @brief Runs normal assertion checks or deliberately fails an assertion.
- * @param argument_count Number of command-line arguments.
- * @param arguments Command-line argument vector.
- * @return Zero on success or a test-specific failure code.
+ * @details An argument beginning with f selects the failure case. The
+ * successful case exits with zero and other results identify a failed check.
  */
 int main(int argument_count, char **arguments)
 {

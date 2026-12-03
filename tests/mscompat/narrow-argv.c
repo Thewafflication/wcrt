@@ -23,26 +23,40 @@ int main(int argc, char **argv)
     if (!count || !values || argc != 4 || argv[4] != NULL) return 1;
     initial_count = *count;
     initial_values = *values;
-    if (initial_values != NULL && (initial_count != argc || initial_values != argv)) return 2;
+    if (initial_values != NULL &&
+        (initial_count != argc || initial_values != argv))
+        return 2;
     if (_configure_narrow_argv(_crt_argv_no_arguments) != 0 ||
         *count != initial_count || *values != initial_values) return 3;
     errno = 0;
-    if (_configure_narrow_argv((_crt_argv_mode)99) != EINVAL || errno != EINVAL ||
-        *count != initial_count || *values != initial_values) return 4;
+    if (_configure_narrow_argv((_crt_argv_mode)99) != EINVAL ||
+        errno != EINVAL || *count != initial_count || *values != initial_values)
+        return 4;
 
-    if (_configure_narrow_argv(_crt_argv_unexpanded_arguments) != 0 || *count != argc) return 5;
+    if (_configure_narrow_argv(_crt_argv_unexpanded_arguments) != 0 ||
+        *count != argc)
+        return 5;
     unexpanded = *values;
     if (__p___argc() != count || __p___argv() != values ||
-        unexpanded[4] != NULL || strcmp(unexpanded[1], "argument with spaces") != 0 ||
-        strcmp(unexpanded[2], argv[2]) != 0 || strcmp(unexpanded[3], argv[3]) != 0) return 6;
+        unexpanded[4] != NULL ||
+        strcmp(unexpanded[1], "argument with spaces") != 0 ||
+        strcmp(unexpanded[2], argv[2]) != 0 ||
+        strcmp(unexpanded[3], argv[3]) != 0)
+        return 6;
 
-    if (_configure_narrow_argv(_crt_argv_expanded_arguments) != 0 || *count != 5) return 7;
+    if (_configure_narrow_argv(_crt_argv_expanded_arguments) != 0 ||
+        *count != 5)
+        return 7;
     expanded = *values;
-    /* The file system controls the order of the two matching directory entries. */
+    /* The file system controls the order of the two matching directory entries.
+     */
     if (expanded[5] != NULL || strcmp(expanded[1], unexpanded[1]) != 0 ||
         strcmp(expanded[4], argv[3]) != 0 ||
-        !((has_filename(expanded[2], "A.txt") && has_filename(expanded[3], "b.txt")) ||
-          (has_filename(expanded[2], "b.txt") && has_filename(expanded[3], "A.txt")))) return 8;
+        !((has_filename(expanded[2], "A.txt") &&
+              has_filename(expanded[3], "b.txt")) ||
+            (has_filename(expanded[2], "b.txt") &&
+                has_filename(expanded[3], "A.txt"))))
+        return 8;
 
     if (strcmp(unexpanded[2], argv[2]) != 0 ||
         _configure_narrow_argv(_crt_argv_no_arguments) != 0 ||

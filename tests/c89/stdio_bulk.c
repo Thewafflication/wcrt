@@ -114,7 +114,8 @@ static int check_state(const char *path)
     return fclose(stream) == 0 ? 0 : 33;
 }
 
-/** @brief Verifies append, error indicators, and text translation for writes. */
+/** @brief Verifies append, error indicators, and text translation for writes.
+ */
 static int check_write_state(const char *path)
 {
     unsigned char buffer[8];
@@ -123,17 +124,22 @@ static int check_write_state(const char *path)
         fclose(stream) != 0) return 50;
     stream = fopen(path, "ab");
     if (stream == NULL) return 51;
-    if (fwrite(buffer, 0, 5, stream) != 0 || fwrite(buffer, (size_t)-1, 2, stream) != 0 ||
-        fwide(stream, 0) != 0 || fseek(stream, 0, SEEK_SET) != 0 ||
-        fwrite("\0\n", 2, 1, stream) != 1 || ftell(stream) != 6 || ferror(stream) ||
-        fclose(stream) != 0) return 52;
+    if (fwrite(buffer, 0, 5, stream) != 0 ||
+        fwrite(buffer, (size_t)-1, 2, stream) != 0 || fwide(stream, 0) != 0 ||
+        fseek(stream, 0, SEEK_SET) != 0 || fwrite("\0\n", 2, 1, stream) != 1 ||
+        ftell(stream) != 6 || ferror(stream) || fclose(stream) != 0)
+        return 52;
     stream = fopen(path, "rb");
     if (stream == NULL || fread(buffer, 1, 6, stream) != 6 ||
-        memcmp(buffer, "a\r\nb\0\n", 6) != 0 || fwrite("x", 1, 1, stream) != 0 ||
-        !ferror(stream) || fclose(stream) != 0) return 53;
+        memcmp(buffer, "a\r\nb\0\n", 6) != 0 ||
+        fwrite("x", 1, 1, stream) != 0 || !ferror(stream) ||
+        fclose(stream) != 0)
+        return 53;
     stream = fopen(path, "ab");
-    if (stream == NULL || fwide(stream, 1) <= 0 || fwrite("x", 1, 1, stream) != 0 ||
-        !ferror(stream) || fclose(stream) != 0) return 54;
+    if (stream == NULL || fwide(stream, 1) <= 0 ||
+        fwrite("x", 1, 1, stream) != 0 || !ferror(stream) ||
+        fclose(stream) != 0)
+        return 54;
     return 0;
 }
 
@@ -157,9 +163,12 @@ int main(void)
         }
     }
     if (fwrite(buffer, 1, 7, stream) != 7 || fclose(stream) != 0) return 42;
-    if (!read_counters(&after) || after.write_operations - before.write_operations > 64) return 44;
+    if (!read_counters(&after) ||
+        after.write_operations - before.write_operations > 64)
+        return 44;
     printf("Bulk fwrite: %llu writes for %lu bytes\n",
-        after.write_operations - before.write_operations, (unsigned long)(16 * sizeof(buffer) + 7));
+        after.write_operations - before.write_operations,
+        (unsigned long)(16 * sizeof(buffer) + 7));
     for (mode = -1; mode <= 3; ++mode) {
         result = check_bulk(path, mode);
         if (result != 0) return result;

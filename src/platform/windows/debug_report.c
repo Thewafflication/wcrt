@@ -21,16 +21,20 @@
 #define WCRT_REPORT_BODY_LIMIT (WCRT_REPORT_CAPACITY - 24)
 #define WCRT_REPORT_TOO_LONG "_CrtDbgReport: String too long or IO Error"
 #define WCRT_REPORT_TOO_LONG_W L"_CrtDbgReport: String too long or IO Error"
-#define WCRT_REPORT_MODES (_CRTDBG_MODE_FILE | _CRTDBG_MODE_DEBUG | _CRTDBG_MODE_WNDW)
+#define WCRT_REPORT_MODES                                                      \
+    (_CRTDBG_MODE_FILE | _CRTDBG_MODE_DEBUG | _CRTDBG_MODE_WNDW)
 
 __declspec(dllimport) void *WCRT_WINAPI GetStdHandle(unsigned long selector);
 __declspec(dllimport) void *WCRT_WINAPI GetModuleHandleA(const char *name);
-__declspec(dllimport) void *WCRT_WINAPI GetProcAddress(void *module, const char *name);
+__declspec(dllimport) void *WCRT_WINAPI GetProcAddress(
+    void *module, const char *name);
 __declspec(dllimport) void *WCRT_WINAPI LoadLibraryW(const wchar_t *name);
 __declspec(dllimport) int WCRT_WINAPI FreeLibrary(void *module);
-__declspec(dllimport) int WCRT_WINAPI GetConsoleMode(void *handle, unsigned long *mode);
-__declspec(dllimport) int WCRT_WINAPI WriteFile(void *handle, const void *buffer,
-    unsigned long count, unsigned long *written, void *overlapped);
+__declspec(dllimport) int WCRT_WINAPI GetConsoleMode(
+    void *handle, unsigned long *mode);
+__declspec(dllimport) int WCRT_WINAPI WriteFile(void *handle,
+    const void *buffer, unsigned long count, unsigned long *written,
+    void *overlapped);
 
 struct wcrt_report_target {
     int mode;
@@ -78,7 +82,8 @@ _HFILE __cdecl _CrtSetReportFile(int type, _HFILE file)
         return _CRTDBG_HFILE_ERROR;
     }
     if (file == _CRTDBG_FILE_STDOUT) file = GetStdHandle((unsigned long)-11);
-    else if (file == _CRTDBG_FILE_STDERR) file = GetStdHandle((unsigned long)-12);
+    else if (file == _CRTDBG_FILE_STDERR)
+        file = GetStdHandle((unsigned long)-12);
     if (__wcrt_lock_acquire(&wcrt_report_lock) != 0) return _CRTDBG_HFILE_ERROR;
     previous = wcrt_reports[type].file;
     if (file != _CRTDBG_REPORT_FILE) wcrt_reports[type].file = file;
@@ -112,14 +117,17 @@ static void wcrt_report_debugger(const void *message, int wide)
 
 static int wcrt_report_window(const void *message, const void *module, int wide)
 {
-    typedef int (WCRT_WINAPI *message_box)(void *, const void *, const void *, unsigned int);
+    typedef int(WCRT_WINAPI * message_box)(
+        void *, const void *, const void *, unsigned int);
     static const char title[] = "WCRT Debug Runtime";
     static const wchar_t title_w[] = L"WCRT Debug Runtime";
-    const void *caption = module ? module : (wide ? (const void *)title_w : title);
+    const void *caption =
+        module ? module : (wide ? (const void *)title_w : title);
     void *user = LoadLibraryW(L"user32.dll");
     int result = 0;
     if (user) {
-        message_box show = (message_box)GetProcAddress(user, wide ? "MessageBoxW" : "MessageBoxA");
+        message_box show = (message_box)GetProcAddress(
+            user, wide ? "MessageBoxW" : "MessageBoxA");
         /* Abort/Retry/Ignore, error icon, task modal, foreground. */
         if (show) result = show(NULL, message, caption, 0x12012U);
         FreeLibrary(user);
@@ -128,7 +136,8 @@ static int wcrt_report_window(const void *message, const void *module, int wide)
     return result == 4 ? 1 : result == 5 ? 0 : -1;
 }
 
-static void wcrt_report_write(_HFILE file, const void *message, unsigned long size)
+static void wcrt_report_write(
+    _HFILE file, const void *message, unsigned long size)
 {
     unsigned long written;
     WriteFile(file, message, size, &written, NULL);
@@ -136,20 +145,24 @@ static void wcrt_report_write(_HFILE file, const void *message, unsigned long si
 
 static void wcrt_report_write_wide(_HFILE file, const wchar_t *message)
 {
-    typedef int (WCRT_WINAPI *write_console)(void *, const wchar_t *, unsigned long,
-        unsigned long *, void *);
+    typedef int(WCRT_WINAPI * write_console)(
+        void *, const wchar_t *, unsigned long, unsigned long *, void *);
     unsigned long mode;
     size_t length = wcslen(message);
     char bytes[WCRT_REPORT_CAPACITY];
     size_t i;
     if (GetConsoleMode(file, &mode)) {
-        write_console write = (write_console)wcrt_report_kernel_proc("WriteConsoleW");
+        write_console write =
+            (write_console)wcrt_report_kernel_proc("WriteConsoleW");
         unsigned long written;
-        if (write && write(file, message, (unsigned long)length, &written, NULL)) return;
+        if (write &&
+            write(file, message, (unsigned long)length, &written, NULL))
+            return;
     }
     for (i = 0; i < length; ++i) {
         if (message[i] > 255) {
-            wcrt_report_write(file, message, (unsigned long)(length * sizeof(*message)));
+            wcrt_report_write(
+                file, message, (unsigned long)(length * sizeof(*message)));
             return;
         }
         bytes[i] = (char)message[i];
@@ -172,24 +185,31 @@ int __cdecl _CrtDbgReport(int type, const char *file, int line,
     body[0] = '\0';
     if (format) {
         va_start(arguments, format);
-        length = __stdio_common_vsprintf(WCRT_PRINTF_STANDARD_COUNT, body, WCRT_REPORT_BODY_LIMIT,
-            format, NULL, arguments);
+        length = __stdio_common_vsprintf(WCRT_PRINTF_STANDARD_COUNT, body,
+            WCRT_REPORT_BODY_LIMIT, format, NULL, arguments);
         va_end(arguments);
-        if (length < 0 || length >= WCRT_REPORT_BODY_LIMIT) strcpy(body, WCRT_REPORT_TOO_LONG);
+        if (length < 0 || length >= WCRT_REPORT_BODY_LIMIT)
+            strcpy(body, WCRT_REPORT_TOO_LONG);
     }
     if (type == _CRT_ASSERT) {
         prefix = format ? "Assertion failed: " : "Assertion failed!";
         end = target.mode & _CRTDBG_MODE_FILE ? "\r\n" : "\n";
     }
     if (file)
-        length = _snprintf(message, sizeof(message), "%s(%d) : %s%s%s", file, line, prefix, body, end);
+        length = _snprintf(message, sizeof(message), "%s(%d) : %s%s%s", file,
+            line, prefix, body, end);
     else
-        length = _snprintf(message, sizeof(message), "%s%s%s", prefix, body, end);
-    if (length < 0 || length >= (int)sizeof(message)) strcpy(message, WCRT_REPORT_TOO_LONG);
-    if ((target.mode & _CRTDBG_MODE_FILE) && target.file != _CRTDBG_INVALID_HFILE)
+        length =
+            _snprintf(message, sizeof(message), "%s%s%s", prefix, body, end);
+    if (length < 0 || length >= (int)sizeof(message))
+        strcpy(message, WCRT_REPORT_TOO_LONG);
+    if ((target.mode & _CRTDBG_MODE_FILE) &&
+        target.file != _CRTDBG_INVALID_HFILE)
         wcrt_report_write(target.file, message, (unsigned long)strlen(message));
     if (target.mode & _CRTDBG_MODE_DEBUG) wcrt_report_debugger(message, 0);
-    return target.mode & _CRTDBG_MODE_WNDW ? wcrt_report_window(message, module, 0) : 0;
+    return target.mode & _CRTDBG_MODE_WNDW
+               ? wcrt_report_window(message, module, 0)
+               : 0;
 }
 
 int __cdecl _CrtDbgReportW(int type, const wchar_t *file, int line,
@@ -217,12 +237,17 @@ int __cdecl _CrtDbgReportW(int type, const wchar_t *file, int line,
         end = target.mode & _CRTDBG_MODE_FILE ? L"\r\n" : L"\n";
     }
     if (file)
-        length = swprintf(message, WCRT_REPORT_CAPACITY, L"%ls(%d) : %ls%ls%ls", file, line, prefix, body, end);
+        length = swprintf(message, WCRT_REPORT_CAPACITY, L"%ls(%d) : %ls%ls%ls",
+            file, line, prefix, body, end);
     else
-        length = swprintf(message, WCRT_REPORT_CAPACITY, L"%ls%ls%ls", prefix, body, end);
+        length = swprintf(
+            message, WCRT_REPORT_CAPACITY, L"%ls%ls%ls", prefix, body, end);
     if (length < 0) wcscpy(message, WCRT_REPORT_TOO_LONG_W);
-    if ((target.mode & _CRTDBG_MODE_FILE) && target.file != _CRTDBG_INVALID_HFILE)
+    if ((target.mode & _CRTDBG_MODE_FILE) &&
+        target.file != _CRTDBG_INVALID_HFILE)
         wcrt_report_write_wide(target.file, message);
     if (target.mode & _CRTDBG_MODE_DEBUG) wcrt_report_debugger(message, 1);
-    return target.mode & _CRTDBG_MODE_WNDW ? wcrt_report_window(message, module, 1) : 0;
+    return target.mode & _CRTDBG_MODE_WNDW
+               ? wcrt_report_window(message, module, 1)
+               : 0;
 }

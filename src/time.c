@@ -149,7 +149,8 @@ struct tm *localtime(const time_t *timer)
     return wcrt_break_down(__wcrt_utc_to_local(*timer), &wcrt_broken_down);
 }
 
-errno_t __cdecl _localtime64_s(struct tm *destination, const wcrt_ms_int64 *timer)
+errno_t __cdecl _localtime64_s(
+    struct tm *destination, const wcrt_ms_int64 *timer)
 {
     time_t utc;
     time_t local;
@@ -169,7 +170,8 @@ errno_t __cdecl _localtime64_s(struct tm *destination, const wcrt_ms_int64 *time
 errno_t __cdecl _localtime32_s(struct tm *destination, const long *timer)
 {
     wcrt_ms_int64 wide;
-    if (destination == NULL || timer == NULL) return _localtime64_s(destination, NULL);
+    if (destination == NULL || timer == NULL)
+        return _localtime64_s(destination, NULL);
     wide = *timer;
     return _localtime64_s(destination, &wide);
 }

@@ -1,4 +1,5 @@
-/** @file beginthreadex.c @brief Windows thread adapters for GNU runtime users. */
+/** @file beginthreadex.c @brief Windows thread adapters for GNU runtime users.
+ */
 #define WCRT_POSIX 1
 #include <errno.h>
 #include <process.h>
@@ -29,15 +30,16 @@ struct wcrt_ms_thread_start {
 
 static unsigned long WCRT_WINAPI wcrt_ms_thread_entry(void *argument)
 {
-    struct wcrt_ms_thread_start *start = (struct wcrt_ms_thread_start *)argument;
+    struct wcrt_ms_thread_start *start =
+        (struct wcrt_ms_thread_start *)argument;
     struct wcrt_ms_thread_start call = *start;
     free(start);
     return call.routine(call.argument);
 }
 
-wcrt_thread_handle_t __cdecl _beginthreadex(void *security, unsigned int stack_size,
-    wcrt_thread_entry_t start, void *argument, unsigned int flags,
-    unsigned int *thread_id)
+wcrt_thread_handle_t __cdecl _beginthreadex(void *security,
+    unsigned int stack_size, wcrt_thread_entry_t start, void *argument,
+    unsigned int flags, unsigned int *thread_id)
 {
     struct wcrt_ms_thread_start *call;
     unsigned long identifier;

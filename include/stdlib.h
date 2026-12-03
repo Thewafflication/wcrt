@@ -19,8 +19,8 @@
 
 #ifndef _INVALID_PARAMETER_HANDLER_DEFINED
 #define _INVALID_PARAMETER_HANDLER_DEFINED
-typedef void (__cdecl *_invalid_parameter_handler)(const wchar_t *, const wchar_t *,
-    const wchar_t *, unsigned int, size_t);
+typedef void(__cdecl *_invalid_parameter_handler)(
+    const wchar_t *, const wchar_t *, const wchar_t *, unsigned int, size_t);
 #endif
 
 /** @brief Microsoft narrow path and component buffer sizes. */
@@ -99,12 +99,16 @@ void abort(void);
 /** @brief Terminates the process for an invalid Microsoft CRT argument. */
 void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
     const wchar_t *file, unsigned int line, size_t reserved);
-_invalid_parameter_handler __cdecl _set_invalid_parameter_handler(_invalid_parameter_handler handler);
+_invalid_parameter_handler __cdecl _set_invalid_parameter_handler(
+    _invalid_parameter_handler handler);
 _invalid_parameter_handler __cdecl _get_invalid_parameter_handler(void);
-_invalid_parameter_handler __cdecl _set_thread_local_invalid_parameter_handler(_invalid_parameter_handler handler);
-_invalid_parameter_handler __cdecl _get_thread_local_invalid_parameter_handler(void);
-void __cdecl _invalid_parameter(const wchar_t *expression, const wchar_t *function,
-    const wchar_t *file, unsigned int line, size_t reserved);
+_invalid_parameter_handler __cdecl _set_thread_local_invalid_parameter_handler(
+    _invalid_parameter_handler handler);
+_invalid_parameter_handler __cdecl _get_thread_local_invalid_parameter_handler(
+    void);
+void __cdecl _invalid_parameter(const wchar_t *expression,
+    const wchar_t *function, const wchar_t *file, unsigned int line,
+    size_t reserved);
 void __cdecl _invalid_parameter_noinfo(void);
 void __cdecl _invalid_parameter_noinfo_noreturn(void);
 int atexit(void (*function)(void));
@@ -125,7 +129,8 @@ char *getenv(const char *name);
 /** @brief Rotates a 32-bit value to the left. */
 /* GCC's Windows intrinsics can define _rotl as a function-like macro. */
 unsigned int __cdecl (_rotl)(unsigned int value, int count);
-/** @brief Copies a process environment value into storage owned by the caller. */
+/** @brief Copies a process environment value into storage owned by the caller.
+ */
 errno_t __cdecl _dupenv_s(char **value, size_t *count, const char *name);
 /** @brief Returns the address of the CRT's narrow environment vector. */
 char ***__cdecl __p__environ(void);

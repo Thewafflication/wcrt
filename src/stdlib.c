@@ -26,7 +26,8 @@ struct wcrt_exit_block {
 static struct wcrt_exit_block wcrt_initial_exit_block;
 static struct wcrt_exit_block wcrt_initial_quick_exit_block;
 static struct wcrt_exit_block *wcrt_exit_callbacks = &wcrt_initial_exit_block;
-static struct wcrt_exit_block *wcrt_quick_exit_callbacks = &wcrt_initial_quick_exit_block;
+static struct wcrt_exit_block *wcrt_quick_exit_callbacks =
+    &wcrt_initial_quick_exit_block;
 static struct wcrt_lock wcrt_exit_lock;
 static _tls_callback_type wcrt_exe_tls_callback;
 static int wcrt_exe_tls_callback_active;
@@ -774,7 +775,8 @@ void free(void *memory)
     __wcrt_heap_free(memory);
 }
 
-static int wcrt_register_exit_callback(struct wcrt_exit_block **table, _PVFV function)
+static int wcrt_register_exit_callback(
+    struct wcrt_exit_block **table, _PVFV function)
 {
     struct wcrt_exit_block *spare = NULL;
     struct wcrt_exit_block *block;
@@ -782,7 +784,8 @@ static int wcrt_register_exit_callback(struct wcrt_exit_block **table, _PVFV fun
     if (function == NULL) return 0;
     if (__wcrt_lock_acquire(&wcrt_exit_lock) != 0) return -1;
     if ((*table)->count == WCRT_EXIT_BLOCK_CAPACITY) {
-        /* Allocation can invoke a new-handler that registers an exit callback. */
+        /* Allocation can invoke a new-handler that registers an exit callback.
+         */
         __wcrt_lock_release(&wcrt_exit_lock);
         spare = malloc(sizeof(*spare));
         if (spare == NULL) return -1;

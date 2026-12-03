@@ -43,7 +43,8 @@ int __cdecl _CrtDbgReportW(int type, const wchar_t *file, int line,
 int __cdecl _CrtSetReportMode(int type, int mode);
 _HFILE __cdecl _CrtSetReportFile(int type, _HFILE file);
 void *__cdecl _malloc_dbg(size_t size, int use, const char *file, int line);
-void *__cdecl _calloc_dbg(size_t count, size_t size, int use, const char *file, int line);
+void *__cdecl _calloc_dbg(
+    size_t count, size_t size, int use, const char *file, int line);
 void __cdecl _free_dbg(void *memory, int use);
 
 #ifdef __cplusplus

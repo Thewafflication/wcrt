@@ -142,7 +142,8 @@ static void wcrt_set_stream_commit(FILE *stream, const char *mode)
     int commit = WCRT_NO_COMMIT;
     if (mode && (strchr(mode, 'c') ||
         ((wcrt_commode & WCRT_MS_IOCOMMIT) && !strchr(mode, 'n')))) {
-        commit = stream->flags & WCRT_FILE_WRITE ? WCRT_COMMIT_WRITE : WCRT_COMMIT_READ;
+        commit = stream->flags & WCRT_FILE_WRITE ? WCRT_COMMIT_WRITE
+                                                 : WCRT_COMMIT_READ;
     }
     if (__wcrt_lock_acquire(&wcrt_stream_lock) == 0) {
         wcrt_commit_streams[wcrt_file_slot(stream)] = (unsigned char)commit;
@@ -387,7 +388,8 @@ errno_t fopen_s(FILE **stream, const char *path, const char *mode)
     return 0;
 }
 
-static FILE *wcrt_freopen_unlocked(const char *path, const char *mode, FILE *stream)
+static FILE *wcrt_freopen_unlocked(
+    const char *path, const char *mode, FILE *stream)
 {
     int descriptor;
     if (stream == NULL) {
@@ -490,8 +492,10 @@ static int wcrt_open_descriptor(const void *path, int flags, int sharing,
         errno = EMFILE;
         return -1;
     }
-    if ((wide_path ? __wcrt_file_open_wide_flags(stream, path, flags, permissions) :
-        __wcrt_file_open_shared_flags(stream, path, flags, sharing, permissions)) != 0) {
+    if ((wide_path
+                ? __wcrt_file_open_wide_flags(stream, path, flags, permissions)
+                : __wcrt_file_open_shared_flags(
+                      stream, path, flags, sharing, permissions)) != 0) {
         wcrt_release_stream(stream);
         return -1;
     }
@@ -773,7 +777,8 @@ int _setmode(int descriptor, int mode)
     return previous;
 }
 
-static FILE *wcrt_fdopen_unlocked(FILE *stream, int descriptor, const char *mode)
+static FILE *wcrt_fdopen_unlocked(
+    FILE *stream, int descriptor, const char *mode)
 {
     const char *commit;
     __wcrt_prepare_stream(stream);
@@ -933,7 +938,8 @@ static int wcrt_flush_stream(FILE *stream, int writable_only)
         mode = wcrt_commit_streams[wcrt_file_slot(stream)];
         __wcrt_lock_release(&wcrt_stream_lock);
     }
-    if (mode == WCRT_COMMIT_WRITE || (!writable_only && mode == WCRT_COMMIT_READ)) {
+    if (mode == WCRT_COMMIT_WRITE ||
+        (!writable_only && mode == WCRT_COMMIT_READ)) {
         if (__wcrt_file_flush(stream) != 0) {
             errno = EBADF;
             result = EOF;
@@ -959,7 +965,8 @@ int fflush(FILE *stream)
     __wcrt_lock_release(&wcrt_stream_lock);
     for (slot = 0; slot < FOPEN_MAX + 3; ++slot) {
         if (modes[slot] == WCRT_COMMIT_WRITE &&
-            wcrt_flush_stream(wcrt_descriptor_slot(slot), 1) == EOF) result = EOF;
+            wcrt_flush_stream(wcrt_descriptor_slot(slot), 1) == EOF)
+            result = EOF;
     }
     return result;
 }
@@ -1070,7 +1077,8 @@ static char *wcrt_fgets_unlocked(char *destination, int count, FILE *stream)
     if (destination == NULL || count <= 0) {
         return NULL;
     }
-    while (length + 1 < count && (character = wcrt_fgetc_unlocked(stream)) != EOF) {
+    while (length + 1 < count &&
+           (character = wcrt_fgetc_unlocked(stream)) != EOF) {
         destination[length++] = (char)character;
         if (character == '\n') {
             break;
@@ -1099,7 +1107,8 @@ static char *wcrt_gets_unlocked(char *destination)
     if (destination == NULL) {
         return NULL;
     }
-    while ((character = wcrt_fgetc_unlocked(stdin)) != EOF && character != '\n') {
+    while (
+        (character = wcrt_fgetc_unlocked(stdin)) != EOF && character != '\n') {
         *cursor++ = (char)character;
     }
     if (cursor == destination && character == EOF) {
@@ -1197,7 +1206,8 @@ int puts(const char *string)
     return result;
 }
 
-static size_t wcrt_fread_unlocked(void *destination, size_t size, size_t count, FILE *stream)
+static size_t wcrt_fread_unlocked(
+    void *destination, size_t size, size_t count, FILE *stream)
 {
     unsigned char *output = (unsigned char *)destination;
     size_t total;
@@ -1259,7 +1269,8 @@ size_t fread(void *destination, size_t size, size_t count, FILE *stream)
     return result;
 }
 
-static size_t wcrt_fwrite_unlocked(const void *source, size_t size, size_t count, FILE *stream)
+static size_t wcrt_fwrite_unlocked(
+    const void *source, size_t size, size_t count, FILE *stream)
 {
     const unsigned char *input = (const unsigned char *)source;
     size_t total;
@@ -1269,7 +1280,8 @@ static size_t wcrt_fwrite_unlocked(const void *source, size_t size, size_t count
     }
     total = size * count;
     if (total == 0 || stream == NULL) return 0;
-    if (__wcrt_require_orientation(stream, WCRT_ORIENTATION_BYTE) != 0) return 0;
+    if (__wcrt_require_orientation(stream, WCRT_ORIENTATION_BYTE) != 0)
+        return 0;
     if (!(stream->flags & WCRT_FILE_WRITE)) {
         stream->error = 1;
         return 0;
@@ -1282,7 +1294,8 @@ static size_t wcrt_fwrite_unlocked(const void *source, size_t size, size_t count
             int status;
             /* Keep writes usable on pipes with native request limits. */
             if (request > 65536U) request = 65536U;
-            status = __wcrt_file_write(stream, input + index, request, &transferred);
+            status =
+                __wcrt_file_write(stream, input + index, request, &transferred);
             index += transferred;
             if (status != 0 || transferred == 0) {
                 stream->error = 1;

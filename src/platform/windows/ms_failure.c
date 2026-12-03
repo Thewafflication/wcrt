@@ -1,4 +1,5 @@
-/** @file ms_failure.c @brief Implements Microsoft runtime failure entry points. */
+/** @file ms_failure.c @brief Implements Microsoft runtime failure entry points.
+ */
 
 #define WIN32_LEAN_AND_MEAN
 #include <process.h>
@@ -20,7 +21,8 @@
 static struct wcrt_lock wcrt_invalid_handler_lock;
 static _invalid_parameter_handler wcrt_invalid_handler;
 
-_invalid_parameter_handler __cdecl _set_invalid_parameter_handler(_invalid_parameter_handler handler)
+_invalid_parameter_handler __cdecl _set_invalid_parameter_handler(
+    _invalid_parameter_handler handler)
 {
     _invalid_parameter_handler previous = NULL;
     if (__wcrt_lock_acquire(&wcrt_invalid_handler_lock) == 0) {
@@ -43,27 +45,34 @@ _invalid_parameter_handler __cdecl _get_invalid_parameter_handler(void)
     return handler;
 }
 
-_invalid_parameter_handler __cdecl _set_thread_local_invalid_parameter_handler(_invalid_parameter_handler handler)
+_invalid_parameter_handler __cdecl _set_thread_local_invalid_parameter_handler(
+    _invalid_parameter_handler handler)
 {
     void *previous;
-    if (__wcrt_exchange_thread_option(WCRT_THREAD_INVALID_PARAMETER, (void *)handler, &previous) != 0) {
+    if (__wcrt_exchange_thread_option(
+            WCRT_THREAD_INVALID_PARAMETER, (void *)handler, &previous) != 0) {
         errno = ENOMEM;
         return NULL;
     }
     return (_invalid_parameter_handler)previous;
 }
 
-_invalid_parameter_handler __cdecl _get_thread_local_invalid_parameter_handler(void)
+_invalid_parameter_handler __cdecl _get_thread_local_invalid_parameter_handler(
+    void)
 {
-    return (_invalid_parameter_handler)__wcrt_get_thread_option(WCRT_THREAD_INVALID_PARAMETER);
+    return (_invalid_parameter_handler)__wcrt_get_thread_option(
+        WCRT_THREAD_INVALID_PARAMETER);
 }
 
-void __cdecl _invalid_parameter(const wchar_t *expression, const wchar_t *function,
-    const wchar_t *file, unsigned int line, size_t reserved)
+void __cdecl _invalid_parameter(const wchar_t *expression,
+    const wchar_t *function, const wchar_t *file, unsigned int line,
+    size_t reserved)
 {
-    _invalid_parameter_handler handler = _get_thread_local_invalid_parameter_handler();
+    _invalid_parameter_handler handler =
+        _get_thread_local_invalid_parameter_handler();
     if (handler == NULL) handler = _get_invalid_parameter_handler();
-    if (handler == NULL) _invoke_watson(expression, function, file, line, reserved);
+    if (handler == NULL)
+        _invoke_watson(expression, function, file, line, reserved);
     else handler(expression, function, file, line, reserved);
 }
 
@@ -80,11 +89,14 @@ void __cdecl _invalid_parameter_noinfo_noreturn(void)
 
 void __wcrt_fail_fast(unsigned long reason, unsigned int fallback_status)
 {
-    typedef void (WINAPI *wcrt_raise_fast_fail)(PEXCEPTION_RECORD, PCONTEXT, DWORD);
+    typedef void(WINAPI * wcrt_raise_fast_fail)(
+        PEXCEPTION_RECORD, PCONTEXT, DWORD);
     if (IsProcessorFeaturePresent(WCRT_PF_FASTFAIL_AVAILABLE)) {
         HMODULE kernel = GetModuleHandleA("kernel32.dll");
-        wcrt_raise_fast_fail raise_fast_fail = kernel == NULL ? NULL :
-            (wcrt_raise_fast_fail)GetProcAddress(kernel, "RaiseFailFastException");
+        wcrt_raise_fast_fail raise_fast_fail =
+            kernel == NULL ? NULL
+                           : (wcrt_raise_fast_fail)GetProcAddress(
+                                 kernel, "RaiseFailFastException");
         if (raise_fast_fail != NULL) {
             EXCEPTION_RECORD record = {0};
             record.ExceptionCode = WCRT_STATUS_FAST_FAIL;
@@ -108,10 +120,12 @@ void __cdecl _invoke_watson(const wchar_t *expression, const wchar_t *function,
     (void)file;
     (void)line;
     (void)reserved;
-    __wcrt_fail_fast(WCRT_FAST_FAIL_INVALID_ARG, WCRT_STATUS_INVALID_CRUNTIME_PARAMETER);
+    __wcrt_fail_fast(
+        WCRT_FAST_FAIL_INVALID_ARG, WCRT_STATUS_INVALID_CRUNTIME_PARAMETER);
 }
 
-int __cdecl _seh_filter_dll(unsigned long code, struct _EXCEPTION_POINTERS *exception)
+int __cdecl _seh_filter_dll(
+    unsigned long code, struct _EXCEPTION_POINTERS *exception)
 {
     /* DLL startup leaves native faults to the Windows exception dispatcher.
      * MSVC C++ exceptions also have no entry in the CRT's C signal table. */
@@ -136,7 +150,8 @@ static const struct {
     {0xc00002b5UL, 0x8d}  /* Multiple traps */
 };
 
-int __cdecl _seh_filter_exe(unsigned long code, struct _EXCEPTION_POINTERS *exception)
+int __cdecl _seh_filter_exe(
+    unsigned long code, struct _EXCEPTION_POINTERS *exception)
 {
     wcrt_signal_handler handler;
     int signal_number;
@@ -161,7 +176,8 @@ int __cdecl _seh_filter_exe(unsigned long code, struct _EXCEPTION_POINTERS *exce
         signal_number = SIGFPE;
     }
     handler = __wcrt_take_signal_handler(signal_number);
-    if (handler == SIG_DFL || handler == SIG_ERR) return EXCEPTION_CONTINUE_SEARCH;
+    if (handler == SIG_DFL || handler == SIG_ERR)
+        return EXCEPTION_CONTINUE_SEARCH;
     if (handler == SIG_IGN) return EXCEPTION_CONTINUE_EXECUTION;
     if (signal_number == SIGFPE) {
         /* The Windows C ABI also permits the legacy two-argument handler. */

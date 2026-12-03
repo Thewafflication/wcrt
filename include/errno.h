@@ -65,7 +65,8 @@
 /** @brief A directory cannot be removed because it is not empty. */
 #define ENOTEMPTY 41
 
-#if defined(WCRT_POSIX) || defined(WCRT_MS_ERRNO) || defined(WCRT_GNU_CPP_ERRNO_ACTIVE)
+#if defined(WCRT_POSIX) || defined(WCRT_MS_ERRNO) ||                           \
+    defined(WCRT_GNU_CPP_ERRNO_ACTIVE)
 /** @brief A low-level input/output error occurred. */
 #define EIO 5
 

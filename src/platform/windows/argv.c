@@ -43,7 +43,8 @@ static int wcrt_argument_dbcs_pair(const char *source)
     return first >= 0x80 && source[1] != '\0' && IsDBCSLeadByte(first);
 }
 
-static const char *wcrt_copy_argument_character(const char *source, char **destination)
+static const char *wcrt_copy_argument_character(
+    const char *source, char **destination)
 {
     int pair = wcrt_argument_dbcs_pair(source);
     *(*destination)++ = *source++;
@@ -132,7 +133,8 @@ static int wcrt_add_argument(struct wcrt_argument_vector *vector,
     return 0;
 }
 
-static int wcrt_expand_argument(struct wcrt_argument_vector *vector, const char *argument)
+static int wcrt_expand_argument(
+    struct wcrt_argument_vector *vector, const char *argument)
 {
     const char *cursor = argument;
     const char *prefix_end = argument;
@@ -145,25 +147,29 @@ static int wcrt_expand_argument(struct wcrt_argument_vector *vector, const char 
             cursor += 2;
             continue;
         }
-        if (*cursor == '\\' || *cursor == '/' || *cursor == ':') prefix_end = cursor + 1;
+        if (*cursor == '\\' || *cursor == '/' || *cursor == ':')
+            prefix_end = cursor + 1;
         ++cursor;
     }
-    if (*cursor == '\0' ||
-        (prefix_end > argument && prefix_end[-1] == ':' && prefix_end != argument + 2)) {
+    if (*cursor == '\0' || (prefix_end > argument && prefix_end[-1] == ':' &&
+                               prefix_end != argument + 2)) {
         return wcrt_add_argument(vector, NULL, 0, argument);
     }
     search = FindFirstFileA(argument, &data);
-    if (search == INVALID_HANDLE_VALUE) return wcrt_add_argument(vector, NULL, 0, argument);
+    if (search == INVALID_HANDLE_VALUE)
+        return wcrt_add_argument(vector, NULL, 0, argument);
     do {
         const char *name = data.cFileName;
         if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue;
-        error = wcrt_add_argument(vector, argument, (size_t)(prefix_end - argument), name);
+        error = wcrt_add_argument(
+            vector, argument, (size_t)(prefix_end - argument), name);
     } while (error == 0 && FindNextFileA(search, &data));
     FindClose(search);
     return error;
 }
 
-static int wcrt_collect_arguments(struct wcrt_argument_vector *vector, int expand)
+static int wcrt_collect_arguments(
+    struct wcrt_argument_vector *vector, int expand)
 {
     const char *source = GetCommandLineA();
     char *argument;
@@ -195,19 +201,22 @@ errno_t __cdecl _configure_narrow_argv(_crt_argv_mode mode)
     struct wcrt_argument_vector *vector;
     int error;
     if (mode == _crt_argv_no_arguments) return 0;
-    if (mode != _crt_argv_unexpanded_arguments && mode != _crt_argv_expanded_arguments) {
+    if (mode != _crt_argv_unexpanded_arguments &&
+        mode != _crt_argv_expanded_arguments) {
         errno = EINVAL;
         return EINVAL;
     }
     vector = calloc(1, sizeof(*vector));
     if (vector == NULL) return ENOMEM;
-    error = wcrt_collect_arguments(vector, mode == _crt_argv_expanded_arguments);
+    error =
+        wcrt_collect_arguments(vector, mode == _crt_argv_expanded_arguments);
     if (error == 0 && vector->values == NULL) {
         vector->values = calloc(1, sizeof(*vector->values));
         if (vector->values == NULL) error = ENOMEM;
     }
     if (error == 0 && __wcrt_lock_acquire(&wcrt_argv_lock) == 0) {
-        /* Published vectors remain valid when another module configures argv. */
+        /* Published vectors remain valid when another module configures argv.
+         */
         vector->previous = wcrt_argument_history;
         wcrt_argument_history = vector;
         wcrt_argument_count = (int)vector->count;

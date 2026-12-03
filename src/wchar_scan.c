@@ -488,7 +488,8 @@ int vswscanf(const wchar_t *source, const wchar_t *format, va_list arguments)
     return wcrt_wstring_scan(source, format, arguments);
 }
 
-static int wcrt_vfwscanf_unlocked(FILE *stream, const wchar_t *format, va_list arguments)
+static int wcrt_vfwscanf_unlocked(
+    FILE *stream, const wchar_t *format, va_list arguments)
 {
     char *narrow_format;
     int result;

@@ -53,7 +53,8 @@ int fclose(FILE *stream);
 int fflush(FILE *stream);
 /** @brief Returns the process default for committing streams on flush. */
 int *__cdecl __p__commode(void);
-/** @brief Exposes the stream's buffer fields to the Microsoft C++ file buffer. */
+/** @brief Exposes the stream's buffer fields to the Microsoft C++ file buffer.
+ */
 errno_t __cdecl _get_stream_buffer_pointers(FILE *stream, char ***base,
     char ***position, int **available);
 /** @brief Recursively locks a stream for the calling thread. */

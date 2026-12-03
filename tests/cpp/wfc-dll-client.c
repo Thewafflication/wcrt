@@ -1,11 +1,13 @@
-/** @file wfc-dll-client.c @brief Loads and executes an explicitly supplied GNU DLL. */
+/** @file wfc-dll-client.c @brief Loads and executes an explicitly supplied GNU
+ * DLL. */
 
 #include <stdio.h>
 #include <string.h>
 
 __declspec(dllimport) void *__stdcall LoadLibraryA(const char *path);
 __declspec(dllimport) int __stdcall FreeLibrary(void *module);
-__declspec(dllimport) void *__stdcall GetProcAddress(void *module, const char *name);
+__declspec(dllimport) void *__stdcall GetProcAddress(
+    void *module, const char *name);
 
 typedef int (__cdecl *bind_cleanup)(int *result);
 typedef const char *(__cdecl *runtime_version)(void);
