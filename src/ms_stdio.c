@@ -5,11 +5,26 @@
 #include <stdlib.h>
 #include <wcrt/ms_stdio.h>
 
+#include "internal/file.h"
 #include "internal/lock.h"
 #include "internal/ms_stdio.h"
 
 static struct wcrt_lock wcrt_printf_count_lock;
 static int wcrt_printf_count_enabled;
+
+errno_t __cdecl _get_stream_buffer_pointers(FILE *stream, char ***base,
+    char ***position, int **available)
+{
+    if (stream == NULL) {
+        errno = EINVAL;
+        _invalid_parameter_noinfo();
+        return EINVAL;
+    }
+    if (base) *base = &stream->buffer_base;
+    if (position) *position = &stream->buffer_position;
+    if (available) *available = &stream->buffer_available;
+    return 0;
+}
 
 int __cdecl _get_printf_count_output(void)
 {

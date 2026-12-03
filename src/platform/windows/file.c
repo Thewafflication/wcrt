@@ -407,6 +407,9 @@ int __wcrt_file_close(FILE *stream)
     }
     stream->handle = NULL;
     stream->descriptor = -1;
+    stream->buffer_base = NULL;
+    stream->buffer_position = NULL;
+    stream->buffer_available = 0;
     stream->orientation = WCRT_ORIENTATION_NONE;
     stream->pushback = EOF;
     stream->wide_pushback = WEOF;

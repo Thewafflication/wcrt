@@ -1,0 +1,18 @@
+% TC-0143 Microsoft stream buffer access.
+\def\TCID{TC-0143}
+\def\TCTitle{Microsoft stream buffer pointers}
+\def\TCPurpose{Verify the WFC filebuf import in REQ-0143.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0143}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-stream-buffer.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows, TinyCC and a writable temporary directory.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{Windows supplies the null device.}
+\def\TCInputData{Two live streams, optional outputs, a null stream and a stream reopened for reading.}
+\def\TCInitialState{Streams use the direct I/O backend.}
+\def\TCProcedure{Check field addresses, error routing and file I/O through a stream reopened in place.}
+\def\TCExpectedResult{The returned fields are distinct per stream and describe an empty direct I/O buffer.}
+\def\TCPostConditions{The streams are closed and the parameter handler is restored.}
+\TCTemplate

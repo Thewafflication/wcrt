@@ -545,6 +545,12 @@ and linked. Explicit commit modes matched the installed UCRT on a regular
 file and the Windows null device. WCRT's global setting follows the
 documented open-time default. A direct write through `__p__commode` did
 not change the behavior of the installed UCRT in the reference process.
+[REQ-0143](req-0143-ms-stream-buffer.md) supplies the buffer-field query
+used by the MSVC STL. `tools/test-msvc-wfc-filebuf.ps1`, run from the
+matching Visual Studio developer prompt, verifies 17 WCRT imports and
+uses the installed `basic_filebuf` to write, seek, peek and read. The
+x86 and x64 probes ran successfully and the ARM64 probe linked. WCRT's
+direct I/O backend exposes an empty buffer so the STL calls stdio.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

@@ -35,6 +35,11 @@ struct wcrt_file {
     char *buffer;             /**< Caller-provided buffer. */
     size_t buffer_size;       /**< Caller-provided buffer size. */
     char delete_path[260];    /**< Path removed at close. */
+    /* Microsoft filebuf binds these fields by address. The direct I/O
+     * backend keeps the buffer empty so filebuf falls back to stdio. */
+    char *buffer_base;
+    char *buffer_position;
+    int buffer_available;
 };
 
 int __wcrt_file_open(FILE *stream, const char *path, const char *mode);
