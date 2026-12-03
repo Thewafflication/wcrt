@@ -126,7 +126,8 @@ def build_components(args, work, run, report, cli, gnu, pe):
         if architecture == "x86":
             flags.append("-D_WIN32_WINNT=0x0a00")
         if source.suffix == ".cpp":
-            flags += [*cpp_flags, "-include", "wchar.h"]
+            # Establish the C linkage before the Windows SDK redeclares these APIs.
+            flags += [*cpp_flags, "-include", "wchar.h", "-include", "stdlib.h"]
             if source == args.wfc_source / "lib/wfc-adodb/src/registration.cpp":
                 flags += ["-include", ROOT / "tests/cpp/wfc-mingw-oleauto.h"]
             # The MinGW SDK uses non-const parameters for some read-only COM inputs.

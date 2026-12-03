@@ -568,6 +568,11 @@ The x86 Windows 2000 import gate passed. The controlled Microsoft C
 runtime inventory has 148 of 149 x86, 143 of 143 x64 and 142 of 142 ARM64
 names in WCRT's export tables. This measures symbol coverage.
 
+The GNU WFC runners include WCRT's `<stdlib.h>` before the MinGW Windows
+SDK headers. This establishes C linkage for the invalid-parameter routines
+before `corecrt.h` redeclares them. The rebuilt x86 and x64 component and
+CLI probes ran successfully, and the real ARM64 compiler probe linked.
+
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot
   use directly. Adding TinyCC's helper archive does not make that link pass.

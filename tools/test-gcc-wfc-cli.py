@@ -152,7 +152,8 @@ def build_wfc(args, work, output, run, evidence, gnu):
             # The x86 compiler defaults to XP, but WFC uses Windows 10 DPI APIs.
             flags.append("-D_WIN32_WINNT=0x0a00")
         if source.suffix == ".cpp":
-            flags += [*cpp_flags, "-include", "wchar.h"]
+            # Establish the C linkage before the Windows SDK redeclares these APIs.
+            flags += [*cpp_flags, "-include", "wchar.h", "-include", "stdlib.h"]
             if source.name == "com_automation.cpp":
                 # This MinGW SDK omits const in a Windows DECIMAL declaration.
                 flags.append("-fpermissive")

@@ -101,7 +101,8 @@ def main():
             "-nostdinc", "-nostdinc++", "-isystem", cpp_headers,
             "-isystem", cpp_headers / TARGET, "-isystem", cpp_headers / "backward",
             "-isystem", wcrt / "include", "-isystem", gthr, "-isystem", gcc_headers,
-            "-idirafter", sdk, "-include", "wchar.h", "-I", wfc / "src", "-I", wfc / "include",
+            "-idirafter", sdk, "-include", "wchar.h", "-include", "stdlib.h",
+            "-I", wfc / "src", "-I", wfc / "include",
         ]
         for control in controls:
             compile_flags.extend(["-I", control / "include"])
