@@ -17,6 +17,8 @@ $diagnosticTinyCc = Get-WcrtDiagnosticTinyCc -TinyCc $TinyCc `
 $outputDirectory = Join-Path $repoRoot `
     "output\test-results\$Architecture"
 $tests = @(
+    @('TC-0145', 'REQ-0145', 'Microsoft compatibility', 'Microsoft debug heap',
+        'tests\\mscompat\\run-tc-0145.ps1'),
     @('TC-0144', 'REQ-0144', 'Microsoft compatibility', 'Microsoft debug reports',
         'tests\\mscompat\\run-tc-0144.ps1'),
     @('TC-0143', 'REQ-0143', 'Microsoft compatibility', 'C++ stream buffer pointers',

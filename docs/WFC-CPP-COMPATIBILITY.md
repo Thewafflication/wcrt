@@ -556,6 +556,11 @@ debug reports. Native x86 and x64 source, static and DLL consumers passed,
 and ARM64 compiled and linked. Redirected report bytes, default modes and
 return values matched the x64 Windows SDK debug UCRT, including wide
 character output and overlong messages.
+[REQ-0145](req-0145-ms-debug-heap.md) supplies WFC's three debug heap
+imports. The Windows SDK debug UCRT and WCRT matched the tested byte
+fills, reported sizes and allocation failures. Native x86 and x64
+source, static and DLL probes also verified WCRT's ordinary allocator
+interop and the reports for both damaged guards. ARM64 compiled and linked.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

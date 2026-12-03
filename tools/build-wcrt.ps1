@@ -125,6 +125,7 @@ $sources = @(
     'src/platform/windows/argv.c', 'src/platform/windows/beginthreadex.c',
     'src/platform/windows/clock.c',
     'src/platform/windows/cpu.c',
+    'src/platform/windows/debug_heap.c',
     'src/platform/windows/debug_report.c',
     'src/platform/windows/directory.c',
     'src/platform/windows/dirent.c',

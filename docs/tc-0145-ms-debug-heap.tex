@@ -1,0 +1,19 @@
+% TC-0145 Microsoft debug heap allocation.
+\def\TCID{TC-0145}
+\def\TCTitle{Microsoft debug heap interoperability}
+\def\TCPurpose{Verify the three WFC allocator imports in REQ-0145.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0145}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-debug-heap.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows, TinyCC and a writable temporary directory.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{Debug diagnostics are directed to a temporary file.}
+\def\TCInputData{Debug and ordinary blocks, zero and overflowing sizes, corrupt guards and wrong block types.}
+\def\TCInitialState{No debug blocks are live.}
+\def\TCProcedure{Allocate, inspect, resize and free blocks through debug and ordinary entry points.
+Check that freeing a damaged block emits diagnostics.}
+\def\TCExpectedResult{The entry points share the WCRT heap and diagnose invalid block state.}
+\def\TCPostConditions{All blocks and the temporary stream are released.}
+\TCTemplate
