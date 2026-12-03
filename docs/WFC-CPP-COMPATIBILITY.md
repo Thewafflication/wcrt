@@ -446,9 +446,9 @@ and [Arm GNU toolchain release](https://github.com/arm/gnu-toolchain-for-windows
 parser, lowering pass and ARM64 emitter, with the relevant interpreter
 and control metadata units. The PE import audit counts 128 WCRT and 42
 kernel32 entries. The runner isolates the MinGW SDK declarations for
-Win32 gthreads and keeps WCRT's conversion types active. Run the staged
-executable and its adjacent WCRT DLL on Windows ARM64 to test execution.
-[ARM64 compiler link evidence](evidence/wfc-cpp/wfc-arm64-compiler-link.json)
+Win32 gthreads and keeps WCRT's conversion types active. The pinned probe
+also passed on native Windows ARM64. [ARM64 compiler link evidence](evidence/wfc-cpp/wfc-arm64-compiler-link.json)
+[Native execution evidence](evidence/wfc-cpp/wfc-arm64-compiler-native.json)
 
 The **Build and test WCRT** workflow accepts the `wfc_arm64_probe` dispatch
 input. It links the pinned WFC compiler sources on Linux ARM64 using the

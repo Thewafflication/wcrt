@@ -1,0 +1,12 @@
+{
+  "test": "TC-0132",
+  "status": "RuntimePass",
+  "architecture": "arm64",
+  "runner": "windows-11-arm",
+  "wcrtRevision": "a96a0c9e3e17b55e0cd648deb4f6f9e2f26d3b0c",
+  "wfcRevision": "b413c96358c1f61347eb39a7a27f7f1c9002c5b0",
+  "run": "https://github.com/Thewafflication/wcrt/actions/runs/47011098946",
+  "executableSha256": "e26f5ea807e8547d06f0d02216581ac2fc4cc7459c3c75de72e9b3262cc38bcd",
+  "wcrtSha256": "8adeb91932c5522982a7394edfa68801fade2f45907f566e5ae83a647898d151",
+  "output": "WFC ARM64 compiler probe passed"
+}
