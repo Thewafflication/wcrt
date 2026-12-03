@@ -1,0 +1,18 @@
+% TC-0144 Microsoft debug reports.
+\def\TCID{TC-0144}
+\def\TCTitle{Narrow and wide Microsoft debug reports}
+\def\TCPurpose{Verify the debug report imports in REQ-0144.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0144}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-debug-report.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{Windows, TinyCC and a writable temporary directory.}
+\def\TCEnvironment{x86 and x64 Windows, with ARM64 compile and link coverage.}
+\def\TCAssumptions{Reports are redirected to a temporary file.}
+\def\TCInputData{Narrow, wide, assertion, oversized and invalid reports.}
+\def\TCInitialState{The default debug report destinations are active.}
+\def\TCProcedure{Redirect reports to a file and check the resulting bytes and API results.}
+\def\TCExpectedResult{File output and validation match the Microsoft report ABI.}
+\def\TCPostConditions{The temporary stream is closed and destinations are restored.}
+\TCTemplate

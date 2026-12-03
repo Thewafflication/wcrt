@@ -551,6 +551,11 @@ matching Visual Studio developer prompt, verifies 17 WCRT imports and
 uses the installed `basic_filebuf` to write, seek, peek and read. The
 x86 and x64 probes ran successfully and the ARM64 probe linked. WCRT's
 direct I/O backend exposes an empty buffer so the STL calls stdio.
+[REQ-0144](req-0144-ms-debug-report.md) supplies WFC's narrow and wide
+debug reports. Native x86 and x64 source, static and DLL consumers passed,
+and ARM64 compiled and linked. Redirected report bytes, default modes and
+return values matched the x64 Windows SDK debug UCRT, including wide
+character output and overlong messages.
 
 - The existing TinyCC static archive contains ELF64 objects, x64 stdcall-decorated
   API references, and `.pdata` unwind relocations that the GNU PE linker cannot

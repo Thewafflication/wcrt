@@ -177,6 +177,7 @@ conforms to POSIX.1-2017.
 | [REQ-0141](req-0141-ms-matherr.md) | [TC-0141](tc-0141-ms-matherr.tex) | `<math.h>` | Microsoft compatibility | WFC math error callback registration |
 | [REQ-0142](req-0142-ms-commode.md) | [TC-0142](tc-0142-ms-commode.tex) | `<stdio.h>` | Microsoft compatibility | WFC stream commit mode |
 | [REQ-0143](req-0143-ms-stream-buffer.md) | [TC-0143](tc-0143-ms-stream-buffer.tex) | `<stdio.h>` | Microsoft compatibility | WFC C++ file buffer access |
+| [REQ-0144](req-0144-ms-debug-report.md) | [TC-0144](tc-0144-ms-debug-report.tex) | `<crtdbg.h>` | Microsoft compatibility | WFC narrow and wide debug reports |
 
 ## C++ consumer foundation
 
