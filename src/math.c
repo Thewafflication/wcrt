@@ -13,6 +13,7 @@
 #include <stddef.h>
 
 #include "internal/lock.h"
+#include "internal/ms_math.h"
 
 #define WCRT_PI 3.14159265358979323846
 #define WCRT_HALF_PI 1.57079632679489661923
@@ -53,7 +54,7 @@ static double wcrt_math_error(char *name, int type, double first, double second,
         errno = legacy_error;
         return legacy_result;
     }
-    if (!handler(&exception) && type != _UNDERFLOW)
+    if (!handler(&exception) && type <= _OVERFLOW)
         errno = type == _DOMAIN ? EDOM : ERANGE;
     return use_replacement ? exception.retval : result;
 }
@@ -1111,6 +1112,14 @@ double __wcrt_pow_cpp(double base, double power)
 }
 
 #if defined(__i386__)
+double __wcrt_ms_x86_math_exception(char *name, int type, double argument, double result)
+{
+    int error = errno;
+    if (type == _DOMAIN) error = EDOM;
+    else if (type == _SING || type == _OVERFLOW) error = ERANGE;
+    return wcrt_math_error(name, type, argument, 0.0, result, 1, result, error);
+}
+
 /* The x86 MSVC compiler intrinsics use the Microsoft results on errors.
  * Public C89 math continues to use WCRT's historical result conventions. */
 static double wcrt_ms_x86_domain(char *name, double first, double second, int replacement)

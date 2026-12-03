@@ -180,6 +180,7 @@ conforms to POSIX.1-2017.
 | [REQ-0144](req-0144-ms-debug-report.md) | [TC-0144](tc-0144-ms-debug-report.tex) | `<crtdbg.h>` | Microsoft compatibility | WFC narrow and wide debug reports |
 | [REQ-0145](req-0145-ms-debug-heap.md) | [TC-0145](tc-0145-ms-debug-heap.tex) | `<crtdbg.h>` | Microsoft compatibility | WFC debug heap allocation and release |
 | [REQ-0146](req-0146-ms-x86-libm.md) | [TC-0146](tc-0146-ms-x86-libm.tex) | `<float.h>` and x86 register entries | Microsoft compatibility | WFC x86 math ABI and floating-point control |
+| [REQ-0147](req-0147-ms-x86-math-exception.md) | [TC-0147](tc-0147-ms-x86-math-exception.tex) | x86 math ABI | Microsoft compatibility | WFC x86 unary floating-point exceptions |
 
 ## C++ consumer foundation
 

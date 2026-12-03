@@ -58,6 +58,7 @@
 | REQ-0144 | [TC-0144](../../docs/tc-0144-ms-debug-report.tex) | `ms-debug-report.c` | Narrow and wide report formatting, redirection and validation |
 | REQ-0145 | [TC-0145](../../docs/tc-0145-ms-debug-heap.tex) | `ms-debug-heap.c` | Debug allocation fills, ordinary heap interoperability and guard reports |
 | REQ-0146 | [TC-0146](../../docs/tc-0146-ms-x86-libm.tex) | `ms-libm-x86.c` | x86 register math calls, rounding and `_controlfp_s` |
+| REQ-0147 | [TC-0147](../../docs/tc-0147-ms-x86-math-exception.tex) | `ms-math-exception-x86.c` | Masked and unmasked x86 math exceptions and continuation |
 | REQ-0020 | [TC-0020](../../docs/tc-0020-ms-stdio-bounded-format.tex) | `presence/stdio.c`, `stdio.c` | Legacy bounds, termination, null-buffer queries, and return values |
 | REQ-0043 | [TC-0043](../../docs/tc-0043-ms-io-header.tex) | `presence/io.c` | Header presence, repeatability, isolation, and controlled surface |
 | REQ-0044 | [TC-0044](../../docs/tc-0044-ms-fileno.tex) | `presence/fileno.c`, `fileno.c`, POSIX presence/absence fixtures | Declarations, descriptor and native-handle mapping, stream-state preservation, errors, isolation, and logger compatibility |

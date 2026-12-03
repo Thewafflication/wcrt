@@ -564,9 +564,15 @@ SSE2 math calling conventions and `_controlfp_s`. Source, static and DLL
 x86 probes passed. The installed x86 UCRT comparison matched `errno`
 and results in 22 of 24 math cases. The two finite results differed by
 one binary64 ULP. All 19 tested control-word outcomes matched.
-The x86 Windows 2000 import gate passed. The controlled Microsoft C
-runtime inventory has 148 of 149 x86, 143 of 143 x64 and 142 of 142 ARM64
-names in WCRT's export tables. This measures symbol coverage.
+The x86 Windows 2000 import gate passed.
+[REQ-0147](req-0147-ms-x86-math-exception.md) supplies `_except1`. Native
+x86 source, static and DLL tests exercised masked return values and an
+unmasked Windows exception with a resumed result. All 41 masked and 18
+unmasked observations matched the installed x86 UCRT, including `errno`,
+math error callbacks, x87 controls and IEEE exception record fields.
+Every distinct C runtime name in the controlled WFC matrix now appears
+in the WCRT export table for its architecture. The totals are 149 on x86,
+143 on x64 and 142 on ARM64.
 
 The GNU WFC runners include WCRT's `<stdlib.h>` before the MinGW Windows
 SDK headers. This establishes C linkage for the invalid-parameter routines

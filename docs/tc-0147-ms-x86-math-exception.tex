@@ -1,0 +1,18 @@
+% TC-0147 Microsoft x86 unary floating-point exceptions.
+\def\TCID{TC-0147}
+\def\TCTitle{Microsoft x86 unary floating-point exceptions}
+\def\TCPurpose{Verify the x86 WFC exception import in REQ-0147.}
+\def\TCPriority{\TCPriorityHigh}
+\def\TCRequirementRef{REQ-0147}
+\def\TCDesignRef{WFC C++ compatibility work plan.}
+\def\TCFeatureRef{\texttt{tests/mscompat/ms-math-exception-x86.c}.}
+\def\TCTestTechnique{Source, static archive and DLL consumers.}
+\def\TCPreconditions{x86 Windows and TinyCC.}
+\def\TCEnvironment{x86 Windows with vectored exception support.}
+\def\TCAssumptions{The probe supplies the provisional math result.}
+\def\TCInputData{Masked and unmasked x87 exceptions, control words and a user callback.}
+\def\TCInitialState{Default math error handling.}
+\def\TCProcedure{Check the masked results, sticky flags and callback, then resume a Windows trap with a changed result.}
+\def\TCExpectedResult{The call follows the Microsoft x86 result and exception record ABI.}
+\def\TCPostConditions{The caller's exception handler and x87 control word are restored.}
+\TCTemplate
