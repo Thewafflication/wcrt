@@ -450,6 +450,11 @@ Win32 gthreads and keeps WCRT's conversion types active. Run the staged
 executable and its adjacent WCRT DLL on Windows ARM64 to test execution.
 [ARM64 compiler link evidence](evidence/wfc-cpp/wfc-arm64-compiler-link.json)
 
+The **Build and test WCRT** workflow accepts the `wfc_arm64_probe` dispatch
+input. It links the pinned WFC compiler sources on Linux ARM64 using the
+verified WCRT build from that workflow run. The Windows ARM64 job checks
+both staged binary digests, runs the compiler probe, and records the result.
+
 ```sh
 python3 tools/test-gcc-wfc-arm64-compiler.py \
   --gxx /path/to/aarch64-w64-mingw32-g++ \

@@ -142,6 +142,7 @@ def main():
                              f"missing WCRT symbols {sorted(required - provided)}")
         record["imports"] = imports
         record["executableSha256"] = PROBE.sha256(exe)
+        record["wcrtSha256"] = PROBE.sha256(wcrt / "wcrt.dll")
         shutil.copyfile(wcrt / "wcrt.dll", output / "wcrt.dll")
         if args.run:
             if run(exe) != "WFC ARM64 compiler probe passed":

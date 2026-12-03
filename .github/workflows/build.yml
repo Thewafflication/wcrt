@@ -6,6 +6,11 @@ on:
     tags: ["**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      wfc_arm64_probe:
+        description: Build and run the pinned WFC ARM64 GCC compiler probe
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -644,6 +649,82 @@ jobs:
         if: matrix.arch == 'x86' && steps.win2000_imports.outcome != 'success'
         shell: pwsh
         run: throw 'Windows 2000 x86 import verification failed. See the job summary.'
+
+  wfc-arm64-link:
+    name: Link WFC with ARM64 GCC and WCRT
+    if: github.event_name == 'workflow_dispatch' && inputs.wfc_arm64_probe
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Thewafflication/wfc
+          ref: b413c96358c1f61347eb39a7a27f7f1c9002c5b0
+          path: wfc-source
+          persist-credentials: false
+      - name: Check out WFC compiler dependencies
+        run: |
+          git -C wfc-source submodule update --init --depth 1 -- \
+            lib/wfc-comdlg32 lib/wfc-mscomctl lib/wfc-mscomctl2 \
+            lib/wfc-mswinsck lib/wfc-brun71
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: wcrt-arm64-debug-build
+          path: wcrt-arm64-package
+      - name: Install the pinned ARM GNU toolchain
+        timeout-minutes: 10
+        run: |
+          version=2026.11.28
+          archive="$RUNNER_TEMP/arm-gnu.tar.gz"
+          url="https://github.com/arm/gnu-toolchain-for-windows-on-arm64/releases/download/v$version/aarch64-w64-mingw32-$version-aarch64-unknown-linux-gnu-host.tar.gz"
+          curl --fail --location --retry 5 --output "$archive" "$url"
+          printf '%s  %s\n' 0a6b94ba6a41fa8a8d0c5dcb612959109ef9dcfb1d9c180a5190606589959959 "$archive" |
+            sha256sum --check
+          mkdir "$RUNNER_TEMP/arm-gnu"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/arm-gnu"
+      - name: Link the real WFC compiler path
+        timeout-minutes: 20
+        run: |
+          toolchain="$RUNNER_TEMP/arm-gnu"
+          python3 tools/test-gcc-wfc-arm64-compiler.py \
+            --gxx "$toolchain/bin/aarch64-w64-mingw32-g++" \
+            --dlltool "$toolchain/bin/aarch64-w64-mingw32-dlltool" \
+            --sdk-include "$toolchain/aarch64-w64-mingw32/include" \
+            --wfc-source wfc-source --wcrt-build wcrt-arm64-package \
+            --jobs 4 --output output/gcc-wfc-arm64-ci
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wfc-gcc-arm64-compiler
+          path: |
+            output/gcc-wfc-arm64-ci/wfc-arm64-compiler.exe
+            output/gcc-wfc-arm64-ci/wcrt.dll
+            output/gcc-wfc-arm64-ci/result.json
+          if-no-files-found: error
+
+  wfc-arm64-runtime:
+    name: Run the GCC WFC compiler probe on Windows ARM64
+    needs: wfc-arm64-link
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: wfc-gcc-arm64-compiler
+          path: output/gcc-wfc-arm64-ci
+      - name: Verify and run the staged ARM64 compiler
+        shell: pwsh
+        timeout-minutes: 5
+        run: ./tools/test-wfc-arm64-runtime.ps1 -Package output/gcc-wfc-arm64-ci
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wfc-gcc-arm64-runtime-evidence
+          path: output/gcc-wfc-arm64-ci/runtime-result.json
+          if-no-files-found: error
 
   debug-package:
     name: Build multi-architecture Debug WPM package
